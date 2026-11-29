@@ -55,7 +55,7 @@ def coi_export(native, domain, index):
     trace, warnings = normalizer.load_trace(native/'retrieval_trace.jsonl')
     refs = normalizer.sources_from_trace(trace)
     title = normalizer.title_from_idea(result['idea']) or next(line.strip() for line in result['idea'].splitlines() if line.strip())[:180]
-    md = '# '+title+'\n\n'+result['idea']+'\n\n## 实验方案\n\n'+result['experiment']
+    md = '# '+title+'\n\n'+result['idea']+'\n\n## Experimental Plan\n\n'+result['experiment']
     card = dict(schema_version='research.idea_card.v1', method_id='coi', domain_id=domain,
                 card_id=f'coi-{domain}-{index:02}', title=title, idea_card_md=md,
                 native_artifact=str(native/'result.json'), native_sha256=sha(native/'result.json'),
@@ -67,9 +67,10 @@ def coi_export(native, domain, index):
 def run_coi(run, domain):
     source = REPO/'baselines/coi/source'
     prompt = (ROOT/'inputs'/domain/'task-one.md').read_text()+(
-        '\nCoI 原生运行约定：本次独立流程只生成一个最终研究提案，完整执行论文链、趋势、构思、'
-        '新颖性核查、实验设计和至少一次 ReviewAgent 实验改进。论文链长度 2–3 篇、链数 1。'
-        '保留原生 result.json，idea 与 experiment 均须非空完整。不得访问其他运行或历史候选。\n')
+        '\nCoI native run convention: this independent run produces exactly one final research proposal and fully executes '
+        'the paper chain, trend analysis, ideation, novelty check, experiment design and at least one ReviewAgent experiment '
+        'refinement. The paper chain has 2–3 papers; the chain count is 1. Keep the native result.json; idea and experiment '
+        'must both be nonempty and complete. Do not access other runs or earlier candidates.\n')
     (run/'prompt_effective.md').write_text(prompt)
     config = dict(is_azure=False, OPENAI_BASE_URL=PROVIDER, OPENAI_WIRE_API='responses',
         COI_HTTP_USER_AGENT='codex_cli_rs/0.114.0', COI_REASONING_EFFORT='xhigh', COI_REQUIRE_MODEL_MATCH=True,
@@ -140,9 +141,9 @@ def isci_one(run, domain, index):
         reader_source='public_original_with_explicit_structured_fallback',full_text_available='per_source_provenance',
         independent_run_index=index,domain_id=domain,transport_recovery_cycles=3)
     prompt=(ROOT/'inputs'/domain/'task-one.md').read_text()+(
-        '\n本轮只完成一个最终提案。使用完整原生 gap_finder → innovator → reviewer → report_writer 流程，'
-        '经过真实 reviewer 后输出一份完整 report.json。不得读取其他运行或其他方法的候选。'
-        '保留原生内部 revise/reject/survive 判断，不强制放行。\n')
+        '\nThis run completes exactly one final proposal. Use the full native gap_finder → innovator → reviewer → '
+        'report_writer workflow and, after a real reviewer pass, output one complete report.json. Do not read candidates '
+        'from other runs or other methods. Keep the native internal revise/reject/survive decisions; do not force a pass.\n')
     (native/'prompt_effective.md').write_text(prompt);save(native/'run_config.json',config)
     from ideascientist.harness.resilience import install
     from ideascientist.harness.client import AgenticLLMClient, LoggedLLMClient

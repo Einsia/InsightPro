@@ -14,8 +14,12 @@ class ContractTests(unittest.TestCase):
                 R.validate('relevance', {'relevance': {'score': invalid, 'reasoning': 'reason'}}, {})
 
     def test_chinese_transfer_quote_and_fabricated_quote(self):
+        # The mechanism and quotes stay Chinese on purpose: the generated proposals in the data are
+        # Chinese, and this test checks that a quote without whitespace word boundaries is grounded.
+        # mechanism: "We borrow stability analysis from control theory to bound step-wise reasoning errors."
+        # quote: "borrow stability analysis from control theory"; fabricated: "this quote does not appear in the proposal".
         raw={k:'supported' for k in ('source_setting','target_setting','transferred_mechanism','shared_structure','adaptation')}
-        raw.update(score=1,reasoning='结构支持',evidence_quote='从控制理论借用稳定性分析')
+        raw.update(score=1,reasoning='structure supported',evidence_quote='从控制理论借用稳定性分析')
         req={'mechanism':'我们从控制理论借用稳定性分析，用于约束逐步推理误差。'}
         self.assertEqual(R.validate('transfer',raw,req)['score'],1)
         raw['evidence_quote']='这段引文在提案中没有出现'

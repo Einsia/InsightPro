@@ -25,7 +25,7 @@ def main():
         env['LITGRAPH_CODEX_ENV_FILE'] = env['INSIGHTPRO_GPT_PROFILE_FILE']
     Path(env['INSIGHTPRO_SCRATCH']).mkdir(parents=True, exist_ok=True)
     args=sys.argv[2:]
-    # Generation model (default gpt-6-astra / xhigh on the configured endpoint); see README "生成模型".
+    # Generation model (default gpt-6-astra / xhigh on the configured endpoint); see README "Generation models".
     for flag, var in (('--model', 'INSIGHTPRO_GENERATION_MODEL'), ('--effort', 'INSIGHTPRO_GENERATION_EFFORT'),
                       ('--base-url', 'INSIGHTPRO_GENERATION_BASE_URL')):
         while flag in args:

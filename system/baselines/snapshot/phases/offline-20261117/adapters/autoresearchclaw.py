@@ -118,6 +118,7 @@ def run(domain, out, dry_run=False, resume_from_stage=None, transport_recovery=N
         for name in ['stage-01/goal.md', 'stage-02/problem_tree.md', 'stage-03/search_plan.yaml']:
             if not (out / 'native' / name).exists():
                 raise ValueError('Missing preserved native planning artifact: ' + name)
+    # The Chinese literal must match the frozen Chinese domain prompt ("propose 5" -> "propose 1").
     topic = domain["prompt"].replace("提出 5 条", "提出 1 条")
     config = RCConfig(
         project=ProjectConfig(name="ar-baseline-" + domain["id"], profile="ml_generic"),

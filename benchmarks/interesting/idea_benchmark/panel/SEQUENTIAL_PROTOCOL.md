@@ -1,81 +1,81 @@
-# 独立多模型循环阅卷 v1
+# Independent Multi-Model Sequential Panel v1
 
-本协议是新试验，不替换默认135条冻结集，不复用旧 panel 或单卡评分。
+This protocol is a new experiment; it does not replace the default frozen set of 135 items and does not reuse old panel or single-card scores.
 
-## 已实现流程
+## Implemented Flow
 
 ```mermaid
 flowchart TD
-  A[固定匿名卡片和共同顺序] --> B[Astra 独立评委]
-  A --> C[Opus 独立评委]
-  B --> D[本人预读前5张：仅笔记]
-  C --> E[本人预读前5张：仅笔记]
-  D --> F[本人预读第6至10张：仅笔记]
-  E --> G[本人预读第6至10张：仅笔记]
-  F --> H[从第11张开始：每5张一批正式评分]
-  G --> I[从第11张开始：每5张一批正式评分]
-  H --> J[每批最多回改1张此前评分卡；可不改]
-  I --> K[每批最多回改1张此前评分卡；可不改]
-  J --> L[继续后续批次；最后分两批补评前10张]
-  K --> M[继续后续批次；最后分两批补评前10张]
-  L --> N[独立评分与修改历史全部保存]
+  A[Fixed anonymous cards and a shared order] --> B[Astra independent judge]
+  A --> C[Opus independent judge]
+  B --> D[Own pre-reading of cards 1-5: notes only]
+  C --> E[Own pre-reading of cards 1-5: notes only]
+  D --> F[Own pre-reading of cards 6-10: notes only]
+  E --> G[Own pre-reading of cards 6-10: notes only]
+  F --> H[From card 11: formal scoring in batches of 5]
+  G --> I[From card 11: formal scoring in batches of 5]
+  H --> J[At most 1 previously scored card revised per batch, may revise none]
+  I --> K[At most 1 previously scored card revised per batch, may revise none]
+  J --> L[Continue with later batches, then finally backfill the first 10 cards in two batches]
+  K --> M[Continue with later batches, then finally backfill the first 10 cards in two batches]
+  L --> N[All independent scores and revision histories saved]
   M --> N
-  N --> O[并列展示最终分；两位数值齐全才计算均分]
+  N --> O[Final scores shown side by side, mean computed only when both numeric scores exist]
 ```
 
-- 每位评委仅一轮，多次调用是本轮内部阶段。两位评委可并行；同一评委的阶段严格串行。
-- 前10张不评分、不排名；不足5张的尾批仍是一个评分loop。
-- 后续新卡评完后，补评第1–5张、第6–10张；这两批也各允许最多回改1张之前已评分卡。末批之后直接结束。
-- 一张旧卡可被不同loop再次修改；同一loop不能修改两张卡，也不能把刚首次评分的卡作为回改对象。
-- 首次评分需达到最终交付标准，不能依赖日后改分。不要求必须修改，不设排名配额，不强迫分布。
-- 修改需完整提交八维评分、旧判断偏差、当前loop触发卡片、被修改卡的逐字原文证据。至少一个维度分数实际改变；总分程序重算。
-- “严格公平”“不暗中给预读卡打分”是提示词中的语义要求；程序不能验证模型未输出的内部思考。程序强制预读不提交assessment/revision，笔记禁止额外score字段，但不声称能证明所有文字理由公平。
+- Each judge has only one round; the multiple calls are stages within this round. The two judges may run in parallel; the stages of one judge run strictly in series.
+- The first 10 cards are not scored or ranked; a tail batch of fewer than 5 cards is still one scoring loop.
+- After the later new cards are scored, cards 1–5 and 6–10 are backfilled; each of these two batches also allows revising at most 1 previously scored card. The run ends directly after the last batch.
+- An earlier card can be revised again by different loops; one loop cannot revise two cards, nor can it revise a card that was just scored for the first time.
+- First scorings must meet the final delivery standard and cannot rely on later revisions. Revisions are not required, there are no ranking quotas, and no distribution is forced.
+- A revision must submit the complete eight-dimension assessment, the bias of the old judgment, the triggering cards in the current loop, and verbatim original-text evidence from the revised card. At least one dimension's score must actually change; the program recomputes the total.
+- "Strictly fair" and "do not secretly score pre-read cards" are semantic requirements in the prompt; the program cannot verify internal reasoning the model does not output. The program enforces that pre-reading submits no assessment/revision and that notes contain no extra score field, but it does not claim to prove that all written reasons are fair.
 
-## 上下文与独立性
+## Context and Independence
 
-每次请求新建会话，显式重放该评委自己的所有阅读笔记、尺度笔记、评分账本、修改历史，以及已见卡片原文。当前批次有完整原文；未来卡片不提供。不存在原生会话隐式续接或跨评委共享记忆。
+Each request opens a new session and explicitly replays all of that judge's own reading notes, scale notes, scoring ledger and revision history, as well as the original texts of the cards already seen. The current batch has complete original texts; future cards are not provided. There is no implicit continuation of native sessions and no memory shared across judges.
 
-评委只见匿名卡片、任务上下文、领域、约束、已有参考材料及本人状态；系统映射只用于报告。要求禁止工具/联网：Astra返回工具调用即拒收，Opus CLI使用空工具与空MCP配置。
+Judges see only anonymous cards, the task context, domain, constraints, any existing reference material and their own state; the system mapping is used only for reporting. Tools/internet are prohibited: an Astra response containing tool calls is rejected, and the Opus CLI uses empty tool and empty MCP configurations.
 
-Astra请求 gpt-6-astra/high；Opus请求 claude-opus-5-5/high。模型名称是请求身份，不独立保证网关上游实现。模型名单写入冻结配置，禁止退化为两个同模型实例。
+Astra requests gpt-6-astra/high; Opus requests claude-opus-5-5/high. Model names are the requested identities and do not independently guarantee the upstream implementation behind the gateway. The model list is written into the frozen configuration, and degrading to two instances of the same model is prohibited.
 
-随着卡片增加，完整原文与账本会扩大请求体；v1不静默裁剪、不自动摘要丢弃旧卡。超出上下文或网关失败时停在当前阶段，不伪造评分。扩大到大批次前需单独设计上下文预算。
+As cards accumulate, the complete original texts and ledger enlarge the request body; v1 does not silently truncate or automatically summarize away earlier cards. If the context is exceeded or the gateway fails, the run stops at the current stage without fabricating scores. A separate context budget must be designed before scaling to large batches.
 
-## 时间、失败与恢复
+## Time, Failure and Recovery
 
-预读每阶段45分钟；评分/补评每阶段90分钟；CLI结束/清理预留35秒。这是本地阶段预算，不保证外部网关允许同样长的连接；Opus沿用现有传输适配器，内部API请求超时仍为15分钟，可能提前失败。
+Each pre-reading stage has 45 minutes; each scoring/backfill stage has 90 minutes; 35 seconds are reserved for CLI exit/cleanup. This is a local stage budget and does not guarantee that the external gateway allows equally long connections; Opus keeps the existing transport adapter, whose internal API request timeout is still 15 minutes, so it may fail earlier.
 
-每次执行每个未完成阶段最多一个新尝试，无自动失败循环。失败不推进账本，整阶段通过校验后才接受。显式 `--retry-failed` 才允许再尝试历史失败阶段。检测到尚未核实退出的running尝试则阻止续跑。成功阶段复用且重验上下文哈希，不能重采样覆盖成功评分。
+Each execution makes at most one new attempt per incomplete stage, with no automatic failure loop. A failure does not advance the ledger; a stage is accepted only after it passes validation as a whole. Only an explicit `--retry-failed` allows another attempt at a historically failed stage. A detected running attempt whose exit has not been verified blocks resumption. Successful stages are reused with their context hashes re-verified; successful scores cannot be overwritten by resampling.
 
-accepted.json是阶段提交记录，state.json可从所有提交顺序重建；中断在提交与状态写入之间也能恢复。每位评委只读本人阶段记录。报告含首次分、最终分与全部改分记录，不混入旧协议分数。
+accepted.json is the stage commit record, and state.json can be rebuilt from all commits in order; an interruption between the commit and the state write can also be recovered. Each judge reads only its own stage records. The report contains first scores, final scores and all revision records, with no scores from old protocols mixed in.
 
-## 试验批次与使用
+## Pilot Batch and Usage
 
-默认30卡，6道共同任务×5系统：028、032、001、007、010、017。保留旧试验028/032，新增4个不同领域任务。任务选择不使用分数排名；来源是已冻结五组共同22题中的材料，因此属于成功共同子集，不代表完整生成成功率。
+The default is 30 cards, 6 shared tasks × 5 systems: 028, 032, 001, 007, 010, 017. The old pilot tasks 028/032 are kept, and 4 tasks from different fields are added. Task selection does not use score rankings; the source is material from the 22 shared tasks of the five frozen groups, so it is a successful shared subset and does not represent the complete generation success rate.
 
-前10张为028/032的五系统全部卡片，固定随机打散；其余20张另行固定打散。两个模型使用完全相同的顺序。前10张仍只有两个任务，可能影响尺度，不能声称无顺序或领域锚定偏差。
+The first 10 cards are all five systems' cards for 028/032, shuffled with a fixed seed; the remaining 20 cards are shuffled separately with a fixed seed. Both models use exactly the same order. The first 10 cards still cover only two tasks, which may affect the scale; it cannot be claimed that there is no order or domain anchoring bias.
 
-30卡每位评委8次阶段调用（2预读＋4新卡评分＋2补评），两模型计划16次调用、60份最终评分；失败重试另计，不是费用估计。
+With 30 cards, each judge makes 8 stage calls (2 pre-reading + 4 new-card scoring + 2 backfill); the two models plan 16 calls and 60 final assessments; failure retries are counted separately, and this is not a cost estimate.
 
 ```bash
-# 只准备材料与空报告；不调用模型
+# Prepare only the material and an empty report; does not call models
 python3 -m idea_benchmark.panel.sequential prepare
-# 真正调用两种模型；运行前确认凭证/额度可用
+# Actually call both models; confirm credentials/quota are available before running
 python3 -m idea_benchmark.panel.sequential run
-# 仅运行指定评委
+# Run only the specified judge
 python3 -m idea_benchmark.panel.sequential run --judge opus
-# 显式补试已失败阶段，每阶段一次
+# Explicitly retry failed stages, once per stage
 python3 -m idea_benchmark.panel.sequential run --judge opus --retry-failed
-# 不调用模型，只重新生成报告
+# Regenerate the report only, without calling models
 python3 -m idea_benchmark.panel.sequential report
-# 离线行为测试
+# Offline behavioral tests
 python3 -m unittest idea_benchmark.panel.test_sequential -v
 ```
 
-另选材料使用 `prepare --out 新目录 --source 来源目录 --tasks ...`，至少三道完整五系统任务；旧冻结目录拒绝覆盖。源输入/正文哈希校验，协议prompt、模型配置、顺序、卡片与代码哈希冻结，执行前重新校验。
+For other material, use `prepare --out new_directory --source source_directory --tasks ...`, with at least three tasks that have all five systems; old frozen directories refuse to be overwritten. Source inputs/body text are hash-checked; the protocol prompt, model configuration, order, cards and code hashes are frozen and re-verified before execution.
 
-## 统计解释
+## Statistical Interpretation
 
-七维总分沿用试验权重N .25、P .10、I .15、S .25、F .10、E .10、C .05；Interesting独立。任一加权维不可评则总分不可评。只有两位都有数值才给双评委均分，缺项不填零。均分不代表共识，跨模型一致不等于科学正确。
+The seven-dimension total keeps the pilot weights N .25, P .10, I .15, S .25, F .10, E .10, C .05; Interesting is independent. If any weighted dimension is unassessable, the total is unassessable. A two-judge mean is given only when both have numeric scores; missing items are not filled with zero. The mean does not represent consensus, and agreement across models does not mean scientific correctness.
 
-不新增单卡评审队列；旧单卡对照保留原处。新协议模型/effort/材料规模变化，不能将旧单卡分差直接归因为循环阅卷。若开展严格方法对照，应另做同模型同材料同effort的单卡组。
+No new single-card review queue is added; the old single-card control stays where it is. The new protocol changes model/effort/material scale, so differences from old single-card scores cannot be attributed directly to the sequential panel. A rigorous method comparison should use a separate single-card group with the same model, the same material and the same effort.

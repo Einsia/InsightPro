@@ -1,4 +1,6 @@
 """Format-only fallback with original character/UTF-8 spans; no guessed values."""
+# The Chinese alternatives in these patterns match CycleResearcher's reviewer output, which is written in Chinese
+# for the Chinese domain prompts; they are parser logic and must stay literal.
 import copy
 import re
 from bilingual_review_candidate import span, Rejected, require

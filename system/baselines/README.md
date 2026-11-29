@@ -1,59 +1,59 @@
-# 当前离线 AR baselines
+# Current offline AR baselines
 
-这里保存 2026-11-18 当前离线批次的七套 baseline 适配源码，以及共享断网执行、模型桥、本地文献访问、故障恢复和评分实现。[catalog.json](catalog.json) 记录比较范围和上游 commit。
+This directory holds the adapter sources for the seven baselines of the current offline batch (2026-11-18), together with the shared network-isolated execution, model bridge, local literature access, failure recovery, and scoring implementations. [catalog.json](catalog.json) records the comparison scope and the upstream commits.
 
-| 系统 | 范围 | 原生流程与适配 |
+| System | Scope | Native workflow and adaptation |
 |---|---|---|
-| [AutoResearchClaw](autoresearchclaw/README.md) | 主比较 | 原生 stages 1–9；止于提案 |
-| [Dr. Claw](dr_claw/README.md) | 主比较 | 原生构思、审阅、选择；取消额外的 30 轮硬上限 |
-| [ResearchAgent](researchagent/README.md) | 主比较 | 原生问题、方法、实验设计及验证；逐域 seed / 引用 / 实体输入 |
-| [CycleResearcher](cycleresearcher/README.md) | 主比较 | 每槽 10 候选，Standard Mode / 4 reviewers，官方教程 Top1 |
-| [SciAgents](sciagents/README.md) | 主比较 | 匹配领域图与原生对话；原图迁移单列 |
-| [DeepScientist](deepscientist/README.md) | 主比较 | 原生 idea stage、候选比较和选择；proposal-only 边界 |
-| [AI-Scientist v3 native ideation](ai_scientist_v3_native_ideation/README.md) | Additional | 原生 ideation 阶段单列 |
+| [AutoResearchClaw](autoresearchclaw/README.md) | Main comparison | Native stages 1–9; stops at the proposal |
+| [Dr. Claw](dr_claw/README.md) | Main comparison | Native ideation, review, and selection; our extra hard cap of 30 rounds removed |
+| [ResearchAgent](researchagent/README.md) | Main comparison | Native problem, method, experiment design, and validation; per-domain seed / citation / entity inputs |
+| [CycleResearcher](cycleresearcher/README.md) | Main comparison | 10 candidates per slot, Standard Mode / 4 reviewers, official tutorial Top1 |
+| [SciAgents](sciagents/README.md) | Main comparison | Matched domain graph and native conversation; the original-graph transfer is reported separately |
+| [DeepScientist](deepscientist/README.md) | Main comparison | Native idea stage, candidate comparison, and selection; proposal-only boundary |
+| [AI-Scientist v3 native ideation](ai_scientist_v3_native_ideation/README.md) | Additional | Native ideation stage, reported separately |
 
-现有 CoI、IdeaScientist 入口仍在仓库根目录的 [`baselines/`](../../baselines/)。已退休 AI-Researcher、旧在线运行和 source probes 不在本次方法清单中。
+The existing CoI and IdeaScientist entry points remain under [`baselines/`](../../baselines/) at the repository root. The retired AI-Researcher, the old online runs, and the source probes are not part of this method list.
 
-## 源码布局
+## Source layout
 
-`snapshot/` 保留部署源码的相对目录结构；[source_manifest.json](source_manifest.json) 逐文件记录原始与发布 SHA-256。这是部署适配器的源码快照，**不是已配好材料和准入凭据的即装即跑包**。源码保留原批次的目录名、机器路径、版本绑定和恢复约束，旧路径不能直接作为新机器的有效配置。
+`snapshot/` keeps the relative directory structure of the deployment sources; [source_manifest.json](source_manifest.json) records the original and released SHA-256 of every file. This is a source snapshot of the deployment adapters, **not a ready-to-run package with materials and admission credentials already configured**. The sources keep the original batch's directory names, machine paths, version bindings, and recovery constraints; the old paths are not a valid configuration on a new machine.
 
-- `snapshot/phases/offline-20261117/adapters/`：原生方法适配和隔离内模型客户端。
-- `snapshot/phases/offline-20261117/runtime/`：网络 namespace、只读挂载、Unix socket 模型桥。
-- `snapshot/phases/offline-20261117/services/local_literature/`：共享离线语料的构建、检索、阅读与核验。
-- `snapshot/phases/offline-20261117/scoring/`：当前 C/I/S 与 Novelty 评审。C/I/S 证据为 `offline_evidence.py`（offline-common-raw-evidence-v1）：只取共同冻结原始论文库的全文、摘要或元数据，不含 InsightPro 压缩的 insight/problem 条目。论文主结果的 Novelty 为逐份单卡评审（同一 `novelty_prompt.md`，单卡输入）；同系统、同模型、同领域五份原提案的 panel 是旧协议，单独留档。
-- `snapshot/phases/offline-20261117/staging/`：SciAgents、AI-Scientist v3 的集成版本。
-- `snapshot/phases/offline-20261117/state/`：版本化恢复程序源码；没有生产队列、运行状态、准入签发文件或历史 checkpoint。
-- `snapshot/adapters/common.py`：宿主模型传输与共享物理请求限流。凭据文件不在仓库；迁移时须配置自己的受保护凭据位置。
+- `snapshot/phases/offline-20261117/adapters/`: native method adapters and the in-isolation model client.
+- `snapshot/phases/offline-20261117/runtime/`: network namespace, read-only mounts, Unix-socket model bridge.
+- `snapshot/phases/offline-20261117/services/local_literature/`: building, searching, reading, and verifying the shared offline corpus.
+- `snapshot/phases/offline-20261117/scoring/`: the current C/I/S and Novelty judging. The C/I/S evidence comes from `offline_evidence.py` (offline-common-raw-evidence-v1): only full text, abstracts, or metadata from the common frozen raw-paper corpus, with no condensed InsightPro insight/problem entries. Novelty in the main results is judged one card at a time (the same `novelty_prompt.md`, single-card input); the panel of five original proposals from the same system, model, and domain is the old protocol and is archived separately.
+- `snapshot/phases/offline-20261117/staging/`: the integration versions of SciAgents and AI-Scientist v3.
+- `snapshot/phases/offline-20261117/state/`: sources of the versioned recovery programs; no production queue, run state, admission issuance files, or historical checkpoints.
+- `snapshot/adapters/common.py`: host-side model transport and the shared physical request limiter. Credential files are not in the repository; when migrating, configure your own protected credential location.
 
-CycleResearcher 当前选择入口是 `adapter_v5.py`：调用上游 parser、教程 `extract_average_rating` / `max`，保留候选原顺序。v4 文件保留为既有请求载体依赖，旧兼容解析和缺分即失败策略不参与 v5 选择。教程内部 fallback 数值也不等于 benchmark 原生失败零分。
+The current CycleResearcher selection entry point is `adapter_v5.py`: it calls the upstream parser and the tutorial's `extract_average_rating` / `max`, and keeps the original candidate order. The v4 files are kept as a dependency of the existing request carriers; the old compatibility parsing and the fail-on-missing-score policy take no part in v5 selection. The tutorial's internal fallback value is likewise not the benchmark's native-failure zero.
 
-## 协议
+## Protocol
 
-每个当前方法目标为 38 领域 × 5 个输出槽，Astra / xhigh。生成、评分和子代理的实际模型请求共用 **250** 上限；进程数和内部候选数不能替代实际请求数。
+Each current method targets 38 domains × 5 output slots, Astra / xhigh. Actual model requests for generation, scoring, and subagents share a cap of **250**; process counts and internal candidate counts do not substitute for actual request counts.
 
-研究工具只访问共同离线语料，公网不可达；模型 API 经宿主桥访问。运行前必须验收共同语料、断网边界、共享限流、原生 adapter、逐域材料和离线评分。扩大 scope 或并发配置不自动授予槽位准入。
+Research tools access only the common offline corpus, and the public network is unreachable; the model API is reached through the host bridge. Before running, the common corpus, the network-isolation boundary, the shared limiter, the native adapter, the per-domain materials, and offline scoring must all pass acceptance. Widening the scope or the concurrency configuration does not automatically grant slot admission.
 
-API、磁盘、适配器及外部评审错误按原输入、原 checkpoint 和成功缓存恢复；保留每次实际消耗，缺失用量保持未知。使用有界尝试与退避，一轮预算耗尽不等于永久完成。不能借重试选择更好的提案或评审。
+API, disk, adapter, and external judge errors are recovered from the original input, the original checkpoint, and the success cache; every actual consumption is kept, and missing usage stays unknown. Attempts are bounded with backoff; exhausting one round's budget does not mean permanent completion. Retries must not be used to pick a better proposal or review.
 
-原生失败零分需要独立证据并保留原 failure 类型。未尝试槽、API 失败、adapter-invalid 和 evaluation-failure 不填零。固定目标分母、真实成功均值和原生失败零分覆盖分别报告；指标不齐时完整均值未知。Novelty 缺合格五份 panel 时保持未知。
+A native-failure zero requires independent evidence and keeps the original failure type. Unattempted slots, API failures, adapter-invalid, and evaluation-failure are not filled with zeros. The fixed-target denominator, the true success mean, and the native-failure zero coverage are reported separately; when metrics are incomplete the full mean is unknown. Novelty stays unknown when a qualified five-proposal panel is missing.
 
-## 离线检查与复现依赖
+## Offline checks and reproduction dependencies
 
-在仓库根目录执行：
+Run from the repository root:
 
 ```bash
 python system/baselines/check.py
 python scripts/check_release.py
 ```
 
-检查只验证清单、Python 语法、源文件哈希、方法范围及运行产物排除规则，不导入执行 adapter，不发起网络或模型调用。通过检查表示源码包完整，不代表复现了 benchmark 分数或取得了任务准入。
+The checks only verify the manifests, Python syntax, source file hashes, method scope, and the run-artifact exclusion rules; they do not import or execute adapters, and make no network or model calls. Passing them means the source package is complete; it does not mean the benchmark scores were reproduced or task admission was obtained.
 
-实际运行还需要：
+An actual run additionally needs:
 
-1. 各方法 `source.json` 指定 commit 的上游源码和各自依赖环境；上游仓库未整体重复打包，许可说明随方法保存。
-2. 独立准备并冻结的共同语料、逐域 seed / 图 / 实体材料与输入哈希；旧聊天和旧在线结果不能作为新输入。
-3. 配置本机路径、只读挂载、模型凭据及共享 250 请求锁池，验证隔离后运行。
-4. 对新路径和实际源码重新验收，建立版本化 route / manifest / admission；不能复制旧批次授权或成功记录跳过验证。
+1. The upstream source at the commit specified in each method's `source.json`, plus its dependency environment; upstream repositories are not repackaged in full, and license notices are kept with each method.
+2. An independently prepared and frozen common corpus, per-domain seed / graph / entity materials, and input hashes; old chats and old online results cannot serve as new inputs.
+3. Configured local paths, read-only mounts, model credentials, and the shared 250-request lock pool, with isolation verified before running.
+4. Fresh acceptance against the new paths and actual sources, with a versioned route / manifest / admission; old batch authorizations or success records cannot be copied to skip verification.
 
-本次发布没有调用模型或改写正在运行的实验。原始结果、请求日志、用量、数据库、图数据、密钥和论文不在源码包内。当前 Astra 与另行规划的 unified-matrix 继续分开追踪，源码发布不表示两者已跑完。
+This release made no model calls and did not modify any running experiment. Raw results, request logs, usage, databases, graph data, keys, and papers are not in the source package. The current Astra batch and the separately planned unified-matrix are still tracked apart; publishing the sources does not mean either has finished.

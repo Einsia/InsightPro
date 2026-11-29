@@ -1,36 +1,36 @@
-# Benchmark 评测：Generation、Reconstruction、IS
+# Benchmark Evaluation: Generation, Reconstruction, IS
 
-三类评测都分别报告 **GPT（Astra / xhigh）和 Claude（Opus 5.5 / xhigh）**。
-每份输出由每位裁判独立评一次；生成模型与裁判模型分开登记。每个生成模型使用独立输入、manifest 和输出目录，两位裁判不共享评分历史，分数不混成一个均值。
+All three evaluations report **GPT (Astra / xhigh) and Claude (Opus 5.5 / xhigh)** separately.
+Each output is scored once, independently, by each judge; generation models and judge models are registered separately. Each generation model uses its own inputs, manifest and output directory, the two judges share no scoring history, and their scores are not merged into one mean.
 
-| Benchmark | 指标 | 说明与源码 |
+| Benchmark | Metrics | Description and source |
 |---|---|---|
-| **Generation** | **C、N、S、I** | [四维定义与命令](generation/README.md)；[Reviewer](reviewer/pipeline.py) 和 [Novelty](interesting/read_all.py) |
-| **Reconstruction** | Grade、方向命中率、机制命中率 | [历史重建协议与命令](reconstruction/README.md)；[匹配 rubric](founder/rubric.py) |
-| **IS** | 六维质量、质量均值、文献新颖性、结构迁移 | [适配范围与命令](is/README.md)；[请求构造与校验](ideascientist/rescore.py) |
+| **Generation** | **C, N, S, I** | [Four-dimension definitions and commands](generation/README.md); [Reviewer](reviewer/pipeline.py) and [Novelty](interesting/read_all.py) |
+| **Reconstruction** | Grade, direction hit rate, mechanism hit rate | [Historical reconstruction protocol and commands](reconstruction/README.md); [matching rubric](founder/rubric.py) |
+| **IS** | Six quality dimensions, quality mean, literature novelty, structural transfer | [Adaptation scope and commands](is/README.md); [request construction and validation](ideascientist/rescore.py) |
 
-统一入口是 [`evaluate.py`](evaluate.py)，报告映射与完整性检查在 [`shared/paper_report.py`](shared/paper_report.py)。原来的 `run.py reviewer / interesting / founder / ideascientist` 入口仍保留；原 prompt、原始评分字段和成功缓存不重写。
+The unified entry point is [`evaluate.py`](evaluate.py); report mapping and completeness checks are in [`shared/paper_report.py`](shared/paper_report.py). The original `run.py reviewer / interesting / founder / ideascientist` entry points are kept; the original prompts, raw scoring fields and success caches are not rewritten.
 
 ```bash
 python benchmarks/evaluate.py --help
 ```
 
-## 共同输入与运行规则
+## Shared Inputs and Run Rules
 
-- 研究资料来自本地离线语料或冻结证据包，模型 API 可以使用。新入口的 C/S/I 取证只接受本机离线 LitGraph 服务；已有完整证据时直接复用。评分会话禁用研究工具。部署仍须对研究进程实施网络隔离，地址检查不替代断网。
-- Generation N逐份独立评审，保留同一原提案、原rubric及该版本中各裁判自己的成功缓存。旧五份panel协议单独留档，分数不能复用为新版N。`prepare`、`check`、`report` 不调用模型；`run` 调用模型。
-- 新入口允许将单次运行评分 worker 提高至 **200** 以内，默认配额保持较小。当前实验的生成、评分、子代理及其他批次共用同一个物理请求限流桥，实际模型请求合计硬上限 **200**（2026-11-19最新授权）。批量评分配额为GPT 128、Claude 12、Reconstruction/IS 4，合计144；运行多个命令时也必须共享准入，不能各自占满200。CLI 的 worker 参数本身不提供跨进程限流。
-- 凭据由受保护 profile 或环境加载，配置见根目录 `.env.example`。不提交凭据、真实运行日志或私有配置。
-- API/适配/评审故障按原输入和 checkpoint 有界重试、退避，保留成功步骤和实际消耗。明确策略拒评不通过换 key、模型或 provider 绕过。
+- Research material comes from a local offline corpus or a frozen evidence packet; model APIs may be used. C/S/I evidence acquisition in the new entry point accepts only the local offline LitGraph service; when complete evidence already exists, it is reused directly. Research tools are disabled in scoring sessions. Deployments must still network-isolate research processes; address checks do not replace disconnection.
+- Generation N is reviewed independently per proposal, keeping the same original proposal, the original rubric and each judge's own success cache for that version. The old five-proposal panel protocol is archived separately, and its scores cannot be reused as the new-version N. `prepare`, `check` and `report` do not call models; `run` does.
+- The new entry point allows raising the scoring workers of a single run to at most **200**; the default quota stays small. Generation, scoring, subagents and other batches of the current experiment share one physical request rate-limiting bridge, with a combined hard cap of **200** actual model requests (latest authorization, 2026-11-19). The batch scoring quotas are GPT 128, Claude 12 and Reconstruction/IS 4, 144 in total; when running several commands they must also share admission and cannot each take all 200. The CLI worker parameter by itself provides no cross-process rate limiting.
+- Credentials are loaded from a protected profile or the environment; see `.env.example` in the repository root for configuration. Do not commit credentials, real run logs or private configuration.
+- API/adaptation/review failures are retried a bounded number of times with backoff from the original input and checkpoint, keeping successful steps and actual usage. An explicit policy refusal to review is not bypassed by switching keys, models or providers.
 
-## 覆盖与报告
+## Coverage and Reporting
 
-Generation 默认每系统/生成模型 **38 × 5 = 190** 个目标槽，两裁判各有该分母。报告保存真实有效数、成功均值、确认原生失败零数、已覆盖均值与缺失数；只有该指标目标全部覆盖，才给 `full_mean`。待启动、缺原提案、API失败、adapter_invalid、外部评审失败不能自动填零；临时零分情景不写回原评审。N每份独立输入，同领域未满五份也可先评已有提案。
+By default Generation has **38 × 5 = 190** target slots per system/generation model, and each of the two judges has this denominator. The report keeps the actual valid count, the success mean, the number of confirmed native-failure zeros, the covered mean and the missing count; `full_mean` is given only when all targets of the metric are covered. Not yet started, missing original proposal, API failure, adapter_invalid and external review failure cannot be automatically filled with zero; temporary zero-score scenarios are not written back to the original reviews. N takes each proposal as a separate input, so existing proposals can be scored before a domain has all five.
 
-原生失败零是 benchmark outcome，不是裁判评分。公开入口的旧 `zero_score_outcomes.json` 只接纳既有、可验证的原生查新终止类型，不是任意失败标签的通用认证器。当前 AR 批次的逐槽认证及离线评分快照见 [system/baselines](../system/baselines/README.md)。
+A native-failure zero is a benchmark outcome, not a judge score. The old `zero_score_outcomes.json` of the public entry point only admits existing, verifiable native prior-art-search termination types; it is not a general certifier for arbitrary failure labels. Per-slot certification for the current AR batch and the offline scoring snapshot are in [system/baselines](../system/baselines/README.md).
 
-Top1 必须是外部评审前选择器记录的第一名。卡片/Blueprint、不同取证协议、生成模型和历史三次复评结果分别保存。IS 的已有输出适配不定义原论文 Overall，不用六维均值冒充 Overall。
+Top1 must be the first-ranked item recorded by the selector before external review. Card/Blueprint results, different evidence protocols, generation models and historical three-repeat review results are saved separately. The IS adaptation of existing outputs does not define the original paper's Overall, and the six-dimension mean is not passed off as Overall.
 
-## 源码范围
+## Source Scope
 
-公开可移植入口提供单次双裁判流程及论文报告层。原 Reviewer 的 `N` 在论文中显示为 Contribution（C）；论文 Novelty（N）来自独立 Interesting 分数除以20，二者不可混淆。当前 AR 离线取证、材料版本和恢复有[独立源码快照](../system/baselines/README.md)。论文分数的 C/I/S 证据来自该快照中的离线原始论文库协议（offline-common-raw-evidence-v1：只给原始论文的全文、摘要或元数据，不含 InsightPro 压缩的 insight/problem 条目），Novelty 为逐份单卡评审；新入口的 LitGraph 条目取证是便携版本，没有用来产生论文分数，详见 [Reviewer 说明](reviewer/README.md)。离线检查通过不表示已经用新入口重跑并复现论文分数。
+The public portable entry point provides the single-pass dual-judge flow and the paper reporting layer. The original Reviewer's `N` is displayed in the paper as Contribution (C); the paper's Novelty (N) comes from the independent Interesting score divided by 20, and the two must not be confused. The current AR offline evidence acquisition, material versions and recovery have an [independent source snapshot](../system/baselines/README.md). The C/I/S evidence for the paper scores comes from the offline raw-paper-library protocol in that snapshot (offline-common-raw-evidence-v1: it provides only the full text, abstract or metadata of raw papers, with no condensed InsightPro insight/problem entries), and Novelty is a per-proposal single-card review; the LitGraph entry evidence acquisition of the new entry point is a portable version that was not used to produce the paper scores; see the [Reviewer notes](reviewer/README.md) for details. Passing the offline checks does not mean the paper scores have been rerun and reproduced with the new entry point.

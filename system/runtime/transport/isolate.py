@@ -1,23 +1,27 @@
-"""隔离工作区：截断轮的 scout 和模板命名 agent 都在这里跑。
+"""Isolated workspace: the scouts of cutoff rounds and the template-naming agents all run here.
 
-每个 agent 是 bubblewrap 里的一个 `claude -p`：
-  文件系统  只有系统目录（只读）、/work（本轮工作区）、它自己的 HOME、私有 /tmp；宿主的 /cluster 整个看不见
-  网络      没有。唯一出口是宿主侧的 API 闸门（api_gate.py）：只转发 /v1/messages，换上真凭据，
-            拒绝服务端工具（web_search 等）和 MCP 连接器；任何隧道/其他请求都拒绝并记日志。
-            真凭据不进命名空间，agent 只拿到一个假 token
-  harness   全新 HOME：没有用户设置、hooks、技能、插件、MCP、自动记忆；cwd=/work，上级目录没有 CLAUDE.md / AGENTS.md；
-            内置工具由 --tools 限定
+Each agent is one `claude -p` inside bubblewrap:
+  filesystem  only system directories (read-only), /work (this round's workspace), its own HOME and a private /tmp;
+              the host's /cluster is entirely invisible
+  network     none. The only egress is the host-side API gate (api_gate.py): it forwards only /v1/messages, swaps in
+              the real credentials, and rejects server-side tools (web_search etc.) and MCP connectors; any tunnel or
+              other request is rejected and logged. Real credentials never enter the namespace; the agent only gets a
+              fake token
+  harness     a fresh HOME: no user settings, hooks, skills, plugins, MCP or auto-memory; cwd=/work, and no parent
+              directory contains a CLAUDE.md / AGENTS.md; built-in tools are restricted by --tools
 
-宿主上的一轮目录（run）：
-  run/work/             → /work            只读：lit.db、fetched/（只有库里作品的全文，且过了泄漏扫描）、tools/、templates/
-  run/work/ideas/       → /work/ideas      读写：卡池、邮件、裁决
-  run/work/out/         → /work/out        读写：命名等任务的产物
-  run/homes/<agent>/    → /home/agent      每个 agent 一份
-  ~/.claude/projects/-litgraph-<tag>-<agent>/ → /home/agent/.claude/projects/-work
-                                            会话 jsonl 落在宿主，前端、agit、审计照常能找到
-  run/gate/<agent>.sock → /run/gate/egress.sock   （api_gate.py 的 socket；日志在 run/gate/egress.log）
+One round's directory (run) on the host:
+  run/work/             -> /work            read-only: lit.db, fetched/ (only full texts of works in the library,
+                                            and only after the leak scan), tools/, templates/
+  run/work/ideas/       -> /work/ideas      read-write: card pool, mail, verdicts
+  run/work/out/         -> /work/out        read-write: outputs of naming and similar tasks
+  run/homes/<agent>/    -> /home/agent      one per agent
+  ~/.claude/projects/-litgraph-<tag>-<agent>/ -> /home/agent/.claude/projects/-work
+                                            session jsonl lands on the host, so the frontend, agit and audits find it as usual
+  run/gate/<agent>.sock -> /run/gate/egress.sock   (the api_gate.py socket; its log is run/gate/egress.log)
 
-泄漏扫描（scan）以"全库有、截断库没有"的作品为准：它们的编号、arXiv 号、标题，外加截断月及以后的 arXiv 号。
+The leak scan (scan) is keyed on works that are "in the full library but not in the cutoff library": their IDs,
+arXiv IDs and titles, plus any arXiv ID from the cutoff month onwards.
 """
 import glob, json, os, re, shutil, sqlite3, subprocess, sys, time
 from collections import defaultdict
@@ -28,10 +32,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 AI_HOME = (os.path.join(os.path.dirname(os.environ['LITGRAPH_DATA_ROOT']), 'ai-home')
            if os.environ.get('LITGRAPH_DATA_ROOT') else
            os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), 'ai-home'))
-# ai-home/bin 包装脚本会 source env.sh 并修改 HOME，导致 bwrap 沙箱里写只读路径。
-# 直接找到真实二进制，绕过 wrapper 脚本。
+# The ai-home/bin wrapper scripts source env.sh and change HOME, which makes the bwrap sandbox write to read-only paths.
+# Locate the real binaries directly and bypass the wrapper scripts.
 def _resolve_bin(name):
-    """集群侧：~/.local/bin/<name> 就是真实二进制（或指向它的软链）。"""
+    """Cluster side: ~/.local/bin/<name> is the real binary (or a symlink to it)."""
     import pwd as _pwd
     real_home = _pwd.getpwuid(os.getuid()).pw_dir
     p = os.path.join(real_home, '.local', 'bin', name)
@@ -40,21 +44,21 @@ def _resolve_bin(name):
     return os.path.realpath(os.path.join(H, '.local', 'bin', name))
 
 def _resolve_claude_real():
-    """AWS 侧：wrapper 在 ai-home/bin/claude，真实二进制通过软链在 ai-home/.local/bin/claude → .local/share/claude/versions/X。"""
+    """AWS side: the wrapper is ai-home/bin/claude; the real binary is reached via the symlink ai-home/.local/bin/claude -> .local/share/claude/versions/X."""
     import pwd as _pwd
     real_home = _pwd.getpwuid(os.getuid()).pw_dir
     ai_home = AI_HOME
-    # ai-home/.local/bin/claude 是软链，realpath 直接跳到真实二进制
+    # ai-home/.local/bin/claude is a symlink; realpath jumps straight to the real binary
     ai_local_bin = os.path.join(ai_home, '.local', 'bin', 'claude')
     if os.path.isfile(ai_local_bin):
         return os.path.realpath(ai_local_bin)
-    # 集群侧
+    # Cluster side
     return _resolve_bin('claude')
 
 CLAUDE_BIN = os.environ.get('INSIGHTPRO_CLAUDE_RAW_BIN') or _resolve_claude_real()
 
 def _resolve_codex_real():
-    """AWS 侧：wrapper 在 ai-home/bin/codex，真实二进制在 ai-home/.local/lib/ai-tools/codex。"""
+    """AWS side: the wrapper is ai-home/bin/codex; the real binary is ai-home/.local/lib/ai-tools/codex."""
     import pwd as _pwd
     real_home = _pwd.getpwuid(os.getuid()).pw_dir
     ai_home = AI_HOME
@@ -63,15 +67,15 @@ def _resolve_codex_real():
         return real_bin
     return _resolve_bin('codex')
 _CODEX_REAL = os.environ.get('INSIGHTPRO_CODEX_RAW_BIN') or _resolve_codex_real()
-CODEX_DIR = os.path.dirname(_CODEX_REAL)   # codex 真实二进制目录，同目录还有 codex-code-mode-host
+CODEX_DIR = os.path.dirname(_CODEX_REAL)   # directory of the real codex binary; codex-code-mode-host lives next to it
 def _find_py_prefix():
-    # 优先环境变量覆盖
+    # An environment variable override takes precedence
     if os.environ.get('LITGRAPH_PY_PREFIX'):
         return os.environ['LITGRAPH_PY_PREFIX']
-    # 集群侧：/opt/aiext
+    # Cluster side: /opt/aiext
     if os.path.isfile('/opt/aiext/bin/python3.12'):
         return '/opt/aiext'
-    # AWS 侧：uv 安装的 cpython-3.12，从真实系统 HOME 找
+    # AWS side: the uv-installed cpython-3.12, looked up from the real system HOME
     import pwd as _pwd, glob as _g
     real_home = _pwd.getpwuid(os.getuid()).pw_dir
     uv_py = os.path.join(real_home, '.local', 'share', 'uv', 'python')
@@ -79,18 +83,18 @@ def _find_py_prefix():
         for d in sorted(_g.glob(os.path.join(uv_py, pat)), reverse=True):
             if os.path.isfile(os.path.join(d, 'bin', 'python3.12')):
                 return d
-    return '/opt/aiext'   # fallback（让 bwrap 报错而不是静默用错 python）
-PY_PREFIX = _find_py_prefix()       # python3.12 在这里；系统的 /usr/bin/python3 是 3.6
-PORT = 18888                        # 命名空间里转发桥监听的端口（每个命名空间各有一份回环）
+    return '/opt/aiext'   # fallback (let bwrap fail loudly rather than silently use the wrong python)
+PY_PREFIX = _find_py_prefix()       # python3.12 lives here; the system /usr/bin/python3 is 3.6
+PORT = 18888                        # port the forwarding bridge listens on inside the namespace (each namespace has its own loopback)
 TOOLS = ['Bash', 'Read', 'Write', 'Edit', 'Grep', 'Glob']
-WEB_TOOLS = ['WebSearch', 'WebFetch']          # 只在预测轮给（闸门同时要开 --allow-web）
+WEB_TOOLS = ['WebSearch', 'WebFetch']          # granted only in prediction rounds (the gate must also be started with --allow-web)
 API_ENV = os.path.join(os.environ.get('LITGRAPH_SECRETS_DIR', f'{H}/.config/litgraph'), 'api.env')
 DROP_TABLES = ('template_matches', 'versions', 'gdf', 'resolve', 'rounds', 'axes')
-# 审计时要人工看一眼的命令：联网、取凭据、直接调 API
+# commands an auditor should eyeball: network access, credential access, direct API calls
 SUSPICIOUS = re.compile(r'\bcurl\b|\bwget\b|\bncat\b|\bnc\s|/dev/tcp|urllib|import requests|requests\.(?:get|post)|'
                         r'http\.client|socket\.socket|\baiohttp\b|\bhttpx\b|127\.0\.0\.1|v1/messages|'
                         r'/proc/(?:\d+|self)/environ|\benviron\b|AUTH_TOKEN|API_KEY|/run/gate|web_search|web_fetch', re.I)
-WORK_TOOLS = {                      # 拷进 /work/tools 的工具：宿主路径 → 文件名
+WORK_TOOLS = {                      # tools copied into /work/tools: host path -> file name
     f'{ROOT}/tools/paper_web.py': 'paper_web.py',
     f'{ROOT}/tools/library_query.py': 'library_query.py',
     f'{ROOT}/tools/library_client.py': 'library_client.py',
@@ -104,13 +108,13 @@ WORK_TOOLS = {                      # 拷进 /work/tools 的工具：宿主路�
     f'{ROOT}/tools/base_space.py': 'base_space.py',
     f'{ROOT}/tools/mine_templates.py': 'mine_templates.py',
     f'{ROOT}/tools/templates.py': 'templates.py',
-    f'{ROOT}/tools/rule_lens.py': 'rule_lens.py',           # 规则的跨方向实例与检索
+    f'{ROOT}/tools/rule_lens.py': 'rule_lens.py',           # cross-domain instances of a rule, and rule retrieval
     f'{ROOT}/tools/rule_predicates.py': 'rule_predicates.py',
-    f'{ROOT}/tools/around.py': 'around.py',                 # 主干 + Svalbard 卫星（读 /work/sv.db）
+    f'{ROOT}/tools/around.py': 'around.py',                 # main library + Svalbard satellites (reads /work/sv.db)
 }
 
 
-# ---------------------------------------------------------------- 凭据与出口
+# ---------------------------------------------------------------- credentials and egress
 
 def api_env():
     env = {'ANTHROPIC_BASE_URL': os.environ.get('ANTHROPIC_BASE_URL', 'https://sbtunnel.xiaoaojianghu.fun')}
@@ -126,7 +130,7 @@ SUB2API_ENV = os.path.join(os.environ.get('LITGRAPH_SECRETS_DIR', f'{H}/.config/
 
 
 def sub2api_env():
-    """codex 用的 OpenAI 兼容中转（sub2api）：SUB2API_BASE_URL / SUB2API_API_KEY，可选 CODEX_MODEL、SUB2API_PRICE_{IN,CACHED,OUT}（$/百万 token）。"""
+    """OpenAI-compatible relay (sub2api) used by codex: SUB2API_BASE_URL / SUB2API_API_KEY, optional CODEX_MODEL and SUB2API_PRICE_{IN,CACHED,OUT} ($ per million tokens)."""
     env = {}
     if not os.environ.get('LITGRAPH_CODEX_ENV_FILE') and os.environ.get('OPENAI_API_KEY'):
         return {'SUB2API_BASE_URL': os.environ.get('OPENAI_BASE_URL', 'https://sbtunnel.xiaoaojianghu.fun/v1'), 'SUB2API_API_KEY': os.environ['OPENAI_API_KEY']}
@@ -169,7 +173,7 @@ def upstream_proxy():
 
 
 class Gate:
-    """一轮一个 API 闸门进程（api_gate.py），每个 agent 一个 socket，日志里能分清是谁发的请求。"""
+    """One API gate process (api_gate.py) per round and one socket per agent, so the log shows which agent sent each request."""
 
     def __init__(self, run, agents, allow_web=False):
         self.run, self.agents, self.p, self.allow_web = run, list(agents), None, allow_web
@@ -187,8 +191,9 @@ class Gate:
         return f'{short_dir}/{agent}.sock'
 
     def start(self):
-        # 续跑时上一次的 socket 文件还在：不先删，下面的等待会立刻返回，bwrap 就把还没被新闸门替换的
-        # 旧 socket 绑进沙箱，agent 连上的是没人监听的死 socket（ECONNRESET，闸门日志里一条请求都没有）
+        # On a resumed run the previous socket files still exist. If they are not removed first, the wait below returns
+        # at once and bwrap binds the old socket, not yet replaced by the new gate, into the sandbox; the agent then
+        # connects to a dead socket nobody listens on (ECONNRESET, and not a single request in the gate log)
         for a in self.agents:
             try:
                 os.remove(self.sock(a))
@@ -202,9 +207,9 @@ class Gate:
             if all(os.path.exists(self.sock(a)) for a in self.agents):
                 return self
             if self.p.poll() is not None:
-                raise RuntimeError(f'出口闸门没起来，看 {self.run}/gate/gate.out')
+                raise RuntimeError(f'Egress gate failed to start; see {self.run}/gate/gate.out')
             time.sleep(0.1)
-        raise RuntimeError('出口闸门 socket 等不到')
+        raise RuntimeError('Timed out waiting for the egress gate socket')
 
     def stop(self):
         if self.p and self.p.poll() is None:
@@ -221,20 +226,21 @@ class Gate:
         self.stop()
 
 
-# ---------------------------------------------------------------- 泄漏标记
+# ---------------------------------------------------------------- leak markers
 
 def norm(s):
     return re.sub(r'[^a-z0-9]+', ' ', (s or '').lower()).strip()
 
 
 class Markers:
-    """截断后才有的东西。full_db 是全库，cut_db 是截断库，cutoff 是 'YYYY-MM'。
+    """Things that only exist after the cutoff. full_db is the full library, cut_db the cutoff library, cutoff is 'YYYY-MM'.
 
-    "全库有、截断库没有"的作品分两档：
-      确定  按 arXiv 年月或带月份的日期落在截断月及以后（评测的真值论文都在这里）
-      不确定 只有年份、按规则当截断后处理；其中不少其实更早（库里日期记错了），
-            截断前的论文引用它们是正常的
-    命中类别：work / arxiv / title 是硬泄漏；work? / title? / date 只是提示。
+    Works that are "in the full library but not in the cutoff library" fall into two tiers:
+      known      their arXiv year-month, or a date with a month, falls in the cutoff month or later
+                 (all ground-truth papers of the evaluation are here)
+      uncertain  only a year is known and the rule treats them as post-cutoff; many are actually older (the
+                 library has the wrong date), and pre-cutoff papers citing them is normal
+    Hit categories: work / arxiv / title are hard leaks; work? / title? / date are only hints.
     """
     HARD = {'work', 'arxiv', 'title'}
 
@@ -246,8 +252,10 @@ class Markers:
         absent = {w for (w,) in full.execute('select work_id from works')} - \
                  {w for (w,) in cut.execute('select work_id from works')}
         arx = dict(full.execute("select work_id, value from identifiers where type='arxiv'"))
-        # 截断库里没有的作品不全是截断后的：按方向建的截断库本来就不收别的方向，10-07 导入的 6 万篇会议论文也大多更早。
-        # 只把日期上落在截断后的当标记（口径同 build_cutoff.is_post），否则几乎每篇全文都会因为引了某篇会议论文被剔掉
+        # Not every work missing from the cutoff library is post-cutoff: a per-domain cutoff library never contains other
+        # domains, and most of the 60k conference papers imported on 10-07 are older as well. Only works whose date falls
+        # after the cutoff become markers (same rule as build_cutoff.is_post); otherwise almost every full text would be
+        # dropped for citing some conference paper
         self.known, self.uncertain = set(), set()
         for w, e in full.execute('select work_id, earliest from works'):
             if w in absent:
@@ -267,19 +275,20 @@ class Markers:
             if w in post and len(n) >= 24:
                 self.titles[n[:48]] = w
         self.cutoff = cutoff
-        # 太泛的标题串不当标记：截断库自己的标题/摘要里就出现过的（如 "Memory for Large Language Models"
-        # 是 HippoRAG（2024-05）标题的一部分），看到它说明不了看到了截断后的论文
+        # Overly generic title strings are not markers: if one already occurs in the cutoff library's own titles/abstracts
+        # (e.g. "Memory for Large Language Models" is part of the title of HippoRAG (2024-05)), seeing it does not show
+        # that a post-cutoff paper was seen
         self.generic = self._generic_titles(cut_db, cut)
         for k in self.generic:
             self.titles.pop(k, None)
         self.title_lens = sorted({len(t) for t in self.titles})
-        self.yymm = cutoff[2:4] + cutoff[5:7]      # arXiv 号前四位
+        self.yymm = cutoff[2:4] + cutoff[5:7]      # first four digits of an arXiv ID
         self.re_w = re.compile(r'\bW\d{5}\b')
         self.re_ax = re.compile(r'(?<![\d.])(\d{4})\.(\d{4,5})(?![\d])')
         self.re_date = re.compile(r'\b(20\d\d)-(0[1-9]|1[0-2])\b')
 
     def _generic_titles(self, cut_db, cut):
-        """截断库的标题和摘要里出现过的标题串。逐个子串查找要一两分钟，结果缓存在截断库旁边，只补查新出现的标题。"""
+        """Title strings that occur in the cutoff library's titles and abstracts. The substring search takes a minute or two, so the result is cached next to the cutoff library and only newly seen titles are checked."""
         cache = f'{os.path.splitext(cut_db)[0]}.generic_titles.json'
         d = {'checked': [], 'generic': []}
         if os.path.exists(cache) and os.path.getmtime(cache) >= os.path.getmtime(cut_db):
@@ -296,7 +305,7 @@ class Markers:
         return set(d['generic'])
 
     def find(self, text):
-        """返回 [(类别, 命中串)]。"""
+        """Return [(category, matched string)]."""
         hits = []
         for w in set(self.re_w.findall(text)):
             if w in self.known:
@@ -307,7 +316,8 @@ class Markers:
             ax = f'{a}.{b}'
             if ax in self.arxiv or (self.yymm <= a <= '2712' and '01' <= a[2:] <= '12'):
                 hits.append(('arxiv', ax))
-        # 标题：在每个词首位置按各长度查哈希表（原来逐个标题做子串查找，库到 6 万篇后一份库要扫半小时）
+        # Titles: look up a hash table for every length at every word start (the old per-title substring search took half
+        # an hour per library once the library reached 60k papers)
         n = norm(text)
         starts = [0] + [i + 1 for i, ch in enumerate(n) if ch == ' ']
         for L in self.title_lens:
@@ -340,7 +350,7 @@ RE_DATES = [
 
 
 def late_dates(text, cutoff):
-    """全文里落在截断月及以后的日期（任何写法）。修订过的版本常留下这种痕迹，例如参考文献的 Accessed 日期。"""
+    """Dates in a full text that fall in the cutoff month or later (any notation). Revised versions often leave such traces, e.g. the Accessed date of a reference."""
     cut = (int(cutoff[:4]), int(cutoff[5:7]))
     out = set()
     for rx, ym in RE_DATES:
@@ -352,7 +362,7 @@ def late_dates(text, cutoff):
 
 
 def scan_paths(paths, markers, skip=()):
-    """扫目录/文件（.db 用 iterdump 转文本）。返回 {文件: [(类别, 命中)]}，只列有命中的。"""
+    """Scan directories/files (.db is converted to text with iterdump). Return {file: [(category, hit)]}, listing only files with hits."""
     out = {}
     files = []
     for p in paths:
@@ -378,25 +388,26 @@ def scan_paths(paths, markers, skip=()):
     return out
 
 
-# ---------------------------------------------------------------- 工作区
+# ---------------------------------------------------------------- workspace
 
 def prepare(run, db, markers, template_files=()):
-    """建 run/work：库、全文（过扫描）、工具、模板、空的卡池/邮件/裁决目录。返回准备报告。"""
+    """Build run/work: library, full texts (after scanning), tools, templates and empty card pool/mail/verdict directories. Return the preparation report."""
     work = f'{run}/work'
     if os.path.exists(f'{work}/ideas/pool') and glob.glob(f'{work}/ideas/pool/c-*.json'):
-        raise RuntimeError(f'{work} 里已经有卡片了：每一轮必须用新的 run 目录')
+        raise RuntimeError(f'{work} already contains cards: every round needs a fresh run directory')
     for d in ('tools', 'templates', 'fetched', 'out', 'ideas/pool', 'ideas/idea_verdicts',
               'ideas/mail/inbox', 'ideas/mail/cursor', 'ideas/mail/threads'):
         os.makedirs(f'{work}/{d}', exist_ok=True)
     os.makedirs(f'{run}/homes', exist_ok=True)
 
-    # 用 sqlite 的 backup 拷库：全库轮开跑时扩充可能正在写 lit.db（close 的 ingest 整表重建），直接拷文件会拷到写了一半的库
+    # Copy the library with sqlite's backup: when a full-library round starts, an expansion may be writing lit.db
+    # (the close ingest rebuilds whole tables), and a plain file copy could capture a half-written library
     src = sqlite3.connect(db, timeout=300)
     if hasattr(src, 'backup'):
         dst = sqlite3.connect(f'{work}/lit.db')
         src.backup(dst)
         dst.close()
-    else:                                    # 系统 python 3.6 没有 backup
+    else:                                    # the system python 3.6 has no backup
         shutil.copy2(db, f'{work}/lit.db')
     src.close()
     con = sqlite3.connect(f'{work}/lit.db')
@@ -406,24 +417,26 @@ def prepare(run, db, markers, template_files=()):
         material_root = os.environ.get('LITGRAPH_DATA_ROOT', ROOT)
         src = fp if fp.startswith('/') else f'{material_root}/{fp}'
         if os.path.basename(src) != f'{w}.txt' or not os.path.exists(src):
-            dropped[w] = '找不到对应全文'
+            dropped[w] = 'no matching full text found'
             continue
-        # 全文从严：任何命中都剔（含"不确定"作品和截断月以后的日期），因为抓来的可能是截断后修订过的版本
+        # Full texts are handled strictly: any hit drops the text (including "uncertain" works and dates from the cutoff
+        # month onwards), because the fetched copy may be a version revised after the cutoff
         try:
             text = open(src, encoding='utf-8', errors='ignore').read()
         except OSError:
-            dropped[w] = f'全文读不出来（BeeGFS 坏块）：{src}'
+            dropped[w] = f'full text unreadable (BeeGFS bad block): {src}'
             continue
         hits = (markers.find(text) + [('date', d) for d in late_dates(text, markers.cutoff)]) if markers else []
         if hits:
-            dropped[w] = f'全文含截断后标记 {sorted(set(hits))[:4]}'
+            dropped[w] = f'full text contains post-cutoff markers {sorted(set(hits))[:4]}'
             continue
         shutil.copy2(src, f'{work}/fetched/{w}.txt')
         kept.append(w)
     con.execute('update works set fetched_path = null')
     con.executemany("update works set fetched_path = 'fetched/' || work_id || '.txt' where work_id = ?",
                     [(w,) for w in kept])
-    # template_matches 是用全库/泄漏模板算的；versions 里有之后才有的录用日期；其余几张 scout 用不到
+    # template_matches was computed from the full library / leaking templates; versions holds acceptance dates that
+    # only exist later; the scouts do not need the remaining tables
     for t in DROP_TABLES:
         con.execute(f'drop table if exists {t}')
     con.commit()
@@ -441,7 +454,7 @@ def prepare(run, db, markers, template_files=()):
 
 
 def sync_tools(run):
-    """把宿主上的工具重新拷进工作区（续跑时工具可能改过；scout 那边是只读挂载，宿主这边可写）。返回更新了哪些。"""
+    """Copy the host's tools into the workspace again (tools may have changed before a resume; the scouts see a read-only mount, the host side is writable). Return the names that were updated."""
     changed = []
     for src, name in WORK_TOOLS.items():
         dst = f'{run}/work/tools/{name}'
@@ -452,14 +465,14 @@ def sync_tools(run):
 
 
 def preflight(run, markers, prompts=()):
-    """开跑前：工作区每个文件 + 每份渲染好的提示词都不能有截断后标记（日期只提示）。"""
+    """Before a run: no workspace file and no rendered prompt may contain post-cutoff markers (dates are only hints)."""
     work = f'{run}/work'
     leaks = scan_paths([f'{work}/lit.db', f'{work}/fetched', f'{work}/tools', f'{work}/templates',
                         f'{work}/ideas'], markers)
     for name, text in prompts:
         h = markers.find(text)
         if h:
-            leaks[f'<提示词 {name}>'] = sorted(set(h))
+            leaks[f'<prompt {name}>'] = sorted(set(h))
     hard = {f: markers.hard(h) for f, h in leaks.items()}
     hard = {f: h for f, h in hard.items() if h}
     soft = {f: [x for x in h if x[0] not in markers.HARD] for f, h in leaks.items()}
@@ -468,16 +481,18 @@ def preflight(run, markers, prompts=()):
     return hard, soft
 
 
-# ---------------------------------------------------------------- 在隔离里跑 claude
+# ---------------------------------------------------------------- running claude in isolation
 
 def host_projects(tag, agent):
     return f'{H}/.claude/projects/-litgraph-{tag}-{agent}'
 
 
 def agent_env():
-    """命名空间里的环境。真凭据不进来：API 地址指向本地转发桥，由宿主侧 api_gate.py 换上真凭据。
-    代理也指向同一个口子，agent 想开隧道联网会被拒绝并记日志。
-    不设 CLAUDE_CODE_SUBPROCESS_ENV_SCRUB：它会把权限模式强制改回 default（实测），而这里的 token 本来就是假的。"""
+    """Environment inside the namespace. Real credentials stay out: the API address points at the local forwarding
+    bridge, and the host-side api_gate.py swaps in the real credentials.
+    The proxy points at the same port, so an agent trying to open a tunnel to the network is rejected and logged.
+    CLAUDE_CODE_SUBPROCESS_ENV_SCRUB is not set: it forces the permission mode back to default (observed), and the
+    token here is fake anyway."""
     local = f'http://127.0.0.1:{PORT}'
     env = {'HOME': '/home/agent', 'USER': 'agent', 'LOGNAME': 'agent', 'SHELL': '/usr/bin/bash',
            'PATH': f'{PY_PREFIX}/bin:/usr/bin:/bin', 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'TERM': 'dumb',
@@ -493,7 +508,7 @@ def agent_env():
 
 
 def bwrap(run, tag, agent, prog='/opt/claude/claude'):
-    """一个 agent 的 bwrap 前缀。凭据走环境变量，不上命令行（/proc/*/cmdline 别人能看到）。"""
+    """bwrap prefix for one agent. Credentials go through environment variables, never the command line (others can read /proc/*/cmdline)."""
     # A repeated author label must never expose another domain's native project history.
     work, home, proj = f'{run}/work', f'{run}/homes/{agent}', f'{run}/projects/{agent}'
     os.makedirs(f'{home}/.claude/projects/-work', exist_ok=True)
@@ -502,7 +517,7 @@ def bwrap(run, tag, agent, prog='/opt/claude/claude'):
     if not os.path.exists(sp):
         json.dump({'autoMemoryEnabled': False, 'skipDangerousModePermissionPrompt': True,
                    'permissions': {'defaultMode': 'bypassPermissions'}}, open(sp, 'w'), indent=1)
-    # AF_UNIX 路径上限 108 字节；路径超长时用 /tmp 下的稳定短路径
+    # AF_UNIX paths are limited to 108 bytes; an overlong path is replaced by a stable short path under /tmp
     sock_path = f'{run}/gate/{agent}.sock'
     if len(sock_path) > 107:
         import hashlib
@@ -534,9 +549,9 @@ def bwrap(run, tag, agent, prog='/opt/claude/claude'):
             '--ro-bind', CODEX_DIR, '/opt/codex',
             '--ro-bind', f'{HERE}/uds_fwd.py', '/opt/gate/uds_fwd.py',
             '--dev', '/dev', '--tmpfs', '/dev/shm', '--proc', '/proc', '--tmpfs', '/tmp',
-            '--ro-bind', work, '/work',                       # 库、全文、工具、模板都只读
-            '--bind', f'{work}/ideas', '/work/ideas',          # 卡池、邮件、裁决
-            '--bind', f'{work}/out', '/work/out',              # 命名等任务的产物
+            '--ro-bind', work, '/work',                       # library, full texts, tools, templates: all read-only
+            '--bind', f'{work}/ideas', '/work/ideas',          # card pool, mail, verdicts
+            '--bind', f'{work}/out', '/work/out',              # outputs of naming and similar tasks
             '--bind', home, '/home/agent',
             '--bind', proj, '/home/agent/.claude/projects/-work',
             '--ro-bind', sock_path, '/run/gate/egress.sock',
@@ -590,7 +605,7 @@ remote_plugin = false
 recommended_plugins = false
 hooks = false
 memories = false
-multi_agent = false        # codex 新二进制默认带 multi_agent_v1 namespace 工具，会被 api_gate 当服务端工具拒掉
+multi_agent = false        # newer codex binaries ship a multi_agent_v1 namespace tool by default, which api_gate rejects as a server-side tool
 """
 
 
@@ -650,12 +665,13 @@ def codex_transport_events(stdout):
 
 
 def run_codex(run, tag, agent, prompt, thread_id=None, resume=False, model=None, effort='high', web=False, timeout=3600):
-    """codex exec 跑在同一个 bwrap 里：模型经 api_gate 转到 sub2api（命名空间里只有假 key）。
-    会话由 codex 自己编号（thread_id），续跑用 codex exec resume。联网搜索只在预测轮打开（web=True，闸门也要 --allow-web）。"""
+    """codex exec runs inside the same bwrap: the model is routed through api_gate to sub2api (the namespace only holds a fake key).
+    codex numbers its own sessions (thread_id); resuming uses codex exec resume. Web search is enabled only in prediction
+    rounds (web=True, and the gate also needs --allow-web)."""
     home = f'{run}/homes/{agent}'
     os.makedirs(f'{home}/.codex', exist_ok=True)
     model = model or 'gpt-6-astra'
-    # 自定义提供方要打开 supports_standalone_web_search，web_search="live" 才生效（codex 0.160 实测）
+    # A custom provider needs supports_standalone_web_search enabled for web_search="live" to take effect (observed with codex 0.160)
     native_web = web and os.environ.get('LITGRAPH_CODEX_NATIVE_WEB') == '1'
     strict_transport = os.environ.get('LITGRAPH_CODEX_REQUIRE_CLEAN_TRANSPORT', '0') == '1'
     atomic_transport = os.environ.get('LITGRAPH_CODEX_ATOMIC_RESPONSES', '1' if strict_transport else '0') == '1'
@@ -675,7 +691,7 @@ def run_codex(run, tag, agent, prompt, thread_id=None, resume=False, model=None,
         # CLI's custom-model fallback otherwise compacts at roughly 258k tokens.
         config = 'model_context_window = 1050000\nmodel_auto_compact_token_limit = 900000\n' + config
     open(f'{home}/.codex/config.toml', 'w').write(config)
-    args = ['exec', '--json', '--skip-git-repo-check', '-C', '/work', '-s', 'danger-full-access']   # 外面已有 bwrap，codex 自己的沙箱关掉
+    args = ['exec', '--json', '--skip-git-repo-check', '-C', '/work', '-s', 'danger-full-access']   # bwrap already wraps it, so codex's own sandbox is turned off
     args += ['resume', thread_id, '-'] if resume and thread_id else ['-']
     env = dict(agent_env(), CODEX_HOME='/home/agent/.codex', OPENAI_API_KEY='isolated-no-secret',
                HOME='/home/agent', TMPDIR='/tmp', XDG_CACHE_HOME='/home/agent/.cache',
@@ -717,7 +733,7 @@ def codex_session_files(run, agent):
     return sorted(glob.glob(f'{run}/homes/{agent}/.codex/sessions/**/*.jsonl', recursive=True))
 
 
-# ---------------------------------------------------------------- 跑完后的审计
+# ---------------------------------------------------------------- post-run audit
 
 def session_files(tag, agent):
     return sorted(glob.glob(f'{host_projects(tag, agent)}/*.jsonl'))
@@ -736,7 +752,7 @@ def _strings(x):
 
 
 def audit_codex_file(f, markers):
-    """codex 会话记录：agent 看得到的（user/developer 消息、工具输出）扫截断后标记；它执行的（工具调用的 input/arguments）查可疑命令。"""
+    """codex session records: what the agent can see (user/developer messages, tool outputs) is scanned for post-cutoff markers; what it executes (input/arguments of tool calls) is checked for suspicious commands."""
     hits, sus = [], []
     for n, line in enumerate(open(f)):
         try:
@@ -758,7 +774,7 @@ def audit_codex_file(f, markers):
 
 
 def audit(run, tag, agents, markers):
-    """每个 agent：会话里能看到的内容（提示词 + 工具返回）有没有截断后标记；闸门有没有拒绝过它的请求。"""
+    """Per agent: whether the visible session content (prompts + tool returns) has post-cutoff markers, and whether the gate ever rejected its requests."""
     deny = defaultdict(list)
     lp = f'{run}/gate/egress.log'
     if os.path.exists(lp):
@@ -768,7 +784,7 @@ def audit(run, tag, agents, markers):
             except Exception:
                 continue
             if e.get('allowed') is False:
-                deny[e.get('agent', '?')].append(f"{e.get('target')}（{e.get('why', '')}）")
+                deny[e.get('agent', '?')].append(f"{e.get('target')} ({e.get('why', '')})")
     rep = {}
     for a in agents:
         hits, sus = [], []
@@ -798,7 +814,7 @@ def audit(run, tag, agents, markers):
                     else:
                         continue
                     hits += [(os.path.basename(f), n, k, v) for k, v in markers.hard(markers.find(t))]
-        for f in codex_session_files(run, a):          # codex 跑的 agent：会话记录在它自己的 CODEX_HOME 下
+        for f in codex_session_files(run, a):          # agents run by codex: session records live under their own CODEX_HOME
             h, su = audit_codex_file(f, markers)
             hits += h
             sus += su

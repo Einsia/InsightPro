@@ -1,13 +1,17 @@
-"""在隔离工作区里给截断库上挖出的锚点命名，生成 D* 模板。
+"""Name the anchors mined from a cutoff library inside the isolated workspace, producing D* templates.
 
   python3 tools/iso/name_templates.py --sandbox sandbox/jul --cutoff 2026-07 [--workers 6] [--model opus]
 
-步骤
-  1. 用沙箱自己的 lit.db 重挖锚点（mine_templates.py --db 沙箱库），得到 anchors 和命名提示词
-  2. 新建 run 目录 sandbox/<名>/runs/name-<时间戳>：工作区只有沙箱库、过了扫描的全文、工具
-  3. 每个锚点一个 agent，在隔离里写 /work/out/named_<i>.json；提示词里直接给路径，不用自己去找
-  4. 开跑前扫工作区和每份提示词；跑完审计会话、扫产物。全部干净才装进 sandbox/<名>/templates/，
-     旧的 named_*.json 先挪到 archive/
+Steps
+  1. Re-mine the anchors from the sandbox's own lit.db (mine_templates.py --db <sandbox library>), producing the
+     anchors and the naming prompts
+  2. Create a run directory sandbox/<name>/runs/name-<timestamp>: the workspace holds only the sandbox library,
+     the full texts that passed the scan, and the tools
+  3. One agent per anchor writes /work/out/named_<i>.json in isolation; the prompt gives the path directly, so the
+     agent does not have to look for it
+  4. Before the run, scan the workspace and every prompt; after it, audit the sessions and scan the outputs. Only if
+     everything is clean are the results installed into sandbox/<name>/templates/, after moving the old
+     named_*.json to archive/
 """
 import argparse, glob, json, os, shutil, subprocess, sys, time, uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -17,14 +21,15 @@ import isolate as I                                    # noqa: E402
 
 ENV_NOTE = """
 
-## 环境（隔离工作区；本任务没有网络，也没有 WebSearch / WebFetch）
+## Environment (isolated workspace; this task has no network and no WebSearch / WebFetch)
 
-- 库：`sqlite3 /work/lit.db`，只含 {CUTOFF} 之前的作品。表 works（work_id, title, earliest, abstract）、
-  contributions（contrib_id, work_id, operator, delta …）、slots（contrib_id, slot, work_id, raw …）
-- 全文：`/work/fetched/<作品编号>.txt`（不是每篇都有）
-- 判断某个空位"有没有人做过"只能靠库和全文：查了什么、查到什么、没查到什么都写进 why_empty / how_to_check。
-  库里查不到的，不要凭印象断定"已经有人做过"。
-- 输出文件：`/work/out/named_{I}.json`，其中 `template_id` 写 `"{TID}"`。写完用 python3 json.load 校验一次。
+- Library: `sqlite3 /work/lit.db`, containing only works before {CUTOFF}. Tables works (work_id, title, earliest, abstract),
+  contributions (contrib_id, work_id, operator, delta ...), slots (contrib_id, slot, work_id, raw ...)
+- Full texts: `/work/fetched/<work ID>.txt` (not every work has one)
+- Whether an empty cell "has already been done" can only be judged from the library and the full texts: write what you
+  searched for, what you found and what you did not find into why_empty / how_to_check.
+  If the library does not contain it, do not conclude from memory that "someone has already done it".
+- Output file: `/work/out/named_{I}.json`, with `template_id` set to `"{TID}"`. After writing, validate it once with python3 json.load.
 """
 
 REQUIRED = ('template_id', 'generic_name', 'domain_variants', 'transferability', 'operator',
@@ -37,7 +42,7 @@ def main():
     ap.add_argument('--cutoff', required=True, help='YYYY-MM')
     ap.add_argument('--workers', type=int, default=6)
     ap.add_argument('--model', default='opus')
-    ap.add_argument('--run', default=None, help='续跑已有的 run 目录（只补没产出的）')
+    ap.add_argument('--run', default=None, help='resume an existing run directory (only fill in missing outputs)')
     a = ap.parse_args()
     sb = os.path.abspath(a.sandbox)
     name = os.path.basename(sb)
@@ -52,7 +57,7 @@ def main():
         subprocess.run([sys.executable, f'{I.ROOT}/tools/mine_templates.py', '--db', db, '--out', f'{run}/mined'],
                        check=True, stdout=subprocess.DEVNULL)
         rep = I.prepare(run, db, M)
-        print(f"工作区：全文保留 {rep['fetched_kept']} 篇，剔除 {len(rep['fetched_dropped'])} 篇（含截断后标记）")
+        print(f"Workspace: kept {rep['fetched_kept']} full texts, dropped {len(rep['fetched_dropped'])} (post-cutoff markers)")
     tag = f'{name}-{os.path.basename(run)}'
     n = len(glob.glob(f'{run}/mined/prompt_name_*.md'))
     jobs = []
@@ -67,11 +72,11 @@ def main():
     hard_mined = {f: M.hard(h) for f, h in hard_mined.items()}
     hard.update({f: h for f, h in hard_mined.items() if h})
     if hard:
-        print('开跑前扫描发现截断后标记，停止：')
+        print('Pre-run scan found post-cutoff markers; stopping:')
         for f, h in hard.items():
             print('  ', f, h[:5])
         sys.exit(2)
-    print(f'开跑前扫描：工作区与 {len(jobs)} 份提示词都没有截断后标记' + (f'（提示级命中 {len(soft)} 处，见 preflight.json）' if soft else ''))
+    print(f'Pre-run scan: the workspace and all {len(jobs)} prompts are free of post-cutoff markers' + (f' ({len(soft)} hint-level hits, see preflight.json)' if soft else ''))
 
     spent = [0.0]
 
@@ -81,7 +86,7 @@ def main():
         if os.path.exists(out):
             try:
                 json.load(open(out))
-                return f'{agent} 已有产物，跳过'
+                return f'{agent} output already exists, skipping'
             except Exception:
                 pass
         r = I.run_claude(run, tag, agent, prompt, str(uuid.uuid4()), model=a.model, timeout=2700)
@@ -93,9 +98,9 @@ def main():
         with ThreadPoolExecutor(a.workers) as ex:
             for msg in ex.map(one, jobs):
                 print('  ' + msg, flush=True)
-    print(f'命名花费 ${spent[0]:.2f}')
+    print(f'Naming cost ${spent[0]:.2f}')
 
-    # 审计会话 + 扫产物 + 字段校验
+    # Audit sessions + scan outputs + validate fields
     rep = I.audit(run, tag, [j[2] for j in jobs], M)
     dirty = {k: v for k, v in rep.items() if not v['clean']}
     outs = sorted(glob.glob(f'{run}/work/out/named_*.json'))
@@ -107,21 +112,21 @@ def main():
             d = json.load(open(f))
             miss = [k for k in REQUIRED if not d.get(k)]
             if miss:
-                bad.append((f, f'缺字段 {miss}'))
+                bad.append((f, f'missing fields {miss}'))
         except Exception as e:
-            bad.append((f, f'JSON 解析失败 {e}'))
-    print(f'产物 {len(outs)}/{len(jobs)} 份；会话审计不干净 {len(dirty)} 个；产物含截断后标记 {len(leak)} 份；字段不全 {len(bad)} 份')
+            bad.append((f, f'JSON parse failed {e}'))
+    print(f'Outputs {len(outs)}/{len(jobs)}; sessions failing audit {len(dirty)}; outputs with post-cutoff markers {len(leak)}; outputs with incomplete fields {len(bad)}')
     for k, v in dirty.items():
-        print('  会话', k, v['n_leaks'], v['leaks'][:3], v['egress_denied'][:3])
+        print('  session', k, v['n_leaks'], v['leaks'][:3], v['egress_denied'][:3])
     for f, h in leak.items():
-        print('  产物', os.path.basename(f), h[:5])
+        print('  output', os.path.basename(f), h[:5])
     for f, why in bad:
-        print('  产物', os.path.basename(f), why)
+        print('  output', os.path.basename(f), why)
     if dirty or leak or bad or len(outs) < len(jobs):
-        print('有问题，不安装。修好后用 --run 续跑。')
+        print('Problems found; not installing. Fix them and resume with --run.')
         sys.exit(3)
 
-    # 安装：旧命名挪走，新命名 + 重挖的锚点装进沙箱模板目录
+    # Install: move the old names away, put the new names + re-mined anchors into the sandbox template directory
     dst = f'{sb}/templates'
     old = sorted(glob.glob(f'{dst}/named_*.json'))
     if old:
@@ -129,14 +134,14 @@ def main():
         os.makedirs(arch)
         for f in old:
             shutil.move(f, arch)
-        print(f'旧的 {len(old)} 份命名挪到 {arch}')
+        print(f'Moved {len(old)} old named files to {arch}')
     os.makedirs(dst, exist_ok=True)
     for f in outs:
         shutil.copy2(f, dst)
     for f in ('anchors.json', 'generic.json'):
         if os.path.exists(f'{run}/mined/{f}'):
             shutil.copy2(f'{run}/mined/{f}', dst)
-    print(f'已装入 {len(outs)} 份 D* 模板 → {dst}')
+    print(f'Installed {len(outs)} D* templates -> {dst}')
 
 
 if __name__ == '__main__':

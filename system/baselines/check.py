@@ -45,8 +45,9 @@ def validate(root=ROOT):
         assert not path.is_symlink(), relative
         data = path.read_bytes()
         assert hashlib.sha256(data).hexdigest() == row['sha256'], relative
-        # 'renamed': only the project name was changed (IdeaX -> InsightPro, 2026-11-27); the hash is still pinned.
-        assert row['mode'] in ('verbatim', 'renamed'), relative
+        # 'renamed': only the project name was changed (IdeaX -> InsightPro, 2026-11-27); 'translated': Chinese text was
+        # translated to English (2026-11-29). In both cases source_sha256 still records the original file.
+        assert row['mode'] in ('verbatim', 'renamed', 'translated'), relative
         assert (row['sha256'] == row['source_sha256']) == (row['mode'] == 'verbatim'), relative
         assert not any(re.search(pattern, data) for pattern in patterns), relative
         if path.suffix == '.py':

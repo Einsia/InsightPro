@@ -276,14 +276,14 @@ class Handler(BaseHTTPRequestHandler):
                 return
             elif path in ('/', '/docs'):
                 self.reply('<!doctype html><meta charset="utf-8"><title>IdeaScientist API</title><style>body{font:18px system-ui;max-width:900px;margin:50px auto;padding:20px;line-height:1.6}code{background:#eee;padding:4px}</style>'
-                           '<h1>IdeaScientist · 技术检索 API</h1><p>搜索论文的方法与机制，并获取结构化论文依据。</p>'
-                           '<ul><li><a href="/health">数据库状态</a></li><li><a href="/openapi.json">OpenAPI 文档</a> · <a href="/llms.txt">Agent 调用说明</a></li>'
-                           '<li><a href="/api/v1/search?q=quantization&amp;fields=solution,intuition&amp;limit=3">示例：量化方法</a></li></ul>'
+                           '<h1>IdeaScientist · Technique Retrieval API</h1><p>Search the methods and mechanisms of papers and retrieve structured paper evidence.</p>'
+                           '<ul><li><a href="/health">Database status</a></li><li><a href="/openapi.json">OpenAPI documentation</a> · <a href="/llms.txt">Agent usage guide</a></li>'
+                           '<li><a href="/api/v1/search?q=quantization&amp;fields=solution,intuition&amp;limit=3">Example: quantization methods</a></li></ul>'
                            '<p><code>GET /api/v1/search?q=low+rank&amp;fields=solution&amp;limit=10</code></p>'
-                           '<p>可搜索 title、problem_definition、challenge、intuition、solution；默认检索 solution,intuition。mode=all 要求全部词命中，mode=any 扩大召回。</p>'
-                           '<p><code>GET /api/v1/papers/{paper_id}</code> 返回完整结构化记录；'
-                           '<code>POST /api/v1/papers/batch</code> 接收 {"ids":[1,2]}，最多 50 条。</p>'
-                           '<p>语料为英文，使用英文技术词查询。当前使用 BM25 词项检索；返回的是结果屏蔽后的提案依据。</p>', content_type='text/html; charset=utf-8')
+                           '<p>Searchable fields: title, problem_definition, challenge, intuition, solution; the default is solution,intuition. mode=all requires every term to match; mode=any widens recall.</p>'
+                           '<p><code>GET /api/v1/papers/{paper_id}</code> returns the complete structured record; '
+                           '<code>POST /api/v1/papers/batch</code> accepts {"ids":[1,2]}, at most 50 IDs.</p>'
+                           '<p>The corpus is in English; query with English technical terms. Retrieval is currently BM25 term matching; it returns results-masked proposal evidence.</p>', content_type='text/html; charset=utf-8')
                 return
             else:
                 raise KeyError('unknown endpoint')

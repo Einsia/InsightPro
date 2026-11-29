@@ -9,13 +9,15 @@ from outcomes import record_rejection,aggregate,REJECTION
 
 class RecoveryTests(unittest.TestCase):
     def test_code_matrix_and_ranges_are_not_citations(self):
-        report=dict(code='for j in [1, 2, 3]:\n    pass',matrix='C=[[1,1],[1,1]]；参考 [2266102][2294565]',
+        # The evaluation text is kept in Chinese on purpose: it exercises the Chinese interval cues, as in the Chinese
+        # baseline reports ("the integer interval is [1,100] or [20,80]; basis [47710], truncated to [1,100].").
+        report=dict(code='for j in [1, 2, 3]:\n    pass',matrix='C=[[1,1],[1,1]]; see [2266102][2294565]',
             evaluation='整数区间为 [1,100] 或 [20,80]；依据 [47710]，截到 [1,100]。')
         ids,ignored=extract(report)
         self.assertEqual(ids,[47710,2266102,2294565]);self.assertEqual(len(ignored),6)
 
     def test_unknown_scholarly_citations_still_require_validation(self):
-        ids,_=extract({'research':'已有工作 [1,2,3] 与 [9999999]；实验组 tensor[12]。'})
+        ids,_=extract({'research':'prior work [1,2,3] and [9999999]; treatment group tensor[12].'})
         self.assertEqual(ids,[1,2,3,9999999])
 
     def test_missing_substantive_fields_are_not_filled(self):

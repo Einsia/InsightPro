@@ -1,6 +1,6 @@
 """Host driver for web-evidence-v1 Astra CIS re-scoring of the Astra S11 cards (2026-11-29).
 
-Request: Astra想法质量 session relaying the user ("可以 评A+B的astra吧, 用我们新的联网prompt"); spec
+Request: Astra idea-quality session relaying the user ("you can score A+B with Astra, using our new web prompt"); spec
 /home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/SPEC.md; sandbox side in
 qwen_dual_judging_v1/web_evidence_v1/ (collect_web.py docstring explains the adaptation to the offline raw-corpus protocol).
 
@@ -155,7 +155,7 @@ def web_phase(dst, ident, gen_iso):
     titles = corpus_titles(); queries = []; seen = {}; seen_titles = {}; later = []; dups = 0
     for qi, wq in enumerate(req['web_queries']):
         res = (arxiv_search if wq['source'] == 'arxiv' else openalex_search)(wq['q'], wq['sort']); modes = ['all']
-        # 11-29 user "加兜底再全跑": like the library search, an arXiv query with < 3 hits (every term ANDed) is asked once more
+        # 11-29 user "add a fallback, then run everything": like the library search, an arXiv query with < 3 hits (every term ANDed) is asked once more
         # with the terms ORed; new rows fill up to 8. One extra arXiv request, never more.
         if wq['source'] == 'arxiv' and res['status'] == 'ok' and len(res['rows']) < 3 and len(re.findall(r'"[^"]+"|\S+', wq['q'])) > 1:
             any_res = arxiv_search(wq['q'], wq['sort'], mode='any'); modes.append('any')

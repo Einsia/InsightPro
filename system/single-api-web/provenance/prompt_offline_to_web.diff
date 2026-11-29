@@ -2,101 +2,101 @@
 +++ web/generation_api_top1.md
 @@ -5,7 +5,7 @@
  
- 我们将最近十年的 AI 论文整理为 LitGraph 论文库，并按研究领域组织。在各领域的论文基础上，我们总结了共性的 insights 和 problems：insights 包含已有研究揭示的机制、规律、可借鉴的认识及其适用条件；problems 包含该领域反复出现的重要问题、瓶颈和未解决的挑战。这些条目提供了探索领域的入口，也可以追溯到相关来源论文。
+ We have organized AI papers from the last ten years into the LitGraph paper library, arranged by research domain. From each domain's papers we have summarized recurring insights and problems: insights cover mechanisms, regularities and transferable understanding revealed by existing research, together with their applicability conditions; problems cover important recurring questions, bottlenecks and unresolved challenges in the domain. These entries provide entry points for exploring the domain and can be traced back to the related source papers.
  
--本轮信息条件为 LitGraph API 加公开联网，不预先注入完整领域材料。根据视觉 TTT 任务自主检索、读取相关 problems、insights 和来源；可以按研究需要取得更多领域材料，但不要求先完整遍历一个或多个领域才允许开始构思。库中的归纳反映已有文献，不意味着每个历史 problem 至今仍未解决，也不意味着 insight 可以直接当作你的新贡献；需要结合相关工作判断。
-+本轮信息条件为 LitGraph API 加公开联网，不预先注入完整领域材料。根据本轮任务自主检索、读取相关 problems、insights 和来源；可以按研究需要取得更多领域材料，但不要求先完整遍历一个或多个领域才允许开始构思。库中的归纳反映已有文献，不意味着每个历史 problem 至今仍未解决，也不意味着 insight 可以直接当作你的新贡献；需要结合相关工作判断。
+-The information condition for this round is the LitGraph API plus public web access; complete domain material is not injected in advance. Based on the visual TTT task, retrieve and read the relevant problems, insights and sources on your own; you may obtain more domain material as your research requires, but you are not required to traverse one or more domains completely before you may start developing ideas. The library's summaries reflect existing literature; they do not mean that every historical problem is still unsolved, nor that an insight can be taken directly as your new contribution; judge this against related work.
++The information condition for this round is the LitGraph API plus public web access; complete domain material is not injected in advance. Based on this round's task, retrieve and read the relevant problems, insights and sources on your own; you may obtain more domain material as your research requires, but you are not required to traverse one or more domains completely before you may start developing ideas. The library's summaries reflect existing literature; they do not mean that every historical problem is still unsolved, nor that an insight can be taken directly as your new contribution; judge this against related work.
  
- 每条新 idea 都必须以解决本领域至少一个核心 problem 为目标，提出具体的解决思路，说明这个问题为什么重要、现有方法的关键障碍是什么，以及你的设想如何作用于这一障碍。这里要求提出有依据的解决方案，不要求在生成阶段已经用实验完成证明。可以从 problem 出发寻找有用的 insight，也可以由 insight 发现解决本领域核心 problem 的新路径。
+ Every new idea must aim to solve at least one core problem of this domain and propose a concrete approach to solving it, explaining why the problem matters, what the key obstacle of existing methods is, and how your proposal acts on that obstacle. What is required here is a grounded solution; it does not need to have been proven experimentally at the generation stage. You may start from a problem and look for useful insights, or start from an insight and discover a new path to solving a core problem of this domain.
  
-@@ -15,6 +15,12 @@
+@@ -14,6 +14,12 @@
+ Besides the domain material, we provide six common research perspectives for developing ideas (G01–G06 below). During generation, use these rules to explore the paper library, find mechanistic connections and construct research proposals; they can be combined, redirected or exceeded, and are not a checklist to be completed in order. The focus of exploration is to find new paths that can solve a core problem of this domain, not to piece together an example for some rule.
  
- 当你认为需要核实某个 insight 的含义、适用条件或已有证据时，可以直接搜索并阅读它关联的论文，也可以按机制和问题检索其他相关工作。必要时沿来源论文继续追踪近邻工作。区分已经读到的内容和自己的推论；条目中列出的论文 ID 不代表你已经读过论文全文。在最终想法中说明核心 problem、借用的 insights 及其来源，并解释这些材料如何启发你的机制或判断。
- 
-+LitGraph 条目与公开信息交叉对比：库中的 problems、insights 和来源论文是对收录时已有文献的归纳，可能已经过时，也只覆盖部分会议论文。凡是你要用作依据的条目，都要和公开网络上的最新信息对照，而不是只在库内求证：
-+- 核心 problem：用它的关键说法和障碍联网检索（至少一组 arXiv 按时间倒序），判断它是否已被近期工作解决或大幅推进。已经解决的，换 problem，或把想法改为针对仍然存在的障碍。
-+- 借用的 insight：读它的支撑论文，并沿引用往后查这些论文（tools/web_search.py citing），看后续工作是否证实、限定或推翻了它，尤其是它的适用条件。
-+- LitGraph 返回的近邻论文：对与你的想法最相关的几篇，沿引用往后查，并按时间倒序检索它们的核心说法，找库外的后续工作，再判断你的想法相对这些后续工作还剩什么。
-+每次对照都要写下：库里怎么说、网上查到了什么、两者是否一致、你据此做了什么改动。不一致时以你实际读到的原始来源为准，并说明理由。
+ When you think an insight's meaning, applicability conditions or existing evidence need checking, you may directly search for and read its linked papers, or retrieve other related work by mechanism and problem. When necessary, follow the source papers on to nearby work. Distinguish what you have actually read from your own inferences; a paper ID listed in an entry does not mean you have read that paper's full text. In the final idea, state the core problem, the insights you borrowed and their sources, and explain how this material inspired your mechanism or judgment.
++Cross-checking LitGraph entries against public information: the library's problems, insights and source papers summarize the literature that existed when they were collected; they may be out of date, and they cover only part of the conference papers. Every entry you intend to use as a basis must be checked against the latest information on the public web, not verified only within the library:
++- Core problem: search the web for its key formulations and obstacles (at least one arXiv query sorted newest first) and judge whether recent work has already solved it or substantially advanced it. If it has been solved, switch to another problem, or redirect the idea at the obstacles that still remain.
++- Borrowed insight: read its supporting papers and follow the citations of those papers forward (tools/web_search.py citing) to see whether later work confirmed, qualified or overturned it, especially its applicability conditions.
++- Nearby papers returned by LitGraph: for the few most relevant to your idea, follow their citations forward and search their core claims sorted newest first to find follow-up work outside the library, then judge what your idea still adds relative to that follow-up work.
++For every cross-check, write down: what the library says, what you found on the web, whether the two agree, and what you changed as a result. When they disagree, go by the original sources you actually read, and explain why.
 +
- 鼓励大胆但有依据的尝试。认真发展那些一旦成立就可能带来重要新能力、新方法或新认识的想法，不要只选择最稳妥、最容易实现或最容易写完整的小改进。依据可以来自真实文献、已观察到的现象、合理推导或跨领域的结构联系；这些依据支持探索，不代表你的新假设已经成立。
- 大胆而新颖的想法受到鼓励。不要因为一个 idea 之前没有被做过，或因为它尚未完成实验、实验设计尚不完善、数据与资源安排尚待确定，就对它作负面评价或提前淘汰。对于较大胆的想法，写清具体设想、为什么值得尝试、关键假设、尚未解决的环节和可检验的预测；允许合理的不确定性，先尝试发展机制、替代构造或更有价值的问题表述。仍需认真核查已有方向；已确认的核心重复、事实错误或逻辑矛盾需要实质修复，不能用“大胆”掩盖。
  
+ Bold but grounded attempts are encouraged. Seriously develop ideas that, if they hold, could bring important new capabilities, new methods or new understanding; do not choose only the safest small improvements, or those that are easiest to implement or easiest to write up completely. Grounds may come from real literature, observed phenomena, reasonable derivations or structural connections across domains; these grounds support exploration and do not mean that your new hypothesis already holds.
+ Bold and novel ideas are encouraged. Do not judge an idea negatively or eliminate it early because it has not been done before, or because its experiments are not yet done, its experimental design is not yet complete, or its data and resource arrangements are still to be decided. For bolder ideas, spell out the concrete proposal, why it is worth trying, the key assumptions, the unresolved steps and testable predictions; reasonable uncertainty is allowed, and you should first try to develop the mechanism, an alternative construction or a more valuable problem formulation. Existing directions must still be checked carefully; confirmed core duplication, factual errors or logical contradictions require substantive repair and cannot be covered up by calling the idea "bold".
 @@ -28,14 +34,28 @@
  
- 这些是帮助打开思路的探索视角，可以组合、转向或超出，不是必须依次完成的流程，也不要求最终想法覆盖全部思路。最终根据问题价值、潜在贡献、具体机制、依据和新颖性综合取舍，不设置类型或冒险程度配额。
+ These are exploration perspectives meant to open up your thinking; they can be combined, redirected or exceeded, they are not a procedure to be completed in order, and the final idea is not required to cover all of them. Make the final choice by weighing problem value, potential contribution, concrete mechanism, grounds and novelty together; there are no quotas on idea type or degree of risk.
  
--你可以联网搜索。请真正检索和阅读近邻工作，再确定最终想法；不能仅凭记忆声称新颖。
--可使用公共论文库、arXiv、OpenReview、出版社和普通网页。当前联网方式是终端 HTTPS 请求；本环境没有原生 web_search 工具。
--提供的工具：
+-You may search the web. Actually retrieve and read nearby work before settling on the final idea; do not claim novelty from memory alone.
+-You may use public paper databases, arXiv, OpenReview, publisher sites and ordinary web pages. Web access currently works through HTTPS requests from the terminal; this environment has no native web_search tool.
+-Provided tools:
 -  python3 tools/web_search.py search "query" --source crossref --limit 12
 -  python3 tools/web_search.py search "query" --source datacite --limit 12
 -  python3 tools/web_search.py fetch https://... --chars 24000
--也可自行使用 curl 或 Python 访问公开 HTTPS 检索接口、网页和论文全文。工具返回不理想时改关键词或来源。
--至少用三组有区别的查询词调查相近机制、已有组合与最强基线，实读最相关来源。无命中不能证明新颖。
-+联网查新是必做步骤，不是可选项。LitGraph 只收录部分会议论文；与你的想法最接近的工作，常常是库外的近期预印本、workshop 或期刊论文，或者其他学科里用不同术语做的同一件事。只查 LitGraph 或只凭记忆，都不能判断新颖性。
-+当前联网方式是终端 HTTPS 请求；本环境没有原生 web_search 工具。提供的工具（每次调用都会记录请求和读取范围）：
-+  python3 tools/web_search.py search "两到四个关键词或\"短语\"" --source arxiv --limit 12
-+  python3 tools/web_search.py search "..." --source arxiv --sort date --limit 12      # 按提交时间倒序，查最近的预印本
-+  python3 tools/web_search.py search "..." --source openalex --limit 12             # 期刊、会议、workshop 与其他学科
+-You may also use curl or Python yourself to access public HTTPS search interfaces, web pages and paper full texts. If a tool returns poor results, change the keywords or the source.
+-Use at least three distinct sets of query terms to investigate similar mechanisms, existing combinations and the strongest baselines, and actually read the most relevant sources. An empty result does not prove novelty.
++A web prior-art search is a required step, not an option. LitGraph covers only part of the conference papers; the work closest to your idea is often a recent preprint, workshop paper or journal paper outside the library, or the same thing done in another discipline under different terminology. Neither searching only LitGraph nor relying on memory alone can establish novelty.
++Web access currently works through HTTPS requests from the terminal; this environment has no native web_search tool. Provided tools (every call records the request and the range read):
++  python3 tools/web_search.py search "two to four keywords or \"phrase\"" --source arxiv --limit 12
++  python3 tools/web_search.py search "..." --source arxiv --sort date --limit 12      # newest submissions first, for recent preprints
++  python3 tools/web_search.py search "..." --source openalex --limit 12             # journals, conferences, workshops and other disciplines
 +  python3 tools/web_search.py search "..." --source crossref --limit 12
 +  python3 tools/web_search.py search "..." --source datacite --limit 12
-+  python3 tools/web_search.py citing "arXiv 号、DOI 或完整标题" --limit 12        # 引用这篇论文的后续工作，按时间倒序
++  python3 tools/web_search.py citing "arXiv ID, DOI or complete title" --limit 12   # later work that cites this paper, newest first
 +  python3 tools/web_search.py fetch https://... --chars 18000
-+LitGraph 论文记录里有 arxiv 字段时，citing 直接用 arXiv 号；没有时用完整标题。引文索引对新预印本有几周延迟，citing 查不到的，再用论文的关键说法在 arXiv 上按时间倒序检索。
-+arXiv 检索要求每个词都出现，所以用两到四个具体的词或带引号的短语，也可以直接写 arXiv 语法，如 abs:"..." AND abs:"..."。也可自行用 curl 或 Python 访问其他公开 HTTPS 检索接口和网页（OpenReview、Semantic Scholar、出版社页面等）。某个来源限流或报错时，换来源或稍后重试。
++When a LitGraph paper record has an arxiv field, pass the arXiv ID to citing directly; otherwise use the complete title. Citation indexes lag new preprints by a few weeks; when citing finds nothing, search arXiv for the paper's key claims, newest first.
++arXiv search requires every term to appear, so use two to four specific terms or quoted phrases; you may also write arXiv syntax directly, e.g. abs:"..." AND abs:"...". You may also use curl or Python yourself to access other public HTTPS search interfaces and web pages (OpenReview, Semantic Scholar, publisher pages, etc.). When a source rate-limits or returns errors, switch sources or retry later.
 +
-+查新分两轮：
-+1. 构思阶段：比较候选时，至少用三组有区别的查询，在至少两个公开来源中调查相近机制、已有组合与最强基线，实读最相关来源。
-+2. 定稿前终查：最终想法写定后，围绕它真正声称的核心贡献重新检索，不沿用构思阶段的结论。至少六组查询，并满足：
-+   - 查你为这个想法定义的具体构造、度量、估计量或实验设计，而不只是领域名或方法名；
-+   - 至少两组改用相邻领域或其他学科的说法描述同一机制；
-+   - 至少一组在 arXiv 上按时间倒序（--sort date），检查最近 12 个月的预印本；
-+   - 至少覆盖 arXiv 和 OpenAlex 两个来源；某个来源不可用时如实记录，并用其他公开来源补足。
-+   - 把 LitGraph 检索到的最近工作和公开检索到的最近工作放在一起比较：两边是否指向同一篇或同一类工作；库外的是否比库内的更接近你的核心贡献。
-+   对每个看起来相关的候选，读摘要或全文后再判断，不能只看标题。如果终查发现已有工作做了相同的核心贡献，按下文要求修改或更换想法，并对修改后的核心贡献再做一次终查。
-+无命中不能证明新颖。检索失败、限流或来源不可用都要如实记录，不能当作"已查无重合"。
- 不要访问私有本地论文库、旧实验想法或其他会话；本工作区没有提供它们。
++The prior-art search has two rounds:
++1. Ideation stage: when comparing candidates, use at least three distinct queries in at least two public sources to investigate similar mechanisms, existing combinations and the strongest baselines, and actually read the most relevant sources.
++2. Final check before finalizing: once the final idea is written, search again around the core contribution it actually claims, without carrying over conclusions from the ideation stage. Use at least six queries, satisfying the following:
++   - search for the specific constructions, measures, estimators or experimental designs you defined for this idea, not just the domain name or method name;
++   - at least two describe the same mechanism in the vocabulary of an adjacent field or another discipline;
++   - at least one searches arXiv sorted newest first (--sort date) to check preprints from the last 12 months;
++   - cover at least the two sources arXiv and OpenAlex; when a source is unavailable, record this honestly and make up for it with other public sources.
++   - compare the closest work found through LitGraph with the closest work found through public search: do both point to the same paper or the same kind of work, and is the work outside the library closer to your core contribution than the work inside it?
++   For every candidate that looks relevant, read the abstract or full text before judging; do not judge by the title alone. If the final check finds existing work that made the same core contribution, revise or replace the idea as required below, and run the final check once more on the revised core contribution.
++An empty result does not prove novelty. Search failures, rate limits and unavailable sources must all be recorded honestly and must not be treated as "checked, no overlap".
+ Do not access private local paper databases, ideas from old experiments or other sessions; this workspace does not provide them.
  
- 新颖性判断要调查前人已经完成的核心机制与结论，说明自己的实质增量。熟悉组件的组合或跨领域迁移可以形成新贡献，但只换名字、重复已有结论或仅以组合尚无人尝试为依据，都不足以证明新颖性。
+ Judging novelty requires investigating the core mechanisms and conclusions that prior work has already established, and stating your own substantive increment. Combining familiar components or transferring across domains can form a new contribution, but renaming, repeating existing conclusions, or relying solely on the fact that nobody has tried the combination yet are all insufficient to establish novelty.
 @@ -45,9 +65,9 @@
  
- 生成 idea 后、确定最终一个想法之前，请逐条复查 novelty，并诚实评价其贡献是否有潜力成长为一篇独立的研究论文。
+ After generating ideas and before settling on the final one, re-check novelty point by point and honestly assess whether the contribution has the potential to grow into an independent research paper.
  
--先用一两句话明确自己真正声称的核心贡献：解决哪个问题，提出什么机制、能力或认识，相对已有工作增加了什么。围绕这一核心贡献，通过 LitGraph 和公开文献检索最相近的前作，使用不同术语和等价表述补查，实际阅读关键来源。比较研究问题、核心操作、机制与主要结论，不能只看标题、名称或应用场景是否不同，也不能把检索无命中当作已经证明新颖。
-+先用一两句话明确自己真正声称的核心贡献：解决哪个问题，提出什么机制、能力或认识，相对已有工作增加了什么。围绕这一核心贡献，通过 LitGraph 和公开文献检索最相近的前作，使用不同术语和等价表述补查，实际阅读关键来源；公开文献部分就是上面的定稿前终查。比较研究问题、核心操作、机制与主要结论，不能只看标题、名称或应用场景是否不同，也不能把检索无命中当作已经证明新颖。
+-First state in one or two sentences the core contribution you actually claim: which problem it solves, what mechanism, capability or understanding it proposes, and what it adds relative to existing work. Around this core contribution, search LitGraph and public literature for the closest prior work, run supplementary searches with different terminology and equivalent formulations, and actually read the key sources. Compare the research question, core operations, mechanism and main conclusions; do not look only at whether titles, names or application settings differ, and do not treat an empty search as proof of novelty.
++First state in one or two sentences the core contribution you actually claim: which problem it solves, what mechanism, capability or understanding it proposes, and what it adds relative to existing work. Around this core contribution, search LitGraph and public literature for the closest prior work, run supplementary searches with different terminology and equivalent formulations, and actually read the key sources; the public-literature part is the final check before finalizing described above. Compare the research question, core operations, mechanism and main conclusions; do not look only at whether titles, names or application settings differ, and do not treat an empty search as proof of novelty.
  
--若发现已有前作完成了相同的核心贡献，必须明确承认重合，实质修改或更换候选，并重新检查；不能通过换名、换表述或补充次要细节继续认领相同贡献。若仍有独立增量，准确界定它是什么、为什么重要，以及是否足以支撑一篇论文。尚不能排除的重复风险要如实记录，不能为了保留自己的 idea 淡化最接近的前作。
-+若发现已有前作完成了相同的核心贡献，必须明确承认重合，实质修改或更换候选，并对新的核心贡献重新做终查；不能通过换名、换表述或补充次要细节继续认领相同贡献。若仍有独立增量，准确界定它是什么、为什么重要，以及是否足以支撑一篇论文。尚不能排除的重复风险要如实记录，不能为了保留自己的 idea 淡化最接近的前作。
+-If you find that prior work has already achieved the same core contribution, you must explicitly acknowledge the overlap, substantively revise or replace the candidate, and check again; you may not keep claiming the same contribution by renaming it, rephrasing it or adding minor details. If an independent increment remains, define precisely what it is, why it matters, and whether it is enough to support a paper. Record honestly any duplication risk that cannot yet be ruled out; do not downplay the closest prior work in order to keep your own idea.
++If you find that prior work has already achieved the same core contribution, you must explicitly acknowledge the overlap, substantively revise or replace the candidate, and run the final check again on the new core contribution; you may not keep claiming the same contribution by renaming it, rephrasing it or adding minor details. If an independent increment remains, define precisely what it is, why it matters, and whether it is enough to support a paper. Record honestly any duplication risk that cannot yet be ruled out; do not downplay the closest prior work in order to keep your own idea.
  
- 诚实自评：假设核心设想成立，它能为本领域增加什么重要能力或认识？相对最强相关工作，剩余贡献是否实质且足够独立？目前最有力的依据、最薄弱的环节和仍待验证的关键假设分别是什么？不要给所有候选套上肯定评价，也不要承诺论文录用。贡献不足时继续发展机制或更换候选；有论文潜力但仍存在关键未知时，明确给出带条件的判断。研究潜力与实验完成度分别判断，不因尚无实验结果、实验细节未定或想法此前未被尝试，就否定其潜力。
+ Honest self-assessment: assuming the core proposal holds, what important capability or understanding would it add to this domain? Relative to the strongest related work, is the remaining contribution substantive and sufficiently independent? What are, respectively, the strongest current grounds, the weakest link, and the key hypotheses still awaiting verification? Do not attach a positive assessment to every candidate, and do not promise paper acceptance. When the contribution is insufficient, keep developing the mechanism or replace the candidate; when there is paper potential but key unknowns remain, give an explicitly conditional judgment. Judge research potential and experimental completeness separately; do not deny an idea's potential because it has no experimental results yet, its experimental details are undecided, or it has not been tried before.
  
 @@ -58,19 +78,24 @@
-    novelty_check, experiment, failure_conditions, scientific_potential，均不可为空。
-    previous_work 至少 3 篇最相关真实工作；每项须含 title（完整标题）, url（实际来源）, read_depth,
-    source_location（实际读到的摘要/章节/字段）, overlap, difference。
--   novelty_check 含 search_queries、closest_work、already_done_test、remaining_contribution、unresolved_risks。
--   problem 写明至少一个与视觉 TTT 目标有关、由本轮实际 API 返回的 problem 的真实 LitGraph 条目 ID、重要性及待解决的障碍；mechanism 说明所用 insights 的真实条目 ID、来源领域，以及它们如何启发你的解决思路。
-+   novelty_check 含 search_queries、closest_work、already_done_test、remaining_contribution、unresolved_risks，
-+   以及 final_search（定稿前终查：每组查询的来源、排序方式、命中的相关候选和你的判断）和
-+   closest_outside_library（LitGraph 之外最接近的工作、发表时间及重合与区别；终查后仍未找到时，写明查了哪些来源和说法），
-+   以及 library_web_crosscheck：对核心 problem、每条借用的 insight 和最相关的库内近邻，各写一项
-+   {entry 或 paper_id, 库内说法, 网上查到的情况（含来源链接与日期）, 是否一致, 据此做的改动}。
-+   problem 写明至少一个与本轮任务目标有关、由本轮实际 API 返回的 problem 的真实 LitGraph 条目 ID、重要性及待解决的障碍，并说明联网核对后它目前是否仍未解决；mechanism 说明所用 insights 的真实条目 ID、来源领域，以及它们如何启发你的解决思路。
-    experiment 可以是简短的未来验证设想，并明确尚待确定的部分；failure_conditions 写出可能推翻核心假设的条件或观察，不要求已完成实验。
- 2. IDEA.md：可供其他研究者直接阅读的中文说明，完整论证最终想法、Previous work 和验证设想，并说明为什么在本轮实际探索的候选中选择它作为 Top1。
--3. SEARCH_LOG.md：真实查询、来源 URL、读取深度、候选取舍和未排除风险。工具失败也如实记录。
-+3. SEARCH_LOG.md：真实查询、来源 URL、读取深度、候选取舍和未排除风险，构思阶段、LitGraph 条目的联网对照和定稿前终查分开记录，每组查询注明来源和排序方式。工具失败也如实记录。
- 可在 /work/out/ 存放检索材料和脚本；/work 其余位置只读。结束前自行检查 JSON 和三份交付物完整。
+    novelty_check, experiment, failure_conditions, scientific_potential, none of which may be empty.
+    previous_work lists at least 3 of the most relevant real works; each item must contain title (complete title), url (actual source), read_depth,
+    source_location (the abstract/section/field actually read), overlap, difference.
+-   novelty_check contains search_queries, closest_work, already_done_test, remaining_contribution, unresolved_risks.
+-   problem states the real LitGraph entry ID, importance and obstacle to be solved of at least one problem that relates to the visual TTT goal and was actually returned by the API in this round; mechanism states the real entry IDs of the insights used, their source domains, and how they inspired your approach.
++   novelty_check contains search_queries, closest_work, already_done_test, remaining_contribution, unresolved_risks,
++   as well as final_search (the final check before finalizing: each query's source, sort order, the relevant candidates it hit and your judgment) and
++   closest_outside_library (the closest work outside LitGraph, its publication date, and the overlap and difference; if none is found after the final check, state which sources and formulations you searched),
++   as well as library_web_crosscheck: one item each for the core problem, every borrowed insight and the most relevant nearby work in the library,
++   {entry or paper_id, what the library says, what was found on the web (with source links and dates), whether they agree, the change made as a result}.
++   problem states the real LitGraph entry ID, importance and obstacle to be solved of at least one problem that relates to this round's task goal and was actually returned by the API in this round, and states whether, after the web cross-check, it is currently still unsolved; mechanism states the real entry IDs of the insights used, their source domains, and how they inspired your approach.
+    experiment may be a brief plan for future validation that states explicitly what is still undecided; failure_conditions gives the conditions or observations that could overturn the core hypothesis, without requiring completed experiments.
+ 2. IDEA.md: an English write-up that other researchers can read directly, fully arguing the final idea, its Previous work and the validation plan, and explaining why it was chosen as Top1 among the candidates actually explored in this round.
+-3. SEARCH_LOG.md: the real queries, source URLs, read depth, candidate decisions and unresolved risks. Record tool failures honestly as well.
++3. SEARCH_LOG.md: the real queries, source URLs, read depth, candidate decisions and unresolved risks, recording the ideation stage, the web cross-check of LitGraph entries and the final check before finalizing separately, with the source and sort order noted for each query. Record tool failures honestly as well.
+ You may store retrieval material and scripts in /work/out/; the rest of /work is read-only. Before finishing, check yourself that the JSON is valid and that all three deliverables are complete.
  
--最终 Top1 须达到上述要求。不得提交多个想法或把多个独立提案打包成一张卡。至少实际访问一个公共 HTTPS 检索服务或原始论文来源。
-+最终 Top1 须达到上述要求。不得提交多个想法或把多个独立提案打包成一张卡。LitGraph 条目的联网对照和定稿前终查必须完成，并写入 novelty_check 和 SEARCH_LOG.md。
+-The final Top1 must meet the requirements above. Do not submit multiple ideas or bundle several independent proposals into one card. Actually access at least one public HTTPS search service or original paper source.
++The final Top1 must meet the requirements above. Do not submit multiple ideas or bundle several independent proposals into one card. The web cross-check of LitGraph entries and the final check before finalizing must be completed and written into novelty_check and SEARCH_LOG.md.
  
- 额外资源：只读 live LitGraph API（本轮不注入完整领域材料，由你自主检索证据）。
+ Additional resource: the read-only live LitGraph API (no complete domain material is injected in this round; retrieve the evidence yourself).
  BASE={api_base}
- 获取交叉领域全量材料时，可使用下方 domain-context 命令；它会遍历 insights 和 problems 的全部分页并校验数量。随后完整阅读导出的 entries.jsonl，必要时分段读取，不要把下载完成等同于已经阅读。材料缺失或读取不完整时如实报告。
- 请实际使用 API 调查相近条目和来源论文。paper_count 是支撑论文数，不是外部引用次数。
-+从 API 读到准备采用的 problem、insight 或近邻论文后，按上文"LitGraph 条目与公开信息交叉对比"联网核对，不要只在库内求证。
- 命令：
+ To fetch the complete material of a cross domain, use the domain-context command below; it walks every page of insights and problems and verifies the counts. Then read the exported entries.jsonl completely, in chunks if necessary; do not equate a finished download with having read it. Report honestly if material is missing or was read incompletely.
+ Actually use the API to investigate similar entries and source papers. paper_count is the number of supporting papers, not the number of external citations.
++After reading from the API a problem, insight or nearby paper you intend to use, check it on the web as described above under "Cross-checking LitGraph entries against public information"; do not verify it only within the library.
+ Commands:
    python3 tools/library_client.py stats
-   python3 tools/library_client.py domains --q "关键词" --limit 20
+   python3 tools/library_client.py domains --q "keywords" --limit 20

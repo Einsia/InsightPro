@@ -1,7 +1,8 @@
 """Run one Astra (gpt-6-astra) S11 single-agent slot for the 2026-11-27 two-group comparison.
 
-User (via the "Astra想法质量" session, relayed 11-27): "在S11上完整跑一个不联网版本的和一个联网的新版本的" + "用astra跑";
-here: no third group ("不加C就跑A和B 开始吧"); new novelty fields are counted, not enforced ("不硬性，只统计").
+User (via the "Astra idea-quality" session, relayed 11-27): "run one complete offline version and one new web version on S11" +
+"run it with astra"; here: no third group ("skip C, just run A and B, let's start"); new novelty fields are counted, not enforced
+("not mandatory, just count them").
 
 usage: run_astra.py <offline|webdraft> <task_id>
 

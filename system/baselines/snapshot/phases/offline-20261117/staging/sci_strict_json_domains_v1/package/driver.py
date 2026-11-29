@@ -91,6 +91,7 @@ def main():
         checks = {**observed.get('checks', {}), 'actual_native_graph_and_local_literature_tools': tools_acceptance['passed'],
             'full_generate_reached_first_native_model_boundary': fixture_reached and len(first_calls) == 1,
             'native_first_request_budget_32768': len(first_calls) == 1 and first_calls[0]['max_tokens'] == 32768,
+            # The Chinese literal must match the frozen Chinese domain prompt ("propose 5" -> "propose 1").
             'domain_prompt_present': any(read(args.domain_json)['prompt'].replace('提出 5 条', '提出 1 条', 1) in (message.get('content') or '') for call in first_calls for message in call['messages']),
             'matched_abstract_graph_disclosed_to_native_agents': 'Full text was not used to build this graph.' in prompt,
             'no_original_biograph_runtime_access': not (P / 'inputs/sciagents_graph').exists(),

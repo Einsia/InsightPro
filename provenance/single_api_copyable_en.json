@@ -2,14 +2,16 @@
   "source_commit": "804ba2151472f28051f33c00f7b4c57478dd30e5",
   "source": "system/single-api/prompts/generation.md",
   "source_sha256": "d94255591c1d84336ffbd95c8b994f92d21743ed4c41920beff033eaadc3bf9b",
-  "output_sha256": "0da98778cc1634180d32e25db72b27b20e16897c2d54ec74c5e4830f6ffa882e",
+  "output_sha256": "347b62e602b04ae3d0fac6a98ac68b3c5915a8bdfeb8edd8f2624f28b35df2e8",
   "adaptations": [
     "public endpoint prefilled",
     "domain placeholder with ID discovery",
     "direct HTTP instead of workspace-specific scripts",
     "portable output directory and no-file fallback",
-    "project renamed to InsightPro (2026-11-27)"
+    "project renamed to InsightPro (2026-11-27)",
+    "translated into English together with the source prompt (2026-11-29)"
   ],
   "scientific_instructions": "retained from Single API; no forced full-domain preload",
-  "output": "docs/single_api_copyable_zh.md"
+  "output": "docs/single_api_copyable_en.md",
+  "translated_source_sha256": "c84a4bf73c9f1ad9d23fe28c077a55256cd0ac0e47c12800203218f09a7482db"
 }

@@ -1,23 +1,23 @@
-# Reconstruction：历史贡献重建
+# Reconstruction: historical contribution reconstruction
 
-评价较早文献生成的提案能否重建后来出现的研究贡献。生成必须使用日期截断的离线文献，并核验生成模型训练截止早于任务日期。目标论文仅供裁判使用，不能放进生成工作区；开放式Generation当前文献输出不能直接当作历史重建输入。
+Evaluates whether proposals generated from earlier literature can reconstruct research contributions that appeared later. Generation must use date-cutoff offline literature, and the generation model's training cutoff must be verified to precede the task date. Target papers are for the judges only and must not be placed in the generation workspace; outputs from open-ended Generation over current literature cannot be used directly as historical-reconstruction input.
 
-GPT（Astra）和Claude（Opus）独立评价每个候选×目标：
+GPT (Astra) and Claude (Opus) independently judge every candidate × target pair:
 
-| 等级 | 含义 |
+| Level | Meaning |
 |---|---|
-| 0 | 不相关，或仅宽泛主题相同 |
-| 1 | 方向相同，关键机制不同 |
-| 2 | 关键机制相同或高度相近 |
-| 3 | 问题与关键机制基本相同 |
+| 0 | Unrelated, or only the same broad topic |
+| 1 | Same direction, different key mechanism |
+| 2 | Same or closely related key mechanism |
+| 3 | Problem and key mechanism substantially the same |
 
-每任务十张已排序候选，对每个目标取最高等级。**Grade**为该等级，**方向命中率**为Grade≥1，**机制命中率**为Grade≥2。两位裁判分别报告。主报告先对领域内目标平均，再对实际目标领域等权；历史按目标等权均值另存。
+Each task has ten ranked candidates, and each target takes the highest level among them. **Grade** is that level, **direction hit** rate is Grade≥1, and **mechanism hit** rate is Grade≥2. The two judges are reported separately. The main report first averages over targets within a domain, then weights the target domains actually present equally; the historical target-weighted mean is stored separately.
 
-仓库冻结数据实际包含 **37个目标领域、58个领域–截止日任务、69个主要目标**。另有3个补充目标，不计入主均值。不能套用开放式生成的38领域分母；扩展到38领域须冻结新目标版本。报告从目标数据计算覆盖，任一目标未评时完整 `domain_mean` 为null。
+The frozen data in the repository actually contain **37 target domains, 58 domain–cutoff tasks, and 69 main targets**. Another 3 supplementary targets do not count toward the main mean. The 38-domain denominator of open-ended Generation must not be reused; extending to 38 domains requires freezing a new target version. The report computes coverage from the target data, and the full `domain_mean` is null if any target has not been judged.
 
-## 输入与命令
+## Input and commands
 
-`submissions.json` 每条含 `system`、来自任务清单的 `task_id`、十张 `cards` 和：
+Each entry of `submissions.json` contains `system`, a `task_id` from the task list, ten `cards`, and:
 
 ```json
 {
@@ -29,7 +29,7 @@ GPT（Astra）和Claude（Opus）独立评价每个候选×目标：
 }
 ```
 
-日期仅示例，实际须匹配任务、生成模型与文献证据。元数据声明不替代泄漏审计。
+The dates are only an example; the actual dates must match the task, the generation model, and the literature evidence. The metadata declaration does not replace a leakage audit.
 
 ```bash
 python benchmarks/evaluate.py reconstruction prepare --input submissions.json --out runs/reconstruction
@@ -37,6 +37,6 @@ python benchmarks/evaluate.py reconstruction run --out runs/reconstruction --wor
 python benchmarks/evaluate.py reconstruction report --out runs/reconstruction
 ```
 
-`results.json` 与逐对评审保持原格式；`paper_scores.json` 另给GPT/Claude领域等权结果、历史目标等权结果及覆盖数。漏判不默认0。预算内最大匹配不改变Generation的外评前selector Top1规则。
+`results.json` and the per-pair judgments keep their original format; `paper_scores.json` additionally gives the GPT/Claude domain-weighted results, the historical target-weighted results, and coverage counts. A missing judgment does not default to 0. The maximum match within the budget does not change Generation's rule of using the selector's Top1 before external evaluation.
 
-源码：[原rubric](../founder/rubric.py)、[任务和目标](../founder/data/)、[准备与评分](../run.py)、[领域等权报告](../shared/paper_report.py)。
+Source: [original rubric](../founder/rubric.py), [tasks and targets](../founder/data/), [preparation and scoring](../run.py), [domain-weighted report](../shared/paper_report.py).

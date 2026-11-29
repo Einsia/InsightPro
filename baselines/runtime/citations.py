@@ -39,6 +39,10 @@ def extract(report):
             numbers=[int(n.strip()) for n in match[1].split(',')]
             before=text[:match.start()];after=text[match.end():]
             reason=None
+            # The cue words in the two Chinese regexes below are kept on purpose: they match the Chinese report text the
+            # baselines produce from the Chinese task prompts. The output cues mean "should / will / is expected to output";
+            # the interval cues mean "the integer interval is / the value range is / truncated to / clipped to", joined by
+            # "or", "and" or an enumeration comma.
             if len(numbers)>1:
                 if any(start<=match.start() and match.end()<=end for start,end in matrices):reason='row of explicit rectangular numeric matrix'
                 elif re.search(r'\b[A-Za-z_]\w*\(\s*$',before) and re.match(r'\s*\)',after):reason='numeric array passed as explicit function argument'

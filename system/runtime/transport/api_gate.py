@@ -1,24 +1,31 @@
-"""宿主侧 API 闸门：agent 唯一的出口，挂在 unix socket 上。
+"""Host-side API gate: the agent's only egress, listening on unix sockets.
 
-agent 的命名空间没有网络；里面的 uds_bridge.py 把 127.0.0.1:<port> 转到这里。agent 看到的是
-  ANTHROPIC_BASE_URL=http://127.0.0.1:<port>   ANTHROPIC_AUTH_TOKEN=<假值>   HTTPS_PROXY=http://127.0.0.1:<port>
-所以：
-  · POST /v1/messages…  → 检查请求体，换上真凭据，经上游代理转发到 API 中转，响应原样流回
-      请求体里带服务端工具（type 不是普通函数工具的，例如 web_search / web_fetch / code_execution）
-      或 mcp_servers / container 的一律 403：这些会让模型替 agent 联网
-  · CONNECT 任意目标     → 403（agent 不许开隧道，所有联网企图都记在日志里）
-  · 其他路径             → 403
-预测轮（--allow-web，idea_run --mode predict）放开联网：服务端的 web_search / web_fetch 工具照转，
-CONNECT 经上游代理开隧道（WebFetch、curl https 都走这里），每个目标都记日志；直连 API 中转的隧道仍然拒绝，
-免得 agent 绕过闸门换凭据。
-  · GET /v1/models、POST /v1/responses…（codex，OpenAI 兼容）→ 使用入口配置的凭据和提供方；
-      请求体里的工具只放行函数类（function / custom / local_shell），web_search 只在 --allow-web 时放行；
-      codex 的独立搜索接口 /v1/alpha/search 也只在 --allow-web 时放行
-      LITGRAPH_CODEX_ATOMIC_RESPONSES=1 时，无可变会话状态、无服务端工具的流式 Responses 请求
-      会先缓冲到 response.completed 且 HTTP 正文完整，再交付任何模型输出。未交付的失败响应最多重试
-      四次相同请求，不改模型、effort 或研究会话；交付开始后不重试。其他请求按普通方式转发。
-真凭据只在这个进程里，由入口指定的凭据加载器读取，命名空间里没有。
-GPT 入口使用显式配置的 sbtunnel，不自动切换提供方。
+The agent's namespace has no network; the uds_bridge.py inside it forwards 127.0.0.1:<port> to here. The agent sees
+  ANTHROPIC_BASE_URL=http://127.0.0.1:<port>   ANTHROPIC_AUTH_TOKEN=<fake value>   HTTPS_PROXY=http://127.0.0.1:<port>
+Therefore:
+  * POST /v1/messages...  -> inspect the request body, swap in the real credentials, forward through the upstream
+      proxy to the API relay, and stream the response back unchanged.
+      Any request body carrying server-side tools (a type that is not a plain function tool, e.g. web_search /
+      web_fetch / code_execution) or mcp_servers / container gets a 403: these would let the model go online
+      on the agent's behalf
+  * CONNECT to any target -> 403 (agents may not open tunnels; every attempt to go online is logged)
+  * any other path        -> 403
+Prediction rounds (--allow-web, idea_run --mode predict) open network access: server-side web_search / web_fetch
+tools are forwarded, and CONNECT opens a tunnel through the upstream proxy (WebFetch and curl https both go this way),
+with every target logged; tunnels that connect directly to the API relay are still rejected, so that an agent cannot
+bypass the gate and swap credentials.
+  * GET /v1/models, POST /v1/responses... (codex, OpenAI-compatible) -> use the credentials and provider configured by
+      the entry point; among request-body tools only function-type tools (function / custom / local_shell) pass,
+      web_search passes only with --allow-web; codex's standalone search endpoint /v1/alpha/search also passes only
+      with --allow-web.
+      With LITGRAPH_CODEX_ATOMIC_RESPONSES=1, streaming Responses requests without mutable session state and without
+      server-side tools are buffered until response.completed and a complete HTTP body before any model output is
+      delivered. A failed response that was not yet delivered is retried as the identical request at most four times,
+      without changing model, effort or research session; nothing is retried once delivery has started. Other requests
+      are forwarded normally.
+The real credentials exist only in this process, read by the credential loader the entry point specifies; the
+namespace never has them.
+The GPT entry point uses the explicitly configured sbtunnel and never switches provider automatically.
 
   python3 api_gate.py --log <path> --sock name=path [name=path ...]
 """
@@ -32,17 +39,19 @@ from isolate import api_env, sub2api_env, upstream_proxy            # noqa: E402
 
 ALLOW_PATH = re.compile(r'^/v1/messages(/count_tokens)?(\?.*)?$')
 OPENAI_PATH = re.compile(r'^/v1/(responses|models)(/[^?\s]*)?(\?.*)?$')
-OPENAI_SEARCH = re.compile(r'^/v1/alpha/search(\?.*)?$')      # codex 的独立联网搜索（supports_standalone_web_search）
-OPENAI_TOOLS = {'function', 'custom', 'local_shell'}       # 客户端执行的工具；其余类型由服务端执行（联网、跑代码等）
+OPENAI_SEARCH = re.compile(r'^/v1/alpha/search(\?.*)?$')      # codex's standalone web search (supports_standalone_web_search)
+OPENAI_TOOLS = {'function', 'custom', 'local_shell'}       # tools executed client-side; all other types run server-side (web access, code execution, etc.)
 DROP_HEADERS = {'host', 'authorization', 'x-api-key', 'proxy-authorization', 'proxy-connection',
                 'connection', 'keep-alive', 'transfer-encoding', 'content-length', 'te', 'upgrade',
-                'accept-encoding'}          # 不要压缩：闸门要读 SSE 事件（见 relay_sse）
-# 中转站会掐断思考阶段太长（约 3 分钟）的流：正文/工具调用还没开始就断了，客户端只能报
-# "Connection lost mid-response"。闸门先把思考事件缓冲住，正文开始前上游断开就降一档 effort 重发，
-# 客户端看到的仍是一条完整的响应。最多重发 RETRIES 次。
+                'accept-encoding'}          # no compression: the gate must read SSE events (see relay_sse)
+# The relay cuts off streams whose thinking phase runs too long (about 3 minutes): the stream dies before text/tool
+# calls begin, and the client can only report "Connection lost mid-response". The gate buffers thinking events first;
+# if upstream disconnects before the text starts, it resends with effort lowered by one level, so the client still
+# sees one complete response. At most RETRIES resends.
 RETRIES = 2
-# 中转站临时不可用（账号池耗尽 / 并发超限）：闸门先不回给 agent，隔一会儿重发，最多压 HOLD_SECS 秒
-# （低于 CLI 单次请求 10 分钟的超时）；仍不行再把错误交给 CLI，它自己还会重试
+# The relay is temporarily unavailable (account pool exhausted / concurrency limit exceeded): the gate holds the reply
+# back from the agent and resends after a pause, holding for at most HOLD_SECS seconds (below the CLI's 10-minute
+# per-request timeout); if it still fails, the error is passed to the CLI, which retries on its own
 TRANSIENT = re.compile(r'no available accounts|too many pending|insufficient (account )?balance', re.I)
 HOLD_SECS, HOLD_STEP = 480, 45
 EFFORT_DOWN = {'max': 'xhigh', 'xhigh': 'high', 'high': 'medium', 'medium': 'low'}
@@ -62,11 +71,11 @@ def host_excluded(host, denied_hosts):
 
 
 def forbidden(body, allow_web=False):
-    """请求体里会让模型联网的东西。返回原因或 None。预测轮放行 web_search / web_fetch，其余服务端工具仍拒绝。"""
+    """Anything in the request body that would let the model go online. Return the reason or None. Prediction rounds allow web_search / web_fetch; other server-side tools are still rejected."""
     try:
         d = json.loads(body or b'{}')
     except Exception:
-        return '请求体不是 JSON'
+        return 'request body is not JSON'
     if d.get('mcp_servers'):
         return 'mcp_servers'
     if d.get('container'):
@@ -74,23 +83,23 @@ def forbidden(body, allow_web=False):
     for t in d.get('tools') or []:
         typ = t.get('type')
         if typ not in (None, 'custom') and not (allow_web and WEB_TOOLS.match(typ or '')):
-            return f'服务端工具 {typ}'
+            return f'server-side tool {typ}'
     return None
 
 
 def forbidden_openai(body, allow_web=False):
-    """OpenAI responses 请求体里会让服务端替 agent 联网或执行的工具。"""
+    """Tools in an OpenAI responses request body that would make the server go online or execute code on the agent's behalf."""
     if not body:
         return None
     try:
         d = json.loads(body)
     except Exception:
-        return '请求体不是 JSON'
+        return 'request body is not JSON'
     for t in d.get('tools') or []:
         typ = t.get('type') or ''
         if typ in OPENAI_TOOLS or (allow_web and typ.startswith('web_search')):
             continue
-        return f'服务端工具 {typ}'
+        return f'server-side tool {typ}'
     return None
 
 
@@ -109,7 +118,7 @@ async def read_body(reader, headers):
 
 
 async def body_chunks(reader, headers):
-    """响应体解码后的字节（处理 chunked；否则读到 EOF）。"""
+    """Decoded bytes of the response body (handles chunked; otherwise reads to EOF)."""
     if 'chunked' in headers.get('transfer-encoding', '').lower():
         while True:
             line = await reader.readline()
@@ -129,7 +138,7 @@ async def body_chunks(reader, headers):
 
 
 def lower_effort(body, step):
-    """把请求的 effort 降 step 档（没写 effort 的按 high 算）。只改 output_config.effort，不碰其它字段。"""
+    """Lower the request's effort by `step` levels (a missing effort counts as high). Only output_config.effort changes; no other field is touched."""
     d = json.loads(body)
     oc = dict(d.get('output_config') or {})
     e = oc.get('effort') or 'high'
@@ -141,7 +150,7 @@ def lower_effort(body, step):
 
 
 def sse_event(block):
-    """(事件名, 内容块类型) —— 只在 content_block_start 时解析 data。"""
+    """(event name, content block type) -- data is parsed only for content_block_start."""
     ev, ctype = None, None
     for ln in block.split(b'\n'):
         if ln.startswith(b'event:'):
@@ -174,8 +183,8 @@ async def pipe(r, w):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--log', required=True)
-    ap.add_argument('--sock', nargs='+', required=True, help='name=path，每个 agent 一个')
-    ap.add_argument('--allow-web', action='store_true', help='预测轮：放行联网搜索和 https 隧道')
+    ap.add_argument('--sock', nargs='+', required=True, help='name=path, one per agent')
+    ap.add_argument('--allow-web', action='store_true', help='prediction round: allow web search and https tunnels')
     a = ap.parse_args()
     env = api_env()
     m = re.match(r'https://([^/:]+)(?::(\d+))?', env['ANTHROPIC_BASE_URL'])
@@ -205,7 +214,7 @@ def main():
             writer.close()
 
     async def tunnel(reader, writer, agent, target):
-        """预测轮的 https 隧道：经上游代理连到目标，两头原样对拷。"""
+        """https tunnel for prediction rounds: connect to the target through the upstream proxy and copy bytes both ways unchanged."""
         th, _, tp = target.rpartition(':')
         denied_hosts = {h.strip().lower().rstrip('.') for h in
                         os.environ.get('LITGRAPH_WEB_DENY_HOSTS', '').split(',') if h.strip()}
@@ -213,7 +222,7 @@ def main():
             return await deny(writer, agent, 'host excluded by experiment condition',
                               method='CONNECT', target=target)
         if th.lower() in {host.lower(), (o_host or '').lower()}:
-            return await deny(writer, agent, '不许直连 API 中转', method='CONNECT', target=target)
+            return await deny(writer, agent, 'direct connection to the API relay not allowed', method='CONNECT', target=target)
         try:
             if up:
                 ur, uw = await asyncio.open_connection(*up)
@@ -221,7 +230,7 @@ def main():
                 await uw.drain()
                 resp = await asyncio.wait_for(ur.readuntil(b'\r\n\r\n'), 30)
                 if b' 200' not in resp.split(b'\r\n', 1)[0]:
-                    raise RuntimeError(f'上游代理拒绝: {resp[:80]!r}')
+                    raise RuntimeError(f'upstream proxy refused: {resp[:80]!r}')
             else:
                 ur, uw = await asyncio.open_connection(th, int(tp or 443))
         except Exception as e:
@@ -262,7 +271,7 @@ def main():
                 await uw.drain()
                 resp = await asyncio.wait_for(ur.readuntil(b'\r\n\r\n'), 30)
                 if b' 200' not in resp.split(b'\r\n', 1)[0]:
-                    raise RuntimeError(f'上游代理拒绝 CONNECT: {resp[:80]!r}')
+                    raise RuntimeError(f'upstream proxy refused CONNECT: {resp[:80]!r}')
                 await uw.start_tls(tls, server_hostname=o_host)
             else:
                 ur, uw = await asyncio.open_connection(o_host, o_port, ssl=tls, server_hostname=o_host)
@@ -284,7 +293,7 @@ def main():
     async def unguarded_openai_forward(reader, writer, agent, method, path, headers):
         """Forward Codex requests, optionally withholding incomplete stateless streams."""
         if method not in ('GET', 'POST'):
-            return await deny(writer, agent, '不是 responses/models 接口', method=method, target=path)
+            return await deny(writer, agent, 'not a responses/models endpoint', method=method, target=path)
         body = await read_body(reader, headers) if method == 'POST' else b''
         why = forbidden_openai(body, False)
         if why:
@@ -356,30 +365,30 @@ def main():
                 headers[k.strip().lower()] = v.strip()
         if method == 'CONNECT':
             if not a.allow_web:
-                return await deny(writer, agent, '不许开隧道', method=method, target=target)
+                return await deny(writer, agent, 'tunnels not allowed', method=method, target=target)
             return await tunnel(reader, writer, agent, target)
         path = re.sub(r'^https?://[^/]+', '', target)
         if o_host and OPENAI_SEARCH.match(path):
             if not a.allow_web:
-                return await deny(writer, agent, '联网搜索（只在预测轮放行）', method=method, target=path)
+                return await deny(writer, agent, 'web search (allowed only in prediction rounds)', method=method, target=path)
             return await openai_forward(reader, writer, agent, method, path, headers)
         if o_host and OPENAI_PATH.match(path):
             return await openai_forward(reader, writer, agent, method, path, headers)
         if method != 'POST' or not ALLOW_PATH.match(path):
-            return await deny(writer, agent, '不是 messages 接口', method=method, target=target[:200])
+            return await deny(writer, agent, 'not a messages endpoint', method=method, target=target[:200])
         body = await read_body(reader, headers)
         why = forbidden(body, a.allow_web)
         if why:
             return await deny(writer, agent, why, method=method, target=path, bytes=len(body))
         async def send_upstream(b):
-            """开一条到 API 的连接，发请求，读响应头。返回 (reader, writer, 状态行+头行, 头字典)。"""
+            """Open a connection to the API, send the request and read the response headers. Return (reader, writer, status line + header lines, header dict)."""
             if up:
                 ur, uw = await asyncio.open_connection(*up)
                 uw.write(f'CONNECT {host}:{port} HTTP/1.1\r\nHost: {host}:{port}\r\n\r\n'.encode())
                 await uw.drain()
                 resp = await asyncio.wait_for(ur.readuntil(b'\r\n\r\n'), 30)
                 if b' 200' not in resp.split(b'\r\n', 1)[0]:
-                    raise RuntimeError(f'上游代理拒绝 CONNECT: {resp[:80]!r}')
+                    raise RuntimeError(f'upstream proxy refused CONNECT: {resp[:80]!r}')
                 await uw.start_tls(tls, server_hostname=host)
             else:
                 ur, uw = await asyncio.open_connection(host, port, ssl=tls, server_hostname=host)
@@ -418,7 +427,7 @@ def main():
             drop(uw)
             if not TRANSIENT.search(held_body.decode('utf-8', 'ignore')) or time.time() + HOLD_STEP > deadline:
                 break
-            note(agent=agent, allowed=True, target=path, upstream=rl[0][9:40], why='中转站暂时不可用，压住请求稍后重发')
+            note(agent=agent, allowed=True, target=path, upstream=rl[0][9:40], why='relay temporarily unavailable; holding the request to resend later')
             await asyncio.sleep(HOLD_STEP)
             try:
                 ur, uw, rl, rhd = await send_upstream(body)
@@ -430,7 +439,7 @@ def main():
                 writer.close()
                 return
         if held_body is not None:
-            # 已经把错误响应体读出来了：自己按 Content-Length 回给客户端
+            # The error response body has already been read: reply to the client ourselves with a Content-Length
             hop = ('connection', 'keep-alive', 'transfer-encoding', 'content-length')
             keep = [ln for ln in rl[1:] if ln and ln.split(':', 1)[0].strip().lower() not in hop]
             writer.write(('\r\n'.join([rl[0]] + keep + [f'Content-Length: {len(held_body)}', 'Connection: close'])
@@ -442,7 +451,8 @@ def main():
         sse = (' 200' in rl[0] and 'text/event-stream' in rhd.get('content-type', '')
                and rhd.get('content-encoding', 'identity') in ('', 'identity'))
         if not sse:
-            # 非流式或出错的响应：原样流回。响应头里明确告诉客户端连接要关，免得它复用这条连接（闸门一个连接只转一个请求）
+            # Non-streaming or error response: stream it back unchanged. The headers explicitly tell the client the connection will
+            # close so it does not reuse it (the gate forwards only one request per connection)
             keep = [ln for ln in rl[1:] if ln and ln.split(':', 1)[0].strip().lower() not in ('connection', 'keep-alive')]
             writer.write(('\r\n'.join([rl[0]] + keep + ['Connection: close']) + '\r\n\r\n').encode('latin-1'))
             await writer.drain()
@@ -450,7 +460,7 @@ def main():
             drop(uw)
             return
 
-        # SSE：闸门自己解码（去掉 chunked），按关连接收尾
+        # SSE: the gate decodes it itself (removing chunked) and finishes by closing the connection
         hop = ('connection', 'keep-alive', 'transfer-encoding', 'content-length')
         keep = [ln for ln in rl[1:] if ln and ln.split(':', 1)[0].strip().lower() not in hop]
         try:
@@ -459,7 +469,7 @@ def main():
         except Exception:
             drop(uw)
             return
-        started, attempt = False, 0          # started：已经给客户端发过 message_start（重发时不再发第二个）
+        started, attempt = False, 0          # started: message_start already sent to the client (no second one on resend)
         while True:
             held, committed, buf, gone = [], False, b'', False
             try:
@@ -478,8 +488,8 @@ def main():
                             out.append(raw)
                         elif ev == 'content_block_start' and ctype in ('thinking', 'redacted_thinking') or \
                                 ev in ('content_block_delta', 'content_block_stop') and held:
-                            held.append(raw)                     # 思考阶段：先压住
-                        else:                                    # 正文 / 工具调用 / 结束 / 错误：放行
+                            held.append(raw)                     # thinking phase: hold it back for now
+                        else:                                    # text / tool call / stop / error: let it through
                             committed = True
                             out += held + [raw]
                             held = []
@@ -491,13 +501,13 @@ def main():
                         gone = True
                         break
             except Exception as e:
-                note(agent=agent, allowed=True, target=path, error=f'读响应体中断 {type(e).__name__}', attempt=attempt)
+                note(agent=agent, allowed=True, target=path, error=f'response body read interrupted {type(e).__name__}', attempt=attempt)
             drop(uw)
             if gone or committed:
                 break
-            # 正文开始前上游就断了
+            # Upstream disconnected before the text started
             if attempt >= RETRIES:
-                note(agent=agent, allowed=True, target=path, error=f'思考阶段断流，重发 {attempt} 次仍失败')
+                note(agent=agent, allowed=True, target=path, error=f'stream cut during thinking phase; still failing after {attempt} resends')
                 try:
                     for x in held:
                         writer.write(x)
@@ -507,13 +517,13 @@ def main():
                 break
             attempt += 1
             nb, eff = lower_effort(body, attempt)
-            note(agent=agent, allowed=True, target=path, retry=attempt, effort=eff, why='思考阶段断流，降 effort 重发')
+            note(agent=agent, allowed=True, target=path, retry=attempt, effort=eff, why='stream cut during thinking phase; resending with lower effort')
             try:
                 ur, uw, rl, rhd = await send_upstream(nb)
             except Exception as e:
                 rl, rhd = [f'gate: {type(e).__name__}: {e}'[:200]], {}
             if not (' 200' in rl[0] and 'text/event-stream' in rhd.get('content-type', '')):
-                # 已经回过 200 了，只能用 SSE 的 error 事件告诉客户端
+                # A 200 has already been sent, so the client can only be told through an SSE error event
                 msg = json.dumps({'type': 'error', 'error': {'type': 'api_error', 'message': f'gate retry: {rl[0][:150]}'}})
                 try:
                     writer.write(f'event: error\ndata: {msg}\n\n'.encode())

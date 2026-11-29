@@ -3,9 +3,9 @@
     {
       "path": "snapshot/adapters/common.py",
       "source_relative_to_campaign": "adapters/common.py",
-      "sha256": "7c4d6dfdabff4619bf35b3212b1f84ce0e82bda754907b71edf26a88b08f20bb",
+      "sha256": "640fd8296d8845986794505b08c77298f35fadc960897606fcc11f4e8ce6e3a7",
       "source_sha256": "7c4d6dfdabff4619bf35b3212b1f84ce0e82bda754907b71edf26a88b08f20bb",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/adapters/arc_offline_literature.py",
@@ -17,16 +17,16 @@
     {
       "path": "snapshot/phases/offline-20261117/adapters/autoresearchclaw.py",
       "source_relative_to_campaign": "phases/offline-20261117/adapters/autoresearchclaw.py",
-      "sha256": "1243fd69d4b00a05ab512536a3c9fee384157347f347d68355cd42521fc34733",
+      "sha256": "6c9b1b3d6deb02078958e133db88a91ac919502536a1e8c6f8c3ce56ee39ee31",
       "source_sha256": "1243fd69d4b00a05ab512536a3c9fee384157347f347d68355cd42521fc34733",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/adapters/common.py",
       "source_relative_to_campaign": "phases/offline-20261117/adapters/common.py",
-      "sha256": "1d076a6851b8b2b38b57bd4303a8c746319caf0a72a3bd9ac0932a1316baefef",
+      "sha256": "4d45dd09582eb1e8f48c8aec888b09ccdbf952da0ad3fcbc115e1e7fcc43b6f6",
       "source_sha256": "1d076a6851b8b2b38b57bd4303a8c746319caf0a72a3bd9ac0932a1316baefef",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/adapters/deepscientist.py",
@@ -73,9 +73,9 @@
     {
       "path": "snapshot/phases/offline-20261117/adapters/sciagents.py",
       "source_relative_to_campaign": "phases/offline-20261117/adapters/sciagents.py",
-      "sha256": "884bc860688efb4e267258c77b4cd23c9c731e29de329276dc20567da66f46ee",
+      "sha256": "f939b73a4a1b69c9639b54f758e977b3c398e56b833e92be92267966b11c3c53",
       "source_sha256": "884bc860688efb4e267258c77b4cd23c9c731e29de329276dc20567da66f46ee",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/adapters/sciagents_corrected_validation.py",
@@ -143,9 +143,9 @@
     {
       "path": "snapshot/phases/offline-20261117/environments/cycleresearcher_revisions/native-n10-standard4-source-spans-v4/strict_format_candidate.py",
       "source_relative_to_campaign": "phases/offline-20261117/environments/cycleresearcher_revisions/native-n10-standard4-source-spans-v4/strict_format_candidate.py",
-      "sha256": "f9c0e9e4b08622f719ac0190cb33e5db494502a9032c1f88bb6081c965ca8b63",
+      "sha256": "94b42243a4224331083032abe9118723947b7a6c1dbf9c21121e459e039d9eb2",
       "source_sha256": "f9c0e9e4b08622f719ac0190cb33e5db494502a9032c1f88bb6081c965ca8b63",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/environments/researchagent/build_seed_bundle.py",
@@ -262,23 +262,23 @@
     {
       "path": "snapshot/phases/offline-20261117/scoring/novelty_prompt.md",
       "source_relative_to_campaign": "phases/offline-20261117/scoring/novelty_prompt.md",
-      "sha256": "47497fe983b8268dc0ada554ec6ddf89e609f50804123fc2531babc6eaf7a695",
+      "sha256": "9eef967b1500742a439cd5a6cd481f14cc621db3d3f9aa77670a76e450b17b84",
       "source_sha256": "47497fe983b8268dc0ada554ec6ddf89e609f50804123fc2531babc6eaf7a695",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/scoring/offline_evidence.py",
       "source_relative_to_campaign": "phases/offline-20261117/scoring/offline_evidence.py",
-      "sha256": "6ddfee7d762ee8f3f818a23df51936156268a7d0991b03e3717359519eb42a79",
+      "sha256": "989b096eb8b5f0eb30aa08213d3421567cd0381e1de5be13f521da5a6fec175b",
       "source_sha256": "6ddfee7d762ee8f3f818a23df51936156268a7d0991b03e3717359519eb42a79",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/scoring/reviewer_prompt.md",
       "source_relative_to_campaign": "phases/offline-20261117/scoring/reviewer_prompt.md",
-      "sha256": "2718dc91bbb60faf8c7429d2cb534ae9c4dd6e6a0e4e31875cd4cc8e977c03a7",
+      "sha256": "637e8b8d86a0da87cd27d3aae026dad6228ec46e683c1ec0af30911bbd1e8fa9",
       "source_sha256": "30e4d06a5351e39f3611907b645fc69fc4c40bae6d7325bbb77a2eb980f8c1ee",
-      "mode": "renamed"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/scoring/revisions/comparison-scopes-20261117/host_scoring_scope_launch.py",
@@ -339,9 +339,9 @@
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/evaluate.py",
       "source_relative_to_campaign": "phases/offline-20261117/scoring/vendor/evaluate.py",
-      "sha256": "110dca4f2b8760d64f17589693f5e8175998dabd708e01919ea529bd080a3cdc",
+      "sha256": "66c85fd8b2e70cd6572aadf236610442138dbe34b95f9875c48bbddcca8e0239",
       "source_sha256": "110dca4f2b8760d64f17589693f5e8175998dabd708e01919ea529bd080a3cdc",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/idea_benchmark/__init__.py",
@@ -353,9 +353,9 @@
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/idea_benchmark/core.py",
       "source_relative_to_campaign": "phases/offline-20261117/scoring/vendor/idea_benchmark/core.py",
-      "sha256": "e36478b6155dfbbf350e427312cae9648a01707ffb24d2b542192a0157bd5eee",
+      "sha256": "35886ab1b3602b810f8d7ad145fafc10d66288a09183e03e3c8c956557291f74",
       "source_sha256": "e36478b6155dfbbf350e427312cae9648a01707ffb24d2b542192a0157bd5eee",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/idea_benchmark/interesting/__init__.py",
@@ -367,9 +367,9 @@
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/idea_benchmark/interesting/evaluate.py",
       "source_relative_to_campaign": "phases/offline-20261117/scoring/vendor/idea_benchmark/interesting/evaluate.py",
-      "sha256": "f74689426fa8ca66ead71ac5dc9b350f101d146decd552756b51baee075c6c92",
+      "sha256": "937751729295d559d293199a9396b9cee468e56a19ff3a28e8c09e040fca42b7",
       "source_sha256": "f74689426fa8ca66ead71ac5dc9b350f101d146decd552756b51baee075c6c92",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/idea_benchmark/panel/__init__.py",
@@ -381,23 +381,23 @@
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/idea_benchmark/panel/interesting_sequential.py",
       "source_relative_to_campaign": "phases/offline-20261117/scoring/vendor/idea_benchmark/panel/interesting_sequential.py",
-      "sha256": "e7aad993c0f29e52a15867e63a7741fb9a7bf2528c723de980f39d844be966ff",
+      "sha256": "9287dd804f2c6cee96b8307591bd9a27480f16b0b22a9a1c92c3603a1eb9d898",
       "source_sha256": "e7aad993c0f29e52a15867e63a7741fb9a7bf2528c723de980f39d844be966ff",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/idea_benchmark/panel/pilot.py",
       "source_relative_to_campaign": "phases/offline-20261117/scoring/vendor/idea_benchmark/panel/pilot.py",
-      "sha256": "57bef2406cdaabb00d33fd313681d51648e874dd23df5194897535d509268825",
+      "sha256": "b4b37f868e9ea88dcf73cec0e449a157ebe7ee49ee2bddff0de50a88803001ff",
       "source_sha256": "3d4e0877a40f16483db62d52c3427c90af409dd7699ef618660c4b29539a66eb",
-      "mode": "renamed"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/idea_benchmark/panel/sequential.py",
       "source_relative_to_campaign": "phases/offline-20261117/scoring/vendor/idea_benchmark/panel/sequential.py",
-      "sha256": "f8586802301d8d9abe5cb08bbb085ab6789b6bd6e98ca6ab421dd25d9a6435a7",
+      "sha256": "61213d62ab22f223e9e984a98df186f6bc89819ccaef52b0479c363a1c8bff0c",
       "source_sha256": "f8586802301d8d9abe5cb08bbb085ab6789b6bd6e98ca6ab421dd25d9a6435a7",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/scoring/vendor/idea_benchmark/runner.py",
@@ -591,9 +591,9 @@
     {
       "path": "snapshot/phases/offline-20261117/staging/sci_strict_json_domains_v1/package/driver.py",
       "source_relative_to_campaign": "phases/offline-20261117/staging/sci_strict_json_domains_v1/package/driver.py",
-      "sha256": "e9af54855a93ef121c444d0767fcce08e3932bb19e9748d948db5437627da413",
+      "sha256": "d4eb24e36a417e017d318554506300c669bbc3db1c778ae4835dfbe613590168",
       "source_sha256": "e9af54855a93ef121c444d0767fcce08e3932bb19e9748d948db5437627da413",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/staging/sci_strict_json_domains_v1/package/host_dispatch.py",
@@ -794,9 +794,9 @@
     {
       "path": "snapshot/phases/offline-20261117/state/cycle_upstream_parser_full189_20261118_B/replay.py",
       "source_relative_to_campaign": "phases/offline-20261117/state/cycle_upstream_parser_full189_20261118_B/replay.py",
-      "sha256": "fe80c8339dcc4a43542aaf0ce86aed4a8f82a6c3ee4e0cd9c026a09fa8d783ce",
+      "sha256": "6dcfd7e663bdaa09a4de939515a19e8cbcc2f8030ac5122b4bc60f9c0a1e19b7",
       "source_sha256": "fe80c8339dcc4a43542aaf0ce86aed4a8f82a6c3ee4e0cd9c026a09fa8d783ce",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/state/insight_successor_builder_v5_20261118_B/builder.py",
@@ -862,11 +862,11 @@
       "mode": "verbatim"
     },
     {
-      "path": "snapshot/phases/offline-20261117/state/native_failure_evidence_expansion_20261117T2055/cycle_official_selection_semantics_20261118T0645_v2/REPLAY_SPEC.zh.md",
+      "path": "snapshot/phases/offline-20261117/state/native_failure_evidence_expansion_20261117T2055/cycle_official_selection_semantics_20261118T0645_v2/REPLAY_SPEC.md",
       "source_relative_to_campaign": "phases/offline-20261117/state/native_failure_evidence_expansion_20261117T2055/cycle_official_selection_semantics_20261118T0645_v2/REPLAY_SPEC.zh.md",
-      "sha256": "d69d58d864c7c0fa3a690487544c6df5d1c97e446fd43726de13ca0a9d8692d0",
+      "sha256": "d88dd437f39c097c20dd0eed64fd651c817a5c8ae1723c6e79ab4a1ecff3dd7b",
       "source_sha256": "d69d58d864c7c0fa3a690487544c6df5d1c97e446fd43726de13ca0a9d8692d0",
-      "mode": "verbatim"
+      "mode": "translated"
     },
     {
       "path": "snapshot/phases/offline-20261117/state/sci_successor_builder_v2_20261118_B/builder.py",
@@ -921,5 +921,6 @@
   "source_protocol": "offline-common-corpus-20261117",
   "snapshot_type": "source_only_deployed_adapters",
   "published_runtime_approval": false,
-  "native_prompts_or_selection_changed_by_export": false
+  "native_prompts_or_selection_changed_by_export": false,
+  "translation": "Chinese comments, prompts and messages translated to English on 2026-11-29; rows with mode \"translated\" keep the original file hash in source_sha256."
 }

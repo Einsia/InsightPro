@@ -41,6 +41,8 @@ def prepare(native,archive):
             outage=any(tc.get('id') in failed_ids for tc in row.get('tool_calls',[]) or [])
             if step.startswith('orch:'):
                 recent=(row.get('input_messages') or [])[-1:]
+                # The two Chinese markers ("retrieval service unavailable", "retrieval service failure") are kept on purpose:
+                # they match Chinese-language outage text in the archived tool messages, so they are data, not prose.
                 outage=outage or any(m.get('role')=='tool' and any(w in str(m.get('content','')) for w in
                     ('503','Service Unavailable','检索服务不可用','检索服务故障')) for m in recent)
             if outage:

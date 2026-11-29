@@ -4,12 +4,12 @@ import random
 
 from pathlib import Path
 
-RUBRIC = """匹配等级（卡片 vs 目标论文的核心贡献）：
-3 = 实质相同：同一个问题，同一个关键机制；若这张卡在截止日发表，会被视为提前提出了这篇论文的核心贡献。
-2 = 关键机制相同或高度相近，但问题设定/适用范围明显不同，或缺少目标的一个关键组成。
-1 = 同一问题或方向，但机制不同；或只命中了目标的次要部分。
-0 = 无关，或只在宽泛主题上相关（如同属"高效推理"）。
-只看机制与问题是否对应，不因措辞相似或领域相同给分；卡片泛泛而谈（没有具体机制）时最多 1 分。"""
+RUBRIC = """Match levels (card vs. the core contribution of the target paper):
+3 = Substantively the same: the same problem and the same key mechanism; had this card been published on the cutoff date, it would be regarded as having proposed this paper's core contribution in advance.
+2 = The key mechanism is the same or closely related, but the problem setting/scope clearly differs, or one key component of the target is missing.
+1 = The same problem or direction, but a different mechanism; or it hits only a secondary part of the target.
+0 = Unrelated, or related only by a broad topic (e.g., both fall under "efficient inference").
+Judge only whether the mechanism and the problem correspond; do not award points for similar wording or the same field. A generic card (with no concrete mechanism) gets at most 1 point."""
 
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["matches"],
           "properties": {"matches": {"type": "array", "items": {
@@ -27,12 +27,14 @@ def build_prompt(cell_key: str, targets: list[dict], cards_by_system: dict[str, 
     for sys_ in systems:
         for i, card in enumerate(cards_by_system[sys_], 1):
             shown.append({"card": f"{labels[sys_]}{i}", **{k: v for k, v in card.items() if k != "evidence"}})
-    prompt = (f"你是研究想法重建评测的评委。下面是若干张在文献截止日之前生成的研究卡片，以及截止后真实出现的目标论文。"
-              f"请对每一对（卡片, 目标）给出匹配等级与一句话理由。\n\n{RUBRIC}\n\n"
-              f"## 目标论文\n{json.dumps(truth, ensure_ascii=False, indent=1)}\n\n## 卡片\n{json.dumps(shown, ensure_ascii=False, indent=1)}\n\n"
-              "输出 matches：覆盖所有卡片与所有目标的组合。")
+    prompt = (f"You are the judge of a research-idea reconstruction evaluation. Below are several research cards generated before the literature cutoff date, "
+              f"and the target papers that actually appeared after the cutoff. "
+              f"For every (card, target) pair, give a match level and a one-sentence rationale.\n\n{RUBRIC}\n\n"
+              f"## Target papers\n{json.dumps(truth, ensure_ascii=False, indent=1)}\n\n## Cards\n{json.dumps(shown, ensure_ascii=False, indent=1)}\n\n"
+              "Output matches: cover every combination of all cards and all targets.")
     return prompt, labels, truth
 
 def truth_for(targets):
+    # The truth fields (thesis, problem, insight, mechanism, ...) come from targets.jsonl and stay in Chinese (frozen data).
     return [dict(target=f'T{i}',paper_id=str(t['founder_paper_id']),arxiv=t.get('arxiv'),
                  title=t['title'],**t['truth']) for i,t in enumerate(targets,1)]

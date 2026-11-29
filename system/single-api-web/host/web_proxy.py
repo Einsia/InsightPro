@@ -67,7 +67,7 @@ QUEUE_FULL = b'HTTP/1.1 503 Service Unavailable\r\nRetry-After: 30\r\nContent-Le
 
 
 RELAY_HOST = 'openalex.relay'                        # web_search.py inside the sandbox: IDEAX_OPENALEX_BASE=http://openalex.relay
-OPENALEX_KEY_FILES = [Path('/home/liuhanzuo/.config/insightpro-vllm/openalex-api-key'),     # user 2026-11-27 (two keys, "可以都用");
+OPENALEX_KEY_FILES = [Path('/home/liuhanzuo/.config/insightpro-vllm/openalex-api-key'),     # user 2026-11-27 (two keys, "both can be used");
                       Path('/home/liuhanzuo/.config/insightpro-vllm/openalex-api-key-2')]   # never logged or forwarded inward
 BUDGET_FILE = RATE_DIR / 'openalex_budget.json'
 

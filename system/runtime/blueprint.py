@@ -3,7 +3,8 @@ import re
 import shutil
 from common import *
 
-SECTIONS=['标题与核心主张','为什么提出这个 idea：从 problem、insight 到设计','问题定义','方法的完整展开','一个具体例子','与最近前作的实质差异','初步验证方案','贡献、适用边界与开放问题','相对原卡的新增说明']
+# Rendered section headings; they must match the '### N.' headings of prompts/blueprint.md.
+SECTIONS=['Title and core claim','Why we propose this idea: from problem and insight to design','Problem definition','Full elaboration of the method','A concrete example','Substantive differences from the closest prior work','Initial validation plan','Contribution, scope boundaries, and open questions','Additions relative to the original card']
 SUFFIXES={'.md','.txt','.json','.jsonl','.html','.htm','.csv','.xml'}
 SECRET=re.compile(r'\bsk-[A-Za-z0-9_-]{12,}|(?i:authorization\s*[=:]\s*["\x27]?bearer\s+[^\s"\x27]+)')
 
@@ -122,11 +123,11 @@ def worker(root, ident):
         if SECRET.search(json.dumps(value,ensure_ascii=False)):raise ValueError('Credential-like content rejected')
     prompt=(SYSTEM/'prompts/blueprint.md').read_text().replace('{api_base}',os.environ['LITGRAPH_API_BASE_URL'])+'''
 
-本轮具体输入：/work/original_idea.json 是不可修改的入选原卡，/work/research_record.json 是从真实前序产物提取的显式证据索引。完整来源目录在 /work/evidence/index.json，检索日志在 /work/evidence/SEARCH_LOG.md；可按需读这些只读文件，不必全量重读。
-这里没有原作者未保存的思考过程；历史未记录的论证桥梁必须标为写作阶段补充。
-不能调用子代理，不能换卡。只在 /work/out 写交付和必要的新检索材料。
-必须写 /work/out/RESEARCH_BLUEPRINT.json，JSON 对象字段：title；sections（九个对象，每项 number 为 1..9、content 为中文连贯正文，每节至少 80 字符）；sources（实际使用的来源，每项 path 为 /work 下相对路径、reading_depth、used_for）；writer_additions（字符串数组）；unresolved（字符串数组）；core_mechanism_status（preserved / uncertain / needs_revision）。
-来源可以是 original_idea.json、research_record.json、evidence/ 中的真实文件或 out/ 中新增的检索证据；不要把尚未读取的文献写成全文已读。还须遵守此前的九节科学内容要求。系统将保留原卡并渲染中文研究方案，不需要自行重写原卡。
+Concrete inputs for this round: /work/original_idea.json is the selected original card and must not be modified; /work/research_record.json is an explicit evidence index extracted from the real outputs of earlier stages. The complete source directory is /work/evidence/index.json and the search log is /work/evidence/SEARCH_LOG.md; read these read-only files as needed, without rereading everything.
+No unsaved thinking process of the original author is available here; any argumentative bridge that was not recorded historically must be labelled as a writing-stage addition.
+Do not call sub-agents and do not swap the card. Write only the deliverable and any necessary new retrieval material in /work/out.
+You must write /work/out/RESEARCH_BLUEPRINT.json, a JSON object with the fields: title; sections (nine objects, each with number from 1..9 and content as coherent English prose, at least 80 characters per section); sources (the sources actually used, each with path as a relative path under /work, reading_depth, used_for); writer_additions (array of strings); unresolved (array of strings); core_mechanism_status (preserved / uncertain / needs_revision).
+Sources may be original_idea.json, research_record.json, real files in evidence/, or new retrieval evidence added in out/; do not describe literature you have not read as read in full. The nine-section scientific content requirements above still apply. The system will keep the original card and render the English Research Blueprint; you do not need to rewrite the original card yourself.
 '''
     output=run/'work/out/RESEARCH_BLUEPRINT.json'
     receipt=invoke(run,'blueprint',prompt,output,validate)
@@ -139,7 +140,7 @@ def worker(root, ident):
     save(dest/'research_record.json',record)
     md='# '+value['title']+'\n\n'
     for s in sorted(value['sections'],key=lambda x:x['number']):md+='## '+str(s['number'])+'. '+SECTIONS[s['number']-1]+'\n\n'+s['content']+'\n\n'
-    md+='## 来源与阅读深度\n\n'+'\n'.join('- '+s['path']+'：'+s['reading_depth']+'；'+s['used_for'] for s in value['sources'])+'\n'
+    md+='## Sources and reading depth\n\n'+'\n'.join('- '+s['path']+': '+s['reading_depth']+'; '+s['used_for'] for s in value['sources'])+'\n'
     (dest/'RESEARCH_BLUEPRINT.md').write_text(md)
     files={str(p):sha(p) for p in dest.iterdir() if p.is_file()}
     save(run/'completion.json',dict(at=now(),original_sha256=item['original_sha256'],files=files,output_dir=str(dest),

@@ -28,6 +28,8 @@ def title_from_idea(idea):
     first = next((line.strip() for line in idea.splitlines() if line.strip()), "")
     match = re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", first)
     if not match:
+        # The Chinese label words ("research title", "paper title", "title") and the full-width colon are kept on
+        # purpose: CoI writes its idea in Chinese for the Chinese task prompts.
         match = re.match(r"^(?:\*\*)?(?:研究题目|研究标题|论文标题|标题|题目|Title)\s*[:：]\s*(.+?)(?:\*\*)?$", first, re.I)
     if match:
         return match.group(1).strip().strip("*").strip() or None
@@ -47,12 +49,12 @@ def validate_native(source):
 def load_trace(path):
     """Ignore malformed/torn lines, while reporting their line numbers."""
     if not path.is_file():
-        return [], ["retrieval_trace.jsonl 未找到；无法补认阅读来源。"]
+        return [], ["retrieval_trace.jsonl not found; reading sources cannot be credited retroactively."]
     rows, warnings = [], []
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
     except (OSError, UnicodeError):
-        return [], ["retrieval_trace.jsonl 无法读取；无法补认阅读来源。"]
+        return [], ["retrieval_trace.jsonl cannot be read; reading sources cannot be credited retroactively."]
     for number, line in enumerate(lines, 1):
         if not line.strip():
             continue
@@ -61,7 +63,7 @@ def load_trace(path):
             if not isinstance(row, dict):
                 raise ValueError("not an object")
         except (ValueError, TypeError):
-            warnings.append(f"轨迹第 {number} 行无效，未将其作为来源证据。")
+            warnings.append(f"Trace line {number} is invalid and was not used as source evidence.")
             continue
         rows.append({**row, "trace_line": number})
     return rows, warnings
@@ -125,22 +127,22 @@ def sources_from_trace(rows):
             for item in row.get("results", []):
                 if isinstance(item, dict):
                     add(row, title=item.get("title"), url=item.get("url"),
-                        scope=row.get("reading_scope") or "检索结果元数据；未据此认定阅读全文", query=row.get("query"))
+                        scope=row.get("reading_scope") or "Search-result metadata; not taken as evidence that the full text was read", query=row.get("query"))
         elif event == "citation_graph":
             add(row, title=row.get("matched_title"), url=row.get("matched_id"),
-                scope=row.get("reading_scope") or "引文索引元数据", query=row.get("query_title"))
+                scope=row.get("reading_scope") or "Citation-index metadata", query=row.get("query_title"))
         elif event == "paper_download" and row.get("ok") is True:
             add(row, url=row.get("url"), path=_path_key(row.get("local_path")),
-                scope="PDF 下载记录；单独下载不构成阅读证据", state="download")
+                scope="PDF download record; a download alone is not evidence of reading", state="download")
         elif event == "paper_read" and row.get("ok") is not False:
             path = _path_key(row.get("path"))
             url = row.get("source_url") or download_urls.get(path)
             add(row, title=row.get("title"), url=url, path=path,
-                scope=row.get("reading_scope") or "解析器返回论文文本；轨迹未进一步说明阅读范围", state="read")
+                scope=row.get("reading_scope") or "Parser returned the paper text; the trace does not further specify the reading scope", state="read")
         elif event in {"selected_search_paper", "selected_graph_paper"}:
             # Selection is not independently proof that all source content was read.
             add(row, title=row.get("title"), url=row.get("source_url"),
-                scope="CoI 选中论文；是否有全文解析证据另见 reading_status")
+                scope="Paper selected by CoI; whether full-text parsing evidence exists is recorded separately in reading_status")
     return list(sources.values())
 
 

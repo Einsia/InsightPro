@@ -1,26 +1,26 @@
-# IS：IdeaScientist 外部指标
+# IS: IdeaScientist External Metrics
 
-采用IdeaScientist公开评价提示词，对已有创意卡片或Blueprint评分。每份输出由GPT（Astra/xhigh）和Claude（Opus 5.5/xhigh）分别评价一次。卡片/Blueprint、不同生成模型分别建目录。
+Existing idea cards or Blueprints are scored with the public IdeaScientist evaluation prompts. Each output is assessed once each by GPT (Astra/xhigh) and Claude (Opus 5.5/xhigh). Cards/Blueprints and different generation models get separate directories.
 
-| 指标 | 尺度与含义 |
+| Metric | Scale and meaning |
 |---|---|
-| Actionability | 1–10，可执行性 |
-| Specificity | 1–10，具体性 |
-| Clarity | 1–10，清晰度 |
-| Impact | 1–10，影响力 |
-| Soundness | 1–10，论证可靠性 |
-| Relevance | 1–10，与给定研究任务的相关性 |
-| Quality mean（Q） | 上述六维不加权均值 |
-| Literature novelty（N） | 1–10，与冻结当前文献比较的新颖性 |
-| Structural transfer | 0/1，须有来源/目标场景、机制、共享结构、适配及原文证据 |
+| Actionability | 1–10, how executable it is |
+| Specificity | 1–10, how specific it is |
+| Clarity | 1–10, clarity |
+| Impact | 1–10, impact |
+| Soundness | 1–10, soundness of the argument |
+| Relevance | 1–10, relevance to the given research task |
+| Quality mean (Q) | Unweighted mean of the six dimensions above |
+| Literature novelty (N) | 1–10, novelty compared with the frozen current literature |
+| Structural transfer | 0/1; requires source/target settings, mechanism, shared structure, adaptation and evidence from the original text |
 
-Q不包含novelty或transfer。IS的N不是Generation概念新颖性，不除以20。新颖性参考资料投影保留问题、挑战和机制，排除摘要与实测结果。质量依据提案本身；相关性依据实际给定任务，不从答案反推任务。
+Q does not include novelty or transfer. The IS N is not Generation's conceptual Novelty and is not divided by 20. The reference-material projection for novelty keeps problems, challenges and mechanisms, and excludes abstracts and measured results. Quality is based on the proposal itself; relevance is based on the task actually given, and the task is not inferred backwards from the answer.
 
-这是**已有输出的当前文献适配**，不冒充IdeaScientist原版历史截止任务复现。本适配没有定义原论文Overall：报告保留 `Overall: null` 和原因，不临时发明加权公式。
+This is a **current-literature adaptation of existing outputs**; it does not pass itself off as a reproduction of the original IdeaScientist historical-cutoff tasks. This adaptation does not define the original paper's Overall: the report keeps `Overall: null` and the reason, and does not invent an ad hoc weighting formula.
 
-## 命令
+## Commands
 
-先完成Generation C/S/I独立取证，IS复用同一冻结证据。
+First complete the independent Generation C/S/I evidence acquisition; IS reuses the same frozen evidence.
 
 ```bash
 python benchmarks/evaluate.py is prepare --input runs/cis --out runs/is
@@ -28,8 +28,8 @@ python benchmarks/evaluate.py is run --out runs/is --workers 16
 python benchmarks/evaluate.py is report --out runs/is
 ```
 
-结构迁移需要原生输出中明确的机制文本。Markdown或Blueprint输入在prepare时加 `--mechanisms mechanisms.json`，内容为 `idea_id -> 原输出机制文本`，不能按分数改写机制。
+Structural transfer requires explicit mechanism text in the native output. For Markdown or Blueprint input, add `--mechanisms mechanisms.json` at prepare time, with content `idea_id -> mechanism text of the original output`; mechanisms must not be rewritten according to scores.
 
-`results.json`保留原始结果；`paper_scores.json`按GPT/Claude报告六维、Q、N、transfer及每指标固定190目标下的有效数/缺失数。未评项不填零。
+`results.json` keeps the raw results; `paper_scores.json` reports, for GPT/Claude, the six dimensions, Q, N, transfer, and each metric's valid/missing counts under the fixed target of 190. Unscored items are not filled with zero.
 
-源码：[请求与校验](../ideascientist/rescore.py)、[原版prompts](../ideascientist/vendor/prompts.py)、[执行入口](../run.py)、[双裁判报告](../shared/paper_report.py)。
+Source: [requests and validation](../ideascientist/rescore.py), [original prompts](../ideascientist/vendor/prompts.py), [execution entry point](../run.py), [dual-judge report](../shared/paper_report.py).

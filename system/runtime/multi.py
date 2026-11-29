@@ -106,7 +106,7 @@ def invoke(run, phase, prompt, output, validator, session=None):
     with E.isolate.Gate(str(run), ['single_agent'], allow_web=True):
         for number in range(len(history)+1, len(history)+4):
             attempt = root/f'attempt-{number:02d}'; attempt.mkdir(parents=True)
-            current = prompt if not error else '继续当前阶段，修复以下已定位的产物问题，保留其余研究内容：\n'+error+'\n原任务：\n'+prompt
+            current = prompt if not error else 'Continue the current phase. Fix the following located output problems and keep the rest of the research content:\n'+error+'\nOriginal task:\n'+prompt
             (attempt/'prompt.md').write_text(current)
             result = R.recover_call(E.isolate.run_codex, run, run.name, 'single_agent', current,
                 thread_id=session, resume=bool(session), model=MODEL, effort=EFFORT, web=True, timeout=14400)

@@ -120,6 +120,7 @@ def validate_output(out):
     used_novelty=any('rate_novelty_feasibility' in json.dumps(m) for m in history)
     used_graph=any('generate_path' in json.dumps(m) for m in history)
     final=str(history[-1].get('content') or '') if history else ''
+    # Chinese alternatives match the native final message, which answers in Chinese for the Chinese domain prompts.
     withholding_patterns=[r'尚不足以交付',r'(?:无法|不能|尚不能|尚无法|暂不能|未能)[^。\n]{0,50}(?:交付|提交|提供|完成|形成)[^。\n]{0,50}(?:idea|提案|方案|想法)',r'(?:cannot|can\x27t|unable to|not yet able to)[^.\n]{0,80}(?:deliver|provide|complete|finalize|produce|formulate|submit)[^.\n]{0,80}(?:final|finished|complete|proposal|idea)',r'(?:need|require|awaiting)[^.\n]{0,80}(?:user|human)[^.\n]{0,80}(?:input|material|source|paper)',r'(?:请先|需要你|请用户)[^。\n]{0,80}(?:提供|补充|上传)[^。\n]{0,80}(?:原文|文献|论文|材料)']
     withholding=[m.group(0) for pattern in withholding_patterns for m in re.finditer(pattern,final,re.IGNORECASE)]
     literature_errors=[x for x in lit if isinstance(x.get('result'),str) and re.search(r'(?:status code\s*[45][0-9]{2}|timed?\s*out|connection\s*error|request failed)',x['result'],re.IGNORECASE)]

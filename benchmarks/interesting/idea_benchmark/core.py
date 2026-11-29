@@ -81,7 +81,9 @@ def load_inputs(path):
 
 def blind_text(text):
     # Remove only explicit self-assessment verdict tokens, preserving arguments.
-    return re.sub(r"(：|:)\s*(?:不通过|通过)([。！!])", r"\1[自评标签已隐藏]\2", text)
+    # The pattern stays Chinese because it must match the Chinese idea cards in the data:
+    # a full-width or ASCII colon, the Chinese verdict "pass" or "fail", then sentence-final punctuation.
+    return re.sub(r"(：|:)\s*(?:不通过|通过)([。！!])", r"\1[self-assessment label hidden]\2", text)
 
 
 def judge_packet(row, blind_id):
@@ -90,8 +92,8 @@ def judge_packet(row, blind_id):
         "item_id": blind_id,
         "task_context": row["task_context"],
         "domain": row.get("domain", "unspecified"),
-        "resource_constraints": row.get("resource_constraints", "未给出"),
-        "knowledge_cutoff": row.get("knowledge_cutoff", "未给出；不可宣称覆盖截至今天的全部研究"),
+        "resource_constraints": row.get("resource_constraints", "not given"),
+        "knowledge_cutoff": row.get("knowledge_cutoff", "not given; do not claim coverage of all research up to today"),
         "idea_text": "\n".join(f"L{i}: {line}" for i, line in enumerate(text.splitlines(), 1)),
         "provided_reference_texts": row.get("provided_reference_texts", []),
     }

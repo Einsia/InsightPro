@@ -1,11 +1,11 @@
 import json,tempfile,unittest
 from pathlib import Path
 from . import interesting_sequential as S
-QUOTE='这是本卡真实存在的足够长逐字证据'
+QUOTE='This is long enough verbatim evidence that really exists in this card'
 def assessment(i,score=70):
- return dict(card_id=i,score=score,reason='实质转折理由',departure='不同于常规模板',evidence_quote=QUOTE,uncertainty='待核验近邻',revision_from_notes='无')
+ return dict(card_id=i,score=score,reason='grounds for a substantive turn',departure='differs from the conventional template',evidence_quote=QUOTE,uncertainty='neighbors to be verified',revision_from_notes='none')
 def result(stage):
- return dict(notes=[dict(card_id=i,mechanism='机制',strength='优点',limitation='局限',evidence_quote=QUOTE) for i in stage['card_ids']],calibration_note='按构思转折的实质意义判断，不强制分布',assessments=[] if stage['kind']=='read' else [assessment(i) for i in stage['card_ids']],revisions=[])
+ return dict(notes=[dict(card_id=i,mechanism='mechanism',strength='strength',limitation='limitation',evidence_quote=QUOTE) for i in stage['card_ids']],calibration_note='Judged by the substantive significance of the conceptual turn; no forced distribution',assessments=[] if stage['kind']=='read' else [assessment(i) for i in stage['card_ids']],revisions=[])
 class Tests(unittest.TestCase):
  def setUp(self):
   self.cards={f'card_{i:02d}':dict(card_id=f'card_{i:02d}',idea_text='L1: '+QUOTE) for i in range(1,61)}
@@ -15,7 +15,7 @@ class Tests(unittest.TestCase):
   for n,stage in enumerate(self.stages):
    obj=result(stage)
    if n==3:
-    obj['revisions']=[dict(card_id='card_11',reason='旧判断依据不足',trigger_card_ids=stage['card_ids'][:1],assessment=assessment('card_11',65))]
+    obj['revisions']=[dict(card_id='card_11',reason='Earlier judgment had insufficient grounds',trigger_card_ids=stage['card_ids'][:1],assessment=assessment('card_11',65))]
    S.validate_result(obj,stage,self.cards,state);state=S.advance(state,obj,stage)
   self.assertEqual(len(self.stages),14);self.assertEqual(len(state['ledger']),60)
   self.assertEqual(len(state['history']),61);self.assertEqual(state['ledger']['card_11']['score'],65)
@@ -25,10 +25,10 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):S.validate_result(obj,stage,self.cards,state)
   for st in self.stages[:3]:state=S.advance(state,result(st),st)
   stage=self.stages[3];obj=result(stage)
-  rev=dict(card_id='card_11',reason='依据修正',trigger_card_ids=stage['card_ids'][:1],assessment=assessment('card_11',65))
+  rev=dict(card_id='card_11',reason='Grounds corrected',trigger_card_ids=stage['card_ids'][:1],assessment=assessment('card_11',65))
   obj['revisions']=[rev,rev]
   with self.assertRaises(ValueError):S.validate_result(obj,stage,self.cards,state)
-  obj['revisions']=[rev];rev['assessment']['evidence_quote']='不存在的其他卡片引文'
+  obj['revisions']=[rev];rev['assessment']['evidence_quote']='A quote from another card that does not exist here'
   with self.assertRaises(ValueError):S.validate_result(obj,stage,self.cards,state)
  def test_resume_isolated_no_future_or_model_calls(self):
   with tempfile.TemporaryDirectory() as t:

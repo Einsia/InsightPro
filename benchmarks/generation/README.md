@@ -1,51 +1,51 @@
-# Generation：C、N、S、I
+# Generation: C, N, S, I
 
-每系统、每个生成模型使用 38 领域 × 5 份原提案。GPT 和 Claude 各独立评一次，分别报告四维，不合并成一个总分。
+Each system and each generation model uses 38 domains × 5 original proposals. GPT and Claude each score once, independently, and the four dimensions are reported separately rather than merged into one total score.
 
-## C — Contribution，贡献（1–5）
+## C — Contribution (1–5)
 
-相对于最接近前作，提案仍保留的实质性新知识或新能力。独立获取证据后冻结同一证据包，区分摘要、结构化来源卡和正文。**原 Reviewer JSON 的 `N` 映射为论文 `C`**；原字段与 prompt 不重写。
+The substantive new knowledge or new capability that the proposal still retains relative to the closest prior work. Evidence is acquired independently and then frozen into one shared evidence packet, distinguishing abstracts, structured source cards and body text. **The original Reviewer JSON field `N` maps to the paper's `C`**; the original field and prompt are not rewritten.
 
-## N — Novelty，新颖性（0–5）
+## N — Novelty (0–5)
 
-评价非显然的概念突破，例如机制联系、问题重述和新研究方向。不开展外部检索。当前版本为 **`interesting-independent-single-card-v1`**：每份原提案单独输入，GPT、Claude各自使用独立上下文。每位裁判先预读这一份提案并做笔记，再只依据同一份原文和自己的笔记评分；不接收其他提案或跨提案校准笔记。
+Assesses non-obvious conceptual breakthroughs, such as mechanism connections, problem reformulations and new research directions. No external retrieval is performed. The current version is **`interesting-independent-single-card-v1`**: each original proposal is input on its own, and GPT and Claude each use an independent context. Each judge first pre-reads this single proposal and takes notes, then scores based only on that same original text and its own notes; it receives no other proposals and no cross-proposal calibration notes.
 
-原 Interesting 分数为0–100，**`N = score / 20`**，不提前舍入。原rubric允许单份输入，定义、分档和验收规则保持一致。缺少同领域其他输出不会阻塞已有提案的N评审；每系统仍保留190槽目标分母，缺失槽不填零。
+The original Interesting score is 0–100, **`N = score / 20`**, with no early rounding. The original rubric allows a single-proposal input, and its definitions, score bands and acceptance rules stay the same. Missing other outputs from the same domain do not block the N review of proposals that already exist; each system still keeps the target denominator of 190 slots, and missing slots are not filled with zero.
 
-2026-11-19按用户要求从五份共同预读切换为逐份独立评审。所有同表系统的N需要统一重评，旧panel分数和实际消耗单独保留，不能混入新版本均值。C／I／S成功结果可复用。底层 `run.py interesting --novelty-unit panel` 保留历史分组功能，Generation报告拒绝把旧panel结果作为新版N。
+On 2026-11-19, at the user's request, the protocol switched from joint pre-reading of five proposals to independent per-proposal review. N for every system in the same table must be re-scored uniformly; old panel scores and their actual usage are kept separately and must not be mixed into the new version's means. Successful C/I/S results can be reused. The underlying `run.py interesting --novelty-unit panel` keeps the historical grouping feature, and the Generation report refuses to use old panel results as the new-version N.
 
-## S — Soundness，论证可靠性（1–5）
+## S — Soundness (1–5)
 
-前提、机制和预期结果是否构成连贯论证。尚未执行实验或执行成本高本身不构成扣分理由。来自原 Reviewer `S`，使用与 C、I 相同的冻结证据。
+Whether the premises, mechanism and expected outcome form a coherent argument. Not yet having run experiments, or high execution cost, is not by itself a reason to deduct points. Comes from the original Reviewer `S` and uses the same frozen evidence as C and I.
 
-## I — Importance，重要性（1–5）
+## I — Importance (1–5)
 
-问题本身的价值及研究目标实现后能带来的进展。来自原 Reviewer `I`。历史 Reviewer 加权总分保留，但不替代这里四个独立指标。
+The value of the problem itself and the progress that achieving the research goal would bring. Comes from the original Reviewer `I`. The historical Reviewer weighted total is kept, but it does not replace the four independent metrics here.
 
-## 输入与命令
+## Inputs and Commands
 
-输入为JSON数组，每项含 `system`、`task_id`、`idea_id`、`idea_text`，并有 `domain_ids`、`task_context` 等上下文；可附 `selector_top1`。每个输出目录只放一种生成模型；若提供 `generation_model` 字段，会检查它一致。完整格式见[运行指南](../../docs/RUNNING.md#benchmark-commands)。
+The input is a JSON array; each item contains `system`, `task_id`, `idea_id` and `idea_text`, plus context such as `domain_ids` and `task_context`; `selector_top1` may be attached. Each output directory holds only one generation model; if a `generation_model` field is provided, it is checked for consistency. See the [running guide](../../docs/RUNNING.md#benchmark-commands) for the full format.
 
 ```bash
-# 准备输入，不调用模型。
+# Prepare inputs; does not call models.
 python benchmarks/evaluate.py generation cis prepare --input cards.json --out runs/cis
 python benchmarks/evaluate.py generation novelty prepare --input cards.json --out runs/novelty
 
-# 若尚需取证，先部署仅访问本地冻结语料的服务；如已有证据，见下方替代命令。
+# If evidence still has to be acquired, first deploy a service that only accesses the local frozen corpus; if evidence already exists, see the alternative command below.
 export LITGRAPH_API_BASE_URL=http://127.0.0.1:8900
 python benchmarks/evaluate.py generation cis run --out runs/cis --astra-concurrency 8 --opus-concurrency 8
 python benchmarks/evaluate.py generation novelty run --out runs/novelty --workers 16
 
-# 校验两套原输入与收据后合并；不调用模型。
+# Merge after verifying both sets of original inputs and receipts; does not call models.
 python benchmarks/evaluate.py generation report --reviewer runs/cis --novelty runs/novelty --generation-model gpt-6-astra --expected-slots 190 --out reports/generation
 ```
 
-已有相同 rubric 的冻结证据时，用下面命令替代首次 CIS prepare；须使用尚不存在的新输出目录，不导入旧裁判分数：
+When frozen evidence for the same rubric already exists, use the command below instead of the first CIS prepare; it must use a new output directory that does not yet exist, and old judge scores are not imported:
 
 ```bash
 python benchmarks/evaluate.py generation cis prepare --from-evaluation frozen-cis --out runs/cis
 ```
 
-上述 run 顺序执行；并行多个命令须另外协调所有生成、评分、子代理的物理请求合计200上限；当前评分worker配额合计144（GPT128、Claude12、R/IS4）。`scores.json` 每个系统保留GPT、Claude两行及每指标分母/覆盖/成功均值；`REPORT.md` 每格顺序 **GPT / Claude**，不完整均值显示pending。
+The runs above execute sequentially; running several commands in parallel requires separately coordinating the combined physical request limit of 200 across all generation, scoring and subagent work; the current scoring worker quotas total 144 (GPT 128, Claude 12, R/IS 4). `scores.json` keeps two rows per system, GPT and Claude, with each metric's denominator/coverage/success mean; each cell of `REPORT.md` is ordered **GPT / Claude**, and incomplete means are shown as pending.
 
-源码：[C/S/I pipeline](../reviewer/pipeline.py)、[rubric](../reviewer/reviewer_prompt.md)、[Novelty预读](../interesting/read_all.py)、[评分循环](../run.py)、[报告映射](../shared/paper_report.py)。
+Source: [C/S/I pipeline](../reviewer/pipeline.py), [rubric](../reviewer/reviewer_prompt.md), [Novelty pre-reading](../interesting/read_all.py), [scoring loop](../run.py), [report mapping](../shared/paper_report.py).

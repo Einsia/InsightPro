@@ -2,7 +2,7 @@
   "version": "current-six-v4-single-full",
   "kind": "single",
   "prompt_version": "pre-tuning-novelty-self-review-v4",
-  "template_sha256": "51f4ad41b231f86cf6751888b50ffa954a3102720a207fe3aa485354a43fcd63",
+  "template_sha256": "fc2f3375672fc842f6baee846b4f20a375808a9e41fe3b5b0f83f0bb79954272",
   "domains": [
     {
       "id": "agent-memory",
@@ -318,11 +318,12 @@
   "access": "full",
   "blueprint_scope": "InsightPro-only; frozen core idea and condition-specific evidence",
   "prompt_files": {
-    "discuss.md": "dbd4f71b8387670f44f92d7497eb0cbc538bf30225d98b8144de5ed9fb0f7600",
-    "blueprint.md": "1f8340738724c64220773852b6eda7c7621c1ad87e002ee5c403cbc25c2f8b09",
-    "generation.md": "51f4ad41b231f86cf6751888b50ffa954a3102720a207fe3aa485354a43fcd63",
-    "respond.md": "fe1a44dde0483424384b2e12f131a4354970d396d3e93cb8f3846e8cc0d60977",
-    "select.md": "a3ecbf0c2d23f1a62f62343c8d911c30bc95e553dbd20996a270cbd071a9f6b3"
+    "discuss.md": "23f133cbb306fbfa5382fd33f0664afb66d4c6a6aee429b7cb944b901160e88f",
+    "blueprint.md": "4ca52e25b1211aa7a86e0a641994f9710b46cc23f3e589858cf7419214f27acb",
+    "generation.md": "fc2f3375672fc842f6baee846b4f20a375808a9e41fe3b5b0f83f0bb79954272",
+    "respond.md": "ce8854505613adc283464ac9a0aec0865f16e8c8f705b4b6b957afd1511a2e7a",
+    "select.md": "8938fb7a15373c417320ca4ead9462974479d3edf3eb55a4a3e5a98659c28be2"
   },
-  "packaging_revision": "portable-20261112"
+  "packaging_revision": "portable-20261112",
+  "prompt_language": "en (translated in place 2026-11-29; Chinese originals in git history up to c5351db)"
 }

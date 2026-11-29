@@ -270,7 +270,7 @@ def _axis_alignment_ok(axes: list[Axis], axis_name: str) -> bool:
     whose name EQUALS the assigned axis (case-insensitive, whitespace-trimmed).
 
     This is the deterministic axis-alignment gate. A rollout that omits the axis,
-    renames/rephrases it, or emits more than one axis block is off-task ("跑题")
+    renames/rephrases it, or emits more than one axis block is off-task
     and is vetoed upstream in ``compute_reward`` (whole-doc rubric reward 0). It
     lets the reference comparison downstream trust that the generated axis matches
     the assigned one, so the reference is scoped to that same axis.
@@ -351,7 +351,7 @@ def compute_reward(
 
     axis_name = metadata.get("axis", "") or ""
     # Axis-alignment gate: the rollout must emit EXACTLY ONE ``## Axis:`` block
-    # whose name equals the assigned axis (case-insensitive). An off-task ("跑题")
+    # whose name equals the assigned axis (case-insensitive). An off-task
     # or multi-axis rollout is vetoed here (whole-doc rubric reward 0, no judge
     # calls); process reward still carries so GRPO keeps variance. Running it
     # before _select_target_axis means the substring/axes[0] fallbacks there are

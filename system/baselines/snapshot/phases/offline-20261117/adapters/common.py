@@ -39,6 +39,7 @@ def event(path,kind,**details):
 
 def single_prompt(domain):
     text=domain['prompt']
+    # The Chinese literal must match the frozen Chinese domain prompt ("propose 5" -> "propose 1").
     if '提出 5 条' not in text:raise ValueError('Frozen domain output-count instruction missing')
     return text.replace('提出 5 条','提出 1 条',1)
 

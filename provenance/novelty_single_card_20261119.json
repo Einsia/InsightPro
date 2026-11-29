@@ -1,7 +1,7 @@
 {
   "at": "2026-11-19T10:56:44.044874+00:00",
   "base_commit": "8747bf33bdd9361a398c98186cc4b7ede3d2cfb1",
-  "authorization": "User: 那N改为单独评的版本",
+  "authorization": "User (translated from Chinese): \"Then switch N to the version that judges each proposal on its own\"",
   "protocol": "interesting-independent-single-card-v1",
   "input_unit": "one original proposal, isolated context per judge, own-card read then score",
   "scope": "All compared Generation N outcomes must be recomputed in this version; old panel scores/costs retained separately",

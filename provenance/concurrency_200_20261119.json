@@ -1,7 +1,7 @@
 {
   "at": "2026-11-19T11:26:41.135488+00:00",
   "base_commit": "57cc01814df9f6087028c7d3cfd2e098c6efc58a",
-  "authorization": "User: gpt评测并发也可以加大昂 总并发不超过200就行",
+  "authorization": "User (translated from Chinese): \"GPT judging concurrency can be raised too, as long as total concurrency stays within 200\"",
   "HTTP_global_ceiling": 200,
   "active_worker_allocations": {
     "GPT": 128,

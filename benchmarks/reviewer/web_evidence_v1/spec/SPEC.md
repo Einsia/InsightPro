@@ -1,49 +1,49 @@
-# 联网证据版 CIS 评分（web-evidence-v1，草稿，2026-11-29）
+# Web-evidence CIS scoring (web-evidence-v1, draft, 2026-11-29)
 
-用户要求："评A+B的astra吧, 用我们新的联网prompt"。
+User request: "you can score A+B with Astra, using our new web prompt".
 
-## 范围
+## Scope
 
-- **卡片**：Astra S11 两组，A 组 offline_current 190 张，B 组 online_webdraft 188 张。
-- **裁判**：只用 Astra 裁判（gpt-6-astra，xhigh）。
-- **只重跑 CIS**：检索词、挑证据、评审三步。
-- **N（Interesting）不重跑**：它的输入只有卡片本身，不受证据包影响。
-- **原有分数不覆盖**：新结果另存，用新的协议号，例如 `web-evidence-v1`。
+- **Cards**: the two Astra S11 groups, group A offline_current with 190 cards and group B online_webdraft with 188 cards.
+- **Judge**: the Astra judge only (gpt-6-astra, xhigh).
+- **Rerun CIS only**: the three steps of query planning, evidence selection and review.
+- **N (Interesting) is not rerun**: its only input is the card itself, so it is unaffected by the evidence packet.
+- **Existing scores are not overwritten**: new results are saved separately under a new protocol ID, e.g. `web-evidence-v1`.
 
-## 改动
+## Changes
 
-1. **检索员**：用 `1_CIS_planner_prompt.md` 替换 `vendor/evaluate.py` 里的 `PLANNER`。
-   - 校验函数 `validate_plan` 增加 `web_queries` 的检查：3–4 个；source 只能是 arxiv 或 openalex；sort 只能是 relevance 或 date。
-2. **运行端检索**（在 `evidence()` 里 LitGraph 检索循环之后）：
-   - 用 `prompt_draft/web_search.py` 的 search 跑每个 web_query，各取前 8 条。
-     arXiv 走共享 slot，OpenAlex 走主机侧中转，key 不进沙箱，做法和 B 组生成时一样。
-   - 每条结果记录：`web:<arXiv 号或 DOI>`、标题、作者（前 6 位）、首发日期、venue、链接，以及截到约 1,200 字符的摘要。
-   - 按 id 和规范化标题去重。
-   - 用完整标题和 arXiv 号查 `papers.jsonl`，在库的标 `in_library=true`，并附上库内 paper_id。
-   - **日期规则**：首发日期晚于该卡生成日期的结果，不给裁判看，单独记在 acquisition 的 `later_public_work` 里。
-     生成日期取 run 的 finished_at；首发日期 arXiv 用 v1 日期，OpenAlex 用 publication_date。
-   - 检索失败、限流或无结果都如实记进 acquisition，不重试成功也不报错，照常进入下一步。
-3. **整理员**：用 `2_CIS_selector_prompt.md` 替换 `SELECTOR`。
-   - 输入增加 `web_candidates`。
-   - 输出增加 `web_ids`（最多 6 个，必须是实际存在的 web id），`validate_selection` 同步修改。
-4. **证据包**：选中的 web_ids 加进 reference_materials，每项为 `{'doc_id':'web:…','kind':'paper','source':链接,'read_depth':'abstract_only_public_index','content':{标题、作者、first_public、venue、摘要}}`。
-   - `coverage_limits` 加一句："公开文献只取了检索摘要；每个公开查询最多 8 条，不是穷尽查新。"
-5. **评审**：用 `3_CIS_reviewer_output_contract.md` 替换 `OUTPUT_CONTRACT`。`reviewer_prompt.md` 本身不动。
+1. **Retriever**: replace `PLANNER` in `vendor/evaluate.py` with `1_CIS_planner_prompt.md`.
+   - The validation function `validate_plan` adds checks for `web_queries`: 3–4 of them; source may only be arxiv or openalex; sort may only be relevance or date.
+2. **Runner-side search** (in `evidence()`, after the LitGraph search loop):
+   - Run each web_query with search from `prompt_draft/web_search.py`, keeping the top 8 results of each.
+     arXiv goes through the shared slot and OpenAlex through the host-side relay; the key never enters the sandbox, the same as during group B generation.
+   - Each result records: `web:<arXiv ID or DOI>`, title, authors (first 6), first-public date, venue, link, and the abstract truncated to about 1,200 characters.
+   - Deduplicate by id and normalized title.
+   - Look up `papers.jsonl` by full title and arXiv ID; results already in the library are marked `in_library=true`, with the library paper_id attached.
+   - **Date rule**: results whose first-public date is later than the card's generation date are not shown to the judge and are recorded separately in the acquisition's `later_public_work`.
+     The generation date is the run's finished_at; the first-public date is the v1 date for arXiv and publication_date for OpenAlex.
+   - Search failures, rate limits and empty results are all recorded faithfully in the acquisition; no retry until success and no error raised; the next step proceeds as usual.
+3. **Curator**: replace `SELECTOR` with `2_CIS_selector_prompt.md`.
+   - The input adds `web_candidates`.
+   - The output adds `web_ids` (at most 6, each an actually existing web id); `validate_selection` is updated accordingly.
+4. **Evidence packet**: the selected web_ids are added to reference_materials, each as `{'doc_id':'web:…','kind':'paper','source':link,'read_depth':'abstract_only_public_index','content':{title, authors, first_public, venue, abstract}}`.
+   - `coverage_limits` gains one sentence: "Public literature was taken only as search-result abstracts; at most 8 results per public query; not an exhaustive prior-art search."
+5. **Review**: replace `OUTPUT_CONTRACT` with `3_CIS_reviewer_output_contract.md`. `reviewer_prompt.md` itself is unchanged.
 
-## 先试再全跑
+## Pilot before the full run
 
-- 先各跑 1 张 A 卡和 1 张 B 卡，人工看 packet.json：web 证据有没有进来、日期过滤是否正确。
-- 建议用网站上已知会撞库外论文的卡，例如 A 组的 adaptive-compute-termination__01，对应 Certified Interface Aliases，看它能否被检索到并选进证据包。
+- First run 1 A card and 1 B card and inspect packet.json by hand: did the web evidence come in, and is the date filter correct?
+- Use cards known from the website to collide with papers outside the library, e.g. group A's adaptive-compute-termination__01, which corresponds to Certified Interface Aliases, and check whether that paper is retrieved and selected into the evidence packet.
 
-## 输出
+## Output
 
-- 与现有 scores.json 同样的格式，另存一个文件，例如 `scores_web.json`。字段为 `astra_web{C,I,S,cis_status}`。注意 C 仍是 CIS 裁判的 Novelty。
-- 每张卡另记：web 候选数、选中的 web_ids，以及 `later_public_work` 条数。
+- Same format as the existing scores.json, saved to a separate file, e.g. `scores_web.json`. Fields are `astra_web{C,I,S,cis_status}`. Note that C is still the CIS judge's Novelty.
+- Also record per card: the number of web candidates, the selected web_ids, and the number of `later_public_work` entries.
 
-## 预算与限流
+## Budget and rate limits
 
-- GPT 按标价每张约 $1.5，378 张约 $570。实际走 Codex 账号，扣费看不到。
-- 公开检索每张 3–4 次，约 1,500 次：
-  - OpenAlex 约 $1.5，在一天额度内；
-  - arXiv 走共享 slot，约 1.5 小时的排队量。
-- 并发按 arXiv 限流来定；出现 429 就暂停，和 B 组生成时的规则一样。
+- At list price GPT costs about $1.5 per card, about $570 for 378 cards. In practice it runs on a Codex account, where charges are not visible.
+- Public searches are 3–4 per card, about 1,500 in total:
+  - OpenAlex costs about $1.5, within one day's quota;
+  - arXiv goes through the shared slot, about 1.5 hours of queueing.
+- Concurrency is set by the arXiv rate limit; on a 429, pause, the same rule as during group B generation.

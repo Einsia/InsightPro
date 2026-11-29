@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory(dir=os.environ['INSIGHTPRO_SCRATCH']) as tmp:
   value=getattr(prompts,name).format(author='author-01',own='c-001',domain='test')
   if ACCESS!='full': assert '/work/full_domain_context.jsonl' not in value
  if ACCESS=='api':
-  assert '<complete_domain_context>' not in content and '公开网络访问可选' in content
+  assert '<complete_domain_context>' not in content and 'public web access is optional' in content
  if ACCESS=='web':
   assert '<complete_domain_context>' not in content and 'BASE=' not in content
   assert '/api/v1/entries/' not in (SYSTEM/'prompts/blueprint.md').read_text()

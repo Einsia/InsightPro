@@ -1,16 +1,16 @@
 VERSION='interesting-read-all-then-score-v2'
 
-PROTOCOL='''每位评委独立完成一轮：先通读本批全部 idea 并做笔记，再开始任何评分。本批可以只有 1 张或 5 张，不要求凑满 10 或 15 张。
-材料较多时，预读按每批最多 5 张拆分；必须完成所有预读批次，才能进入评分。预读只记录机制、优点、局限和证据，不给数字分数，不排名。
-全部预读结束后，按冻结顺序每批最多 5 张正式评分，覆盖本批每一张卡。此前的完整原文、预读笔记和尺度笔记会显式传递。每张卡的首次评分必须完整可交付。
-本人记忆独立传递，不看其他评委或其他重复的评分。其他卡只帮助理解和校准，不能替本卡补足证据，不强制分布、名额或排名。
-评分 loop 可以不改分，最多回改一张此前已经评分的卡；不得回改当前批首次评分卡。必须说明旧判断的具体偏差、当前批触发卡片和被改卡自身原文证据，不为凑分布改分。
-只返回严格 JSON，顶层恰为 notes, calibration_note, assessments, revisions。
-notes 恰为当前批每卡一个对象，字段 card_id, mechanism, strength, limitation, evidence_quote（本卡正文逐字至少 8 字符，不含行号）。
-calibration_note 是非空字符串，记录本人对 Interesting 尺度的理解，不规定分布。预读的 notes 和 calibration_note 不得包含数字评分或排名。
-assessments 在预读时为空数组；评分时恰为当前批每卡一份。
-每份 assessment 恰含 card_id, score（0–100 整数或 null）, reason（具体理由）, departure（相对常规模板的转折）, evidence_quote（本卡正文逐字至少 8 字符）, uncertainty（未核实条件）, revision_from_notes（相对预读笔记的修正或无）。
-revisions 预读时为空；评分时为 0 或 1 个对象，字段 card_id, reason, trigger_card_ids（当前批非空卡 ID 数组）, assessment（被改旧卡的完整新评分）。分数必须确实改变。
+PROTOCOL='''Each judge independently completes one round: first read through all ideas in this batch and take notes, before starting any scoring. The batch may contain only 1 or 5 cards; it is not required to fill up to 10 or 15 cards.
+When there is a lot of material, pre-reading is split into batches of at most 5 cards; all pre-reading batches must be completed before entering scoring. Pre-reading records only mechanism, strengths, limitations and evidence; it gives no numeric scores and no rankings.
+After all pre-reading is finished, formal scoring proceeds in the frozen order in batches of at most 5 cards, covering every card in this batch. The complete original texts, pre-reading notes and scale notes from before are passed explicitly. The first scoring of each card must be complete and deliverable.
+Your own memory is passed independently; do not look at other judges' or other repetitions' scores. Other cards only help understanding and calibration; they cannot supply missing evidence for the current card, and no distribution, quota or ranking is imposed.
+The scoring loop may leave scores unchanged, and may revise at most one previously scored card; it must not revise a card scored for the first time in the current batch. A revision must state the specific bias of the old judgment, the triggering card in the current batch, and evidence from the revised card's own original text; do not change scores to produce a distribution.
+Return only strict JSON whose top level is exactly notes, calibration_note, assessments, revisions.
+notes is exactly one object per card in the current batch, with fields card_id, mechanism, strength, limitation, evidence_quote (a verbatim quote of at least 8 characters from this card's body text, without line numbers).
+calibration_note is a non-empty string recording your own understanding of the Interesting scale; it does not prescribe a distribution. The pre-reading notes and calibration_note must not contain numeric scores or rankings.
+assessments is an empty array during pre-reading; during scoring it is exactly one per card in the current batch.
+Each assessment contains exactly card_id, score (integer 0–100 or null), reason (specific grounds), departure (the turn relative to the conventional template), evidence_quote (a verbatim quote of at least 8 characters from this card's body text), uncertainty (unverified conditions), revision_from_notes (correction relative to the pre-reading notes, or none).
+revisions is empty during pre-reading; during scoring it is 0 or 1 objects with fields card_id, reason, trigger_card_ids (array of non-empty card IDs from the current batch), assessment (the complete new assessment of the revised earlier card). The score must actually change.
 '''
 
 def stages(ids):

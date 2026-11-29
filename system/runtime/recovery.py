@@ -14,10 +14,12 @@ DELAYS = (30, 90, 180)
 TOTAL_SECONDS = 14400
 LOCK = threading.RLock()
 AGENT_LOCKS = {}
-RESUME_NOTE = ('上次调用因基础设施故障中断。继续当前 agent 的同一阶段、同一会话任务。'
-               '先检查自己已经写出的卡片、评审、消息和文件，保留完整产物，只补齐未完成部分；'
-               '不要重复提交或重做已完成研究，不读取其他 agent 的独立生成过程。'
-               '不得自行推进阶段或增加 debate 轮数。原任务如下：\n')
+RESUME_NOTE = ('The previous call was interrupted by an infrastructure failure. Continue the same phase and the same '
+               'session task of the current agent. '
+               'First check the cards, reviews, messages and files you have already written, keep complete outputs, '
+               'and only fill in what is unfinished; '
+               'do not resubmit or redo completed research, and do not read the independent generation process of other agents. '
+               'Do not advance the phase on your own or add debate rounds. The original task follows:\n')
 
 
 def now(): return datetime.now(timezone.utc).isoformat()

@@ -62,7 +62,7 @@ reusable code.
 
 The local deployment provides field-specific method/intuition search over the imported vault,
 structured record reads and batch context retrieval via a read-only HTTP API.
-See [技术检索 API](docs/TECHNIQUE_API_ZH.md) for endpoints, the index builder, and service setup.
+See [Technique retrieval API](docs/TECHNIQUE_API_ZH.md) for endpoints, the index builder, and service setup.
 The retrieval service runs independently of the ideation harness and does not require an LLM.
 
 ## GPT API ideation

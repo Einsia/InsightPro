@@ -9,7 +9,7 @@
       "id": "autoresearchclaw",
       "label": "AutoResearchClaw",
       "comparison": "main",
-      "native_rules": "原生 stages 1–9，止于研究提案；本地语料检索，原生阶段与候选选择保持。",
+      "native_rules": "Native stages 1–9, stopping at the research proposal; local corpus retrieval, with the native stages and candidate selection preserved.",
       "entrypoints": [
         "snapshot/phases/offline-20261117/adapters/autoresearchclaw.py",
         "snapshot/phases/offline-20261117/adapters/arc_offline_literature.py"
@@ -29,7 +29,7 @@
       "id": "dr_claw",
       "label": "Dr. Claw",
       "comparison": "main",
-      "native_rules": "原生 idea generation / review / selection；离线协议取消我方额外的 30 轮硬上限，保留其他原生停止规则。",
+      "native_rules": "Native idea generation / review / selection; the offline protocol removes our extra hard cap of 30 rounds and keeps the other native stopping rules.",
       "entrypoints": [
         "snapshot/phases/offline-20261117/adapters/dr_claw.py"
       ],
@@ -49,7 +49,7 @@
       "id": "researchagent",
       "label": "ResearchAgent",
       "comparison": "main",
-      "native_rules": "保留原生研究问题、方法、实验设计及验证流程；seed、引用边、实体与 SPECTER 输入逐域验收。",
+      "native_rules": "Keeps the native research problem, method, experiment design, and validation workflow; seed, citation edges, entities, and SPECTER inputs pass acceptance per domain.",
       "entrypoints": [
         "snapshot/phases/offline-20261117/adapters/researchagent.py",
         "snapshot/phases/offline-20261117/adapters/researchagent_versioned.py",
@@ -68,7 +68,7 @@
       "id": "cycleresearcher",
       "label": "CycleResearcher",
       "comparison": "main",
-      "native_rules": "每槽 10 个原生候选、Standard Mode / 4 reviewers、官方教程 Top1。v5 使用 upstream parser、教程 fallback 和原顺序 first-max；v4 仅作为历史请求载体依赖，兼容映射不参与 v5 选择。",
+      "native_rules": "10 native candidates per slot, Standard Mode / 4 reviewers, official tutorial Top1. v5 uses the upstream parser, the tutorial fallback, and first-max in the original order; v4 is only a dependency of the historical request carriers, and the compatibility mapping takes no part in v5 selection.",
       "entrypoints": [
         "snapshot/phases/offline-20261117/state/cycle_slot190_v5_continuation_v2_20261118_A/adapter_v5.py",
         "snapshot/phases/offline-20261117/state/cycle_slot190_v5_continuation_v2_20261118_A/runner.py",
@@ -89,7 +89,7 @@
       "id": "sciagents",
       "label": "SciAgents",
       "comparison": "main",
-      "native_rules": "保留原生图工具、对话管理器及终止规则；匹配领域图逐域验收，原图迁移单列。新领域 driver 首槽门禁不能仅靠修改并发参数跳过。",
+      "native_rules": "Keeps the native graph tools, conversation manager, and termination rules; the matched domain graph passes acceptance per domain, and the original-graph transfer is reported separately. The first-slot gate of the new-domain driver cannot be skipped merely by changing concurrency parameters.",
       "entrypoints": [
         "snapshot/phases/offline-20261117/staging/sci_strict_json_domains_v1/package/driver.py",
         "snapshot/phases/offline-20261117/adapters/sciagents_matched_graph.py",
@@ -110,7 +110,7 @@
       "id": "deepscientist",
       "label": "DeepScientist",
       "comparison": "main",
-      "native_rules": "原生 idea stage、文献检索、候选比较与选择；实验执行阶段不属于本提案 baseline，proposal-only 边界在 adapter 中显式记录。",
+      "native_rules": "Native idea stage, literature retrieval, candidate comparison, and selection; the experiment execution stage is not part of this proposal baseline, and the proposal-only boundary is recorded explicitly in the adapter.",
       "entrypoints": [
         "snapshot/phases/offline-20261117/adapters/deepscientist.py"
       ],
@@ -130,7 +130,7 @@
       "id": "ai_scientist_v3_native_ideation",
       "label": "AI-Scientist v3 native ideation",
       "comparison": "additional",
-      "native_rules": "仅原生 ideation 阶段，完整研究/实验能力不在此 scope；作为 additional 系统单列，不混入主比较。",
+      "native_rules": "Native ideation stage only; the full research/experiment capability is outside this scope. Reported separately as an additional system and not mixed into the main comparison.",
       "entrypoints": [
         "snapshot/phases/offline-20261117/staging/ai_scientist_v3_domain_runtime_candidate_v2_20261117T1330/host_launch.py",
         "snapshot/phases/offline-20261117/staging/ai_scientist_v3_domain_runtime_candidate_v2_20261117T1330/result_export.py"

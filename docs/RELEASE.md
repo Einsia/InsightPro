@@ -1,3 +1,25 @@
+# English translation — 2026-11-29
+
+The whole release is now in English. The generation prompts (`system/*/prompts/`),
+the Reconstruction prompts (`benchmarks/founder/prompts/`, where the `*.zh.txt` files
+lost their `.zh` suffix), the judge rubrics and output contracts (`benchmarks/reviewer/`,
+`benchmarks/interesting/`, the scoring files in `system/baselines/snapshot/`), the web
+snapshots, all documentation, code comments and messages were translated in place.
+Prompt and code were changed together wherever code checks text that a prompt asks the
+model to produce (for example the Research Blueprint section headings, and the
+"paper_id <number>: <title>" citation form). The experiments themselves were run with
+the Chinese originals, which remain in the git history up to commit `c5351db`; the
+translated prompts have not been re-run, so they are a faithful English rendering, not
+the exact inputs behind the paper's scores.
+
+Kept in Chinese on purpose: the LitGraph domain material, the domain task texts and the
+Reconstruction answers (data, as used in the experiments), and a few code literals that
+must match that Chinese data or Chinese model output (each marked with an English
+comment). Hash records follow the existing conventions: `system/*/release.json` pins the
+translated prompts, `provenance/source_files.json` marks translated files `adapted`, and
+translated snapshot rows are marked `translated` in `system/baselines/source_manifest.json`
+and in the two `SOURCE.json` files, with `source_sha256` still recording the original.
+
 # Paper alignment — 2026-11-29
 
 * Baselines: InsightAgents was removed (it is not among the paper's compared systems);
@@ -109,10 +131,10 @@ in earlier mapping files and the source archive name.
 
 ## Standalone Single API prompt — 2026-11-12
 
-`docs/single_api_copyable_zh.md` derives from the original Chinese Single API
-prompt and preserves its research requirements. It replaces workspace-specific
+`docs/single_api_copyable_en.md` (originally `docs/single_api_copyable_zh.md`) derives from the
+Single API prompt and preserves its research requirements. It replaces workspace-specific
 client commands with direct HTTP instructions, supplies the current public
 LitGraph endpoint, and makes the domain and output location portable. Its source
-and output hashes are recorded in `provenance/single_api_copyable_zh.json`.
+and output hashes are recorded in `provenance/single_api_copyable_en.json`.
 The original experiment prompts and their release hashes are unchanged. The
 public endpoint requires no LitGraph credential but is a temporary tunnel URL.

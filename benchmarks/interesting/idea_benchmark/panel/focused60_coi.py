@@ -105,25 +105,25 @@ def report(out):
     state = read(state_path) if state_path.exists() else initial_state()
     mapping = read(out / 'mapping.json')
     rows = []
-    lines = ['# CoI-Agent focused60：多卡 Interesting 评分', '',
-             'Astra/high，0–100分。先预读10张不打分，此后每5张评分，每轮最多回改1张旧卡，末尾补评前10张。', '',
-             f'已评分 {len(state["ledger"])}/60；仅评价 Interesting。', '',
-             '|卡片|任务|Interesting / 完整理由|', '|---|---|---:|']
+    lines = ['# CoI-Agent focused60: multi-card Interesting scoring', '',
+             'Astra/high, 0–100 points. Pre-read 10 cards first without scoring, then score every 5 cards, revising at most 1 earlier card per round, and at the end backfill the first 10 cards.', '',
+             f'Scored {len(state["ledger"])}/60; Interesting only.', '',
+             '|Card|Task|Interesting / complete reasons|', '|---|---|---:|']
     for m in mapping:
         ident = m['card_id']
         a = state['ledger'].get(ident)
-        cell = '待评分'
+        cell = 'pending'
         if a:
             history = [h for h in state['history'] if h['card_id'] == ident]
             dest = out / 'reviews/astra' / f'{ident}.json'
             write(dest, {'final': a, 'history': history})
             v = a['score']
-            cell = f'[{v if v is not None else "不可评"}]({dest})'
+            cell = f'[{v if v is not None else "unassessable"}]({dest})'
             rows.append({'card_id': ident, 'task_id': m['task_id'], 'domain': m['domain'], 'judge': 'astra',
                          'initial_score': history[0]['new']['score'], 'final_score': v, 'revisions': len(history) - 1})
         lines.append(f'|[{ident}]({m["text_path"]})|{m["task_id"]}|{cell}|')
-    lines += ['', '缺评不作零分。完整理由链接包括首次评分及改分记录。依据提供材料，未独立联网查新。', '',
-              '与InsightPro使用相同任务顺序及rubric，两个批次独立校准；同题分差不等于已证明框架因果效果。']
+    lines += ['', 'Missing scores are not counted as zero. The complete-reasons links include the first assessment and the revision record. Based on the provided material, with no independent online prior-art search.', '',
+              'Uses the same task order and rubric as InsightPro, with the two batches calibrated independently; a score difference on the same task does not prove a causal framework effect.']
     (out / 'REPORT.md').write_text('\n'.join(lines) + '\n')
     write(out / 'scores.json', rows)
     if len(rows) == 60:
@@ -137,13 +137,13 @@ def report(out):
                             'insightpro_mean': statistics.mean(old[r['task_id']]['final_score'] for r in selected) if selected else None,
                             'coi_mean': statistics.mean(r['final_score'] for r in selected) if selected else None})
         write(out / 'comparison.json', summary)
-        lines = ['# 同输入60题：InsightPro 与 CoI Interesting', '',
-                 '相同Astra/high、多卡百分制rubric及任务顺序；两批独立校准，不是混合盲评，不能单独归因框架优劣。', '',
-                 '|领域|共同数值评分|InsightPro|CoI|', '|---|---:|---:|---:|']
+        lines = ['# Same-input 60 tasks: InsightPro vs. CoI Interesting', '',
+                 'Same Astra/high, multi-card 0–100 rubric and task order; the two batches are calibrated independently, this is not a mixed blind review, and differences cannot be attributed to framework quality alone.', '',
+                 '|Domain|Shared numeric scores|InsightPro|CoI|', '|---|---:|---:|---:|']
         for r in summary:
             cells = [f'{r[k]:.2f}' if r[k] is not None else '—' for k in ['insightpro_mean', 'coi_mean']]
             lines.append(f'|{r["domain"]}|{r["paired_numeric"]}|{cells[0]}|{cells[1]}|')
-        lines += ['', f'[CoI逐卡评分与理由]({out}/REPORT.md)', f'[InsightPro逐卡评分与理由]({baseline["report"]})']
+        lines += ['', f'[CoI per-card scores and reasons]({out}/REPORT.md)', f'[InsightPro per-card scores and reasons]({baseline["report"]})']
         (out / 'COMPARISON.md').write_text('\n'.join(lines) + '\n')
 
 

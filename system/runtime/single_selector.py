@@ -16,15 +16,15 @@ def select(root, domain):
     cards = read(source['ideas'])
     pool = [dict(card, id=f'idea-{i:02}') for i,card in enumerate(cards,1)]
     freeze(run/'work/debate/final_pool.json', pool)
-    prompt = '''你是独立 selector，与构思作者没有共享会话。阅读 /work/debate/final_pool.json 的五张原卡，选择唯一最佳 idea，并给出五张卡的推荐顺序。
-按 Novelty、Importance 优先，再检查 Soundness（逻辑自洽）；大胆而有依据的想法可以胜出，不因尚无实验结果、预算未定或实现难度直接扣分。判断前作覆盖、核心机制、问题价值与贡献边界。
-只能使用本轮卡片及本组允许的检索渠道；没有任何外部裁判评分。不要改写、合并或替换原卡。
-写 /work/out/TOP5.json，结构 {"top5":[{"rank":1,"card":"idea-01","reason":"基于卡片内容的明确选择理由"},...]}。
-正好五个不同的原始 ID，rank 严格为 1 至 5；rank=1 即冻结 Top1，外部评测不会重新选卡。不能调用子代理。
+    prompt = '''You are an independent selector and share no session with the ideation author. Read the five original cards in /work/debate/final_pool.json, choose the single best idea, and give a recommended order of the five cards.
+Prioritize Novelty and Importance, then check Soundness (logical self-consistency); a bold but well-grounded idea can win, and is not penalized outright for lacking experimental results, an undecided budget or implementation difficulty. Judge prior-work coverage, the core mechanism, the value of the problem and the boundaries of the contribution.
+Use only this round's cards and the retrieval channels allowed for this group; there are no external judge scores of any kind. Do not rewrite, merge or replace the original cards.
+Write /work/out/TOP5.json with the structure {"top5":[{"rank":1,"card":"idea-01","reason":"an explicit selection reason based on the card content"},...]}.
+Exactly five distinct original IDs, with rank strictly 1 to 5; rank=1 freezes Top1, and external evaluation will not reselect the card. Do not call sub-agents.
 '''
-    prompt += {'full':'本组已提供完整领域材料 /work/full_domain_context.jsonl，可用 LitGraph API 和公开网络。',
-               'api':'本组无预注入完整材料；可按需查询 LitGraph API，公开网络可选。',
-               'web':'本组仅允许公开网络；不提供且禁止调用 LitGraph 或其他实验组材料。'}[ACCESS]
+    prompt += {'full':'This group has been given the complete domain material /work/full_domain_context.jsonl, and may use the LitGraph API and the public web.',
+               'api':'This group has no pre-injected complete material; query the LitGraph API as needed; the public web is optional.',
+               'web':'This group may use only the public web; LitGraph and other experiment groups\' materials are not provided and must not be accessed.'}[ACCESS]
     output=run/'work/out/TOP5.json'
     receipt=invoke(run,'single-select',prompt,output,lambda x:validate_selection(x,pool))
     if receipt['session'] == read(root/'session.json')['session_id']: raise ValueError('Selector reused author session')

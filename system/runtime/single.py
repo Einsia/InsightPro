@@ -186,7 +186,7 @@ def worker(run):
             with isolate.Gate(str(run),['single_agent'],allow_web=True):
                 for repair in range(3):
                     attempt=run/f'stages/1/attempt-{previous+repair+1:03d}'
-                    prompt=original if not thread else ('继续同一研究会话，保留研究内容，完成 /work/out 的原定五卡交付。不要重启研究或调用子代理。\n'+(error or '请检查并完成原任务。'))
+                    prompt=original if not thread else ('Continue the same research session, keep the research content, and complete the planned five-card delivery in /work/out. Do not restart the research or call sub-agents.\n'+(error or 'Check and complete the original task.'))
                     save(attempt/'request.json',dict(at=now(),phase=1,repair=repair,prompt_sha256=__import__('hashlib').sha256(prompt.encode()).hexdigest()))
                     result=R.recover_call(isolate.run_codex,run,run.name,'single_agent',prompt,
                         thread_id=thread,resume=bool(thread),model=MODEL,effort=EFFORT,web=True,timeout=14400)

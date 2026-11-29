@@ -260,7 +260,7 @@ def export_top5(path):
     config = root / 'work/library_api.json'
     base = json.loads(config.read_text())['base_url'] if config.exists() else ''
     top = json.loads((ideas / 'top5.json').read_text())['top5']
-    lines = ['# InsightPro Top-5', '', '候选想法尚需实验验证；检索未命中不能证明新颖性。', '']
+    lines = ['# InsightPro Top-5', '', 'Candidate ideas still require experimental validation; an empty search result does not prove novelty.', '']
     for item in top:
         card = json.loads((ideas / 'pool' / (item['card'] + '.json')).read_text())
         if card.get('status') != 'active':
@@ -269,28 +269,28 @@ def export_top5(path):
                   str(card.get('insight', '')), '', str(card.get('direction', '')), '']
         for key in ('novelty', 'claim'):
             if card.get(key):
-                lines += [f"原卡 {key}：{card[key]}", '']
+                lines += [f"Original card {key}: {card[key]}", '']
         # Historical commentary remains labelled as review, never proposal content.
         if item.get('why'):
-            lines += [f"历史选择者评语（入选理由）：{item['why']}", '']
+            lines += [f"Historical selector comment (reason for selection): {item['why']}", '']
         if item.get('weakness'):
-            lines += [f"历史选择者评语（弱点）：{item['weakness']}", '']
+            lines += [f"Historical selector comment (weakness): {item['weakness']}", '']
         lines += ['### Previous work', '']
         for work in card.get('previous_work', []):
             api_path = f"/api/v1/papers/{work['paper_id']}"
-            ref = f"《{work['paper_id']}》 {work['title']}"
+            ref = f"paper_id {work['paper_id']}: {work['title']}"
             lines += [f"- [{ref}]({base}{api_path})" if base else f'- {ref} — `{api_path}`',
-                      f"  阅读：{work['read_depth']}；位置：{work['source_location']}。",
-                      f"  重合：{work['overlap']}。区别：{work['difference']}。"]
+                      f"  Read: {work['read_depth']}; location: {work['source_location']}.",
+                      f"  Overlap: {work['overlap']}. Difference: {work['difference']}."]
         for work in card.get('external_previous_work', []):
-            lines += [f"- 未入库：[{work['title']}]({work['url']})。检索记录：{work['lookup_attempt']}。",
-                      f"  重合：{work['overlap']}。区别：{work['difference']}。"]
+            lines += [f"- Not in library: [{work['title']}]({work['url']}). Lookup record: {work['lookup_attempt']}.",
+                      f"  Overlap: {work['overlap']}. Difference: {work['difference']}."]
         if not card.get('previous_work'):
-            lines += ['历史卡片未记录数字论文编号。']
+            lines += ['The historical card recorded no numeric paper IDs.']
         check = card.get('novelty_check', {})
-        lines += ['', f"归约检查：{check.get('reduction_test', '未记录')}", '',
-                  f"剩余贡献：{check.get('remaining_contribution', '未记录')}", '',
-                  '未排除风险：' + ('；'.join(check.get('unresolved_risks', [])) or '未列出；不代表已证明新颖性'), '']
+        lines += ['', f"Reduction test: {check.get('reduction_test', 'not recorded')}", '',
+                  f"Remaining contribution: {check.get('remaining_contribution', 'not recorded')}", '',
+                  'Unresolved risks: ' + ('; '.join(check.get('unresolved_risks', [])) or 'none listed; this does not mean novelty has been proven'), '']
     destination = root / 'TOP5.md'
     destination.write_text('\n'.join(lines) + '\n')
     return destination

@@ -6,19 +6,19 @@ import unittest
 from pathlib import Path
 from . import sequential as S
 
-QUOTE = '这是可核验的足够长的原始证据内容'
+QUOTE = 'This is verifiable original evidence that is long enough'
 
 
 def assessment(ident, score=70):
-    return {'card_id': ident, 'dimensions': {d: {'score': score, 'reason': '具体依据'}
+    return {'card_id': ident, 'dimensions': {d: {'score': score, 'reason': 'specific grounds'}
             for d in list('NPISFEC')+['interesting']}, 'evidence_quote': QUOTE,
-            'critical_issue': '无', 'uncertainty': '未验证', 'revision_from_notes': '无'}
+            'critical_issue': 'none', 'uncertainty': 'unverified', 'revision_from_notes': 'none'}
 
 
 def result(stage):
-    return {'notes': [{'card_id': i, 'mechanism': '机制', 'strength': '优势', 'limitation': '局限',
+    return {'notes': [{'card_id': i, 'mechanism': 'mechanism', 'strength': 'strength', 'limitation': 'limitation',
                        'evidence_quote': QUOTE} for i in stage['card_ids']],
-            'calibration_note': '依据机制完整性与明确边界评价，不强制排名',
+            'calibration_note': 'Assessed by mechanism completeness and explicit boundaries; no forced ranking',
             'assessments': [] if stage['kind']=='read' else [assessment(i) for i in stage['card_ids']],
             'revisions': []}
 
@@ -50,7 +50,7 @@ class ProtocolTests(unittest.TestCase):
 
     def test_revision_one_old_card_with_provenance(self):
         state,stage=self.ready();obj=result(stage)
-        rev={'card_id':'card_11','reason':'旧可行性估计过高，重新审视依赖',
+        rev={'card_id':'card_11','reason':'Earlier feasibility estimate was too high; dependencies re-examined',
              'trigger_card_ids':['card_16'],'assessment':assessment('card_11',65)}
         obj['revisions']=[rev]
         S.validate_result(obj,stage,self.cards,state)
@@ -70,7 +70,7 @@ class ProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):S.validate_result(obj,stage,self.cards,S.initial_state())
         obj=result(stage);obj['notes'][0]['score']=70
         with self.assertRaises(ValueError):S.validate_result(obj,stage,self.cards,S.initial_state())
-        obj=result(stage);obj['notes'][0]['evidence_quote']='其他卡片的证据不能借用'
+        obj=result(stage);obj['notes'][0]['evidence_quote']='Evidence from other cards cannot be borrowed'
         with self.assertRaises(ValueError):S.validate_result(obj,stage,self.cards,S.initial_state())
 
     def fixture(self,out):

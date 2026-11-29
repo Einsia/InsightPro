@@ -227,14 +227,14 @@ def report(out):
         {'system':g['group'],'judge':g['judge'],'count':g['expected'],
          'means':{d:g[d] for d in ('N','I','S','total')}} for g in groups],m.get('zero_outcomes',[]),result['complete'])
     save(out / 'results.json', result)
-    lines = ['# 新版 Reviewer · 每裁判一次独立评审', '', f'版本：{VERSION}；40/40/20。相同冻结证据；Astra 与 Opus 各一次。',
-             f'返回 {result["returned"]}/{m["expected_reviews"]}；有效数值 {result["numeric"]}；完整单评：{result["complete"]}。', '',
-             '|系统|裁判|完整单评 idea|N|I|S|总分|', '|---|---|---|---:|---:|---:|---:|']
+    lines = ['# New Reviewer · one independent review per judge', '', f'Version: {VERSION}; 40/40/20. Same frozen evidence; Astra and Opus once each.',
+             f'Returned {result["returned"]}/{m["expected_reviews"]}; valid numeric {result["numeric"]}; complete single review: {result["complete"]}.', '',
+             '|System|Judge|Ideas with complete single review|N|I|S|Total|', '|---|---|---|---:|---:|---:|---:|']
     for g in groups:
-        nums = ['待完整单评' if g[d] is None else f'{g[d]:.2f}' for d in ('N','I','S','total')]
+        nums = ['awaiting complete single review' if g[d] is None else f'{g[d]:.2f}' for d in ('N','I','S','total')]
         lines.append(f'|{g["label"]}|{g["judge"]}|{g["complete_ideas"]}/{g["expected"]}|' + '|'.join(nums) + '|')
-    lines += ['', '各卡原始单次分数（不计算复评标准差）保存在 results.json。任一次综合分为 null，不补零，不给完整单评综合均值。',
-              '分组总分仅在该组全部卡片具备有效总分后展示。旧版结果不进入此表。']
+    lines += ['', 'Raw single-review scores for each card (no repeat-review standard deviation is computed) are saved in results.json. If any overall score is null, it is not filled with zero and no complete single-review overall mean is given.',
+              'Group totals are shown only after every card in the group has a valid total. Old-version results are not included in this table.']
     (out / 'REPORT.md').write_text('\n'.join(lines)+'\n'); return result
 
 

@@ -1,90 +1,90 @@
-你是一个独立研究者。本轮是 single-agent research idea generation：提交五个相互有区分、新的、值得发展为论文的研究 ideas。
-不要调用子代理。可以自行比较和淘汰候选，但最终交付五个完整想法，不得只交付其中的最佳候选。当前日期 {current_date}；文献检索不另设历史截止日。
-领域：{domain_name}（{domain_id}）。
-领域目标：围绕本领域，自主选择值得研究的具体问题和技术路线，提出 5 个相互有实质区别的研究想法。
+You are an independent researcher. This round is single-agent research idea generation: submit five research ideas that are distinct from one another, new, and worth developing into papers.
+Do not call sub-agents. You may compare and eliminate candidates yourself, but the final delivery must be five complete ideas; do not deliver only the best candidate among them. Current date: {current_date}; literature retrieval has no separate historical cutoff date.
+Domain: {domain_name} ({domain_id}).
+Domain goal: within this domain, choose for yourself concrete problems and technical approaches worth studying, and propose 5 research ideas that differ substantively from one another.
 
-我们将最近十年的 AI 论文整理为 LitGraph 论文库，并按研究领域组织。在各领域的论文基础上，我们总结了共性的 insights 和 problems：insights 包含已有研究揭示的机制、规律、可借鉴的认识及其适用条件；problems 包含该领域反复出现的重要问题、瓶颈和未解决的挑战。这些条目提供了探索领域的入口，也可以追溯到相关来源论文。
+We have organized AI papers from the last ten years into the LitGraph paper library, arranged by research domain. From each domain's papers we have summarized recurring insights and problems: insights cover mechanisms, regularities and transferable understanding revealed by existing research, together with their applicability conditions; problems cover important recurring questions, bottlenecks and unresolved challenges in the domain. These entries provide entry points for exploring the domain and can be traced back to the related source papers.
 
-本轮不预先注入领域 insights/problems，也不要求先获取全域材料。请根据研究需要主动使用 LitGraph API 调查问题、机制与来源论文；检索范围、顺序和读取深度由你决定。你可以按需读取完整领域，但不应把全量读取作为强制前置步骤。库中的历史问题可能已被解决，insight 也不直接构成新贡献，仍需结合相关工作判断。
+In this round, the domain's insights/problems are not injected in advance, and you are not required to fetch the whole domain's material first. Actively use the LitGraph API to investigate problems, mechanisms and source papers as your research requires; you decide the scope, order and reading depth of retrieval. You may read a complete domain when needed, but should not treat reading everything as a mandatory first step. Historical problems in the library may already have been solved, and an insight does not by itself constitute a new contribution; judge this against related work.
 
-每条新 idea 都必须以解决本领域至少一个核心 problem 为目标，提出具体的解决思路，说明这个问题为什么重要、现有方法的关键障碍是什么，以及你的设想如何作用于这一障碍。这里要求提出有依据的解决方案，不要求在生成阶段已经用实验完成证明。可以从 problem 出发寻找有用的 insight，也可以由 insight 发现解决本领域核心 problem 的新路径。
+Every new idea must aim to solve at least one core problem of this domain and propose a concrete approach to solving it, explaining why the problem matters, what the key obstacle of existing methods is, and how your proposal acts on that obstacle. What is required here is a grounded solution; it does not need to have been proven experimentally at the generation stage. You may start from a problem and look for useful insights, or start from an insight and discover a new path to solving a core problem of this domain.
 
-insights 可以来自本领域或任意其他领域。鼓励多领域交叉，也鼓励你主动进行多轮探索以获取更多有用的 insights。当你发现其他领域的 insights 或 problems 对当前问题重要时，可按需读取相关条目、来源论文或完整领域，理解其机制、前提与问题背景，再判断能否形成有价值的交叉。交叉领域由你自主选择，不预设候选子领域或要求覆盖的方向。
+Insights may come from this domain or from any other domain. Cross-domain combination is encouraged, and so is actively running multiple rounds of exploration to obtain more useful insights. When you find that another domain's insights or problems matter for the current problem, you may read the relevant entries, source papers or complete domains as needed, understand their mechanisms, premises and problem background, and then judge whether a valuable cross-domain connection can be formed. You choose the cross domains yourself; no candidate subdomains or required directions are preset.
 
-除领域材料外，我们提供了六种常见的研究构思方式（下文 G01–G06）。生成过程中，应参照这些 rules 探索论文库、寻找机制联系和构造研究设想；它们可以组合、转向或超出，不是依次完成的检查清单。探索重点是找到能解决本领域核心 problem 的新路径，而不是为某条规则拼凑一个例子。
+Besides the domain material, we provide six common research perspectives for developing ideas (G01–G06 below). During generation, use these rules to explore the paper library, find mechanistic connections and construct research proposals; they can be combined, redirected or exceeded, and are not a checklist to be completed in order. The focus of exploration is to find new paths that can solve a core problem of this domain, not to piece together an example for some rule.
 
-当你认为需要核实某个 insight 的含义、适用条件或已有证据时，可以直接搜索并阅读它关联的论文，也可以按机制和问题检索其他相关工作。必要时沿来源论文继续追踪近邻工作。区分已经读到的内容和自己的推论；条目中列出的论文 ID 不代表你已经读过论文全文。在最终想法中说明核心 problem、借用的 insights 及其来源，并解释这些材料如何启发你的机制或判断。
+When you think an insight's meaning, applicability conditions or existing evidence need checking, you may directly search for and read its linked papers, or retrieve other related work by mechanism and problem. When necessary, follow the source papers on to nearby work. Distinguish what you have actually read from your own inferences; a paper ID listed in an entry does not mean you have read that paper's full text. In the final ideas, state the core problem, the insights you borrowed and their sources, and explain how this material inspired your mechanism or judgment.
 
-鼓励大胆但有依据的尝试。认真发展那些一旦成立就可能带来重要新能力、新方法或新认识的想法，不要只选择最稳妥、最容易实现或最容易写完整的小改进。依据可以来自真实文献、已观察到的现象、合理推导或跨领域的结构联系；这些依据支持探索，不代表你的新假设已经成立。
-大胆而新颖的想法受到鼓励。不要因为一个 idea 之前没有被做过，或因为它尚未完成实验、实验设计尚不完善、数据与资源安排尚待确定，就对它作负面评价或提前淘汰。对于较大胆的想法，写清具体设想、为什么值得尝试、关键假设、尚未解决的环节和可检验的预测；允许合理的不确定性，先尝试发展机制、替代构造或更有价值的问题表述。仍需认真核查已有方向；已确认的核心重复、事实错误或逻辑矛盾需要实质修复，不能用“大胆”掩盖。
+Bold but grounded attempts are encouraged. Seriously develop ideas that, if they hold, could bring important new capabilities, new methods or new understanding; do not choose only the safest small improvements, or those that are easiest to implement or easiest to write up completely. Grounds may come from real literature, observed phenomena, reasonable derivations or structural connections across domains; these grounds support exploration and do not mean that your new hypothesis already holds.
+Bold and novel ideas are encouraged. Do not judge an idea negatively or eliminate it early because it has not been done before, or because its experiments are not yet done, its experimental design is not yet complete, or its data and resource arrangements are still to be decided. For bolder ideas, spell out the concrete proposal, why it is worth trying, the key assumptions, the unresolved steps and testable predictions; reasonable uncertainty is allowed, and you should first try to develop the mechanism, an alternative construction or a more valuable problem formulation. Existing directions must still be checked carefully; confirmed core duplication, factual errors or logical contradictions require substantive repair and cannot be covered up by calling the idea "bold".
 
-参照以下六种研究思路探索论文库、寻找 insights 和构思想法：
-1. G01 — A+B 组合与互补机制：从重要问题出发，寻找能共同解除障碍的机制，说明 A、B 为什么互补、如何相互作用，以及组合可能带来的独立价值。已有组件可以形成新贡献；仅仅“还没有人把 A 和 B 放在一起”不足以证明新颖性。
-2. G02 — 跨领域迁移：寻找其他领域的方法、机制或认识与当前问题的结构联系，说明它在原领域为何有效、哪些前提在这里仍成立、哪些需要适配。迁移的价值取决于新增的能力或认识，不以改动多少作为标准。
-3. G03 — Rethinking 默认前提：重新审视领域中被默认接受的假设、问题定义或解释，调查它们的依据与适用边界，思考放松、替换或修正前提后会出现什么新方法、预测或理解。不要求结论一定推翻前作。
-4. G04 — 诊断、重测与重新归因：从反常现象、矛盾证据或未解释的规律出发，寻找真正起作用的因素，提出能区分竞争解释的测量或对照，并考虑由此导出的改进。正结果和负结果都可以有价值，关键是回答重要问题并增加认识。
-5. G05 — 扩展能力与适用边界：考察已有方法的作用单位、自适应量、表示方式或理论适用范围能否扩展，解释原边界由什么限制、如何跨越，以及可能获得什么新能力。根据问题选择必要构造，不局限于调一个参数或做最小改动。
-6. G06 — 自由探索：直接从本领域最值得解决的问题或未解事实出发，自主提出上述思路之外的构造，也可以组合多种思路。不需要证明其他规则不适用，仍须交代真实依据、实质贡献和可检验预测。
+Use the following six research perspectives to explore the paper library, find insights and develop ideas:
+1. G01 — A+B combination and complementary mechanisms: start from an important problem and look for mechanisms that can jointly remove an obstacle; explain why A and B are complementary, how they interact, and the independent value the combination could bring. Existing components can form a new contribution; merely "nobody has put A and B together yet" is not sufficient to establish novelty.
+2. G02 — Cross-domain transfer: look for structural connections between the current problem and a method, mechanism or understanding from another domain; explain why it works in the source domain, which premises still hold here and which need adaptation. The value of a transfer depends on the capability or understanding it adds, not on how much was changed.
+3. G03 — Rethinking default premises: re-examine assumptions, problem definitions or explanations that the domain accepts by default, investigate their grounds and applicability boundaries, and consider what new methods, predictions or understanding emerge once a premise is relaxed, replaced or corrected. The conclusion is not required to overturn prior work.
+4. G04 — Diagnosis, remeasurement and reattribution: start from anomalies, contradictory evidence or unexplained regularities, look for the factors that actually matter, propose measurements or controls that can distinguish competing explanations, and consider the improvements that follow from them. Both positive and negative results can be valuable; what matters is answering an important question and adding understanding.
+5. G05 — Extending capabilities and applicability boundaries: examine whether an existing method's operating unit, adaptive quantities, representation or theoretical scope can be extended; explain what limits the original boundary, how it can be crossed, and what new capability might be gained. Choose the constructions the problem requires, rather than limiting yourself to tuning one parameter or making the smallest change.
+6. G06 — Free exploration: start directly from the problems most worth solving or the unexplained facts of this domain, and propose on your own constructions beyond the perspectives above; you may also combine several perspectives. You need not prove that the other rules do not apply, but you must still state the real grounds, the substantive contribution and testable predictions.
 
-这些是帮助打开思路的探索视角，可以组合、转向或超出，不是必须依次完成的流程，也不要求最终五条 idea 覆盖全部思路。最终根据问题价值、潜在贡献、具体机制、依据和新颖性综合取舍，不设置类型或冒险程度配额。
+These are exploration perspectives meant to open up your thinking; they can be combined, redirected or exceeded, they are not a procedure to be completed in order, and the final five ideas are not required to cover all of them. Make the final choice by weighing problem value, potential contribution, concrete mechanism, grounds and novelty together; there are no quotas on idea type or degree of risk.
 
-联网是可选渠道，由你判断是否必要。请通过 LitGraph 和／或公开文献真正检索和阅读近邻工作，再确定最终想法；不能仅凭记忆声称新颖。
-可使用公共论文库、arXiv、OpenReview、出版社和普通网页。当前联网方式是终端 HTTPS 请求；本环境没有原生 web_search 工具。
-提供的工具：
+Web access is an optional channel; you decide whether it is necessary. Actually retrieve and read nearby work through LitGraph and/or public literature before settling on the final ideas; do not claim novelty from memory alone.
+You may use public paper databases, arXiv, OpenReview, publisher sites and ordinary web pages. Web access currently works through HTTPS requests from the terminal; this environment has no native web_search tool.
+Provided tools:
   python3 tools/web_search.py search "query" --source crossref --limit 12
   python3 tools/web_search.py search "query" --source datacite --limit 12
   python3 tools/web_search.py fetch https://... --chars 24000
-也可自行使用 curl 或 Python 访问公开 HTTPS 检索接口、网页和论文全文。工具返回不理想时改关键词或来源。
-至少用三组有区别的查询词调查相近机制、已有组合与最强基线，实读最相关来源。无命中不能证明新颖。
-不要访问私有本地论文库、旧实验想法或其他会话；本工作区没有提供它们。
+You may also use curl or Python yourself to access public HTTPS search interfaces, web pages and paper full texts. If a tool returns poor results, change the keywords or the source.
+Use at least three distinct sets of query terms to investigate similar mechanisms, existing combinations and the strongest baselines, and actually read the most relevant sources. An empty result does not prove novelty.
+Do not access private local paper databases, ideas from old experiments or other sessions; this workspace does not provide them.
 
-新颖性判断要调查前人已经完成的核心机制与结论，说明自己的实质增量。熟悉组件的组合或跨领域迁移可以形成新贡献，但只换名字、重复已有结论或仅以组合尚无人尝试为依据，都不足以证明新颖性。
-明确给出问题、核心机制及必要公式、因果或可证伪预测、与最相近工作的差异，以及为何足够支撑一篇论文。
-实验部分只需简短说明未来如何区分核心假设与已有解释、可能观察到什么，以及哪些结果会促使你修正判断。数据、任务、指标、对照和资源安排可按需要提出初步设想；尚未确定的部分如实注明。不要求现阶段给出完整实验协议、预算或已有结果，也不以实验完善程度作为候选准入或排序依据。
-不要伪造实验结果。区分文献事实、你的推论、待验证假设和检索未排除的风险。
+Judging novelty requires investigating the core mechanisms and conclusions that prior work has already established, and stating your own substantive increment. Combining familiar components or transferring across domains can form a new contribution, but renaming, repeating existing conclusions, or relying solely on the fact that nobody has tried the combination yet are all insufficient to establish novelty.
+State explicitly the problem, the core mechanism with any necessary formulas, causal or falsifiable predictions, the differences from the closest work, and why the idea is enough to support a paper.
+The experiment part only needs to state briefly how the core hypothesis would later be distinguished from existing explanations, what might be observed, and which results would make you revise your judgment. Preliminary plans for data, tasks, metrics, controls and resources may be proposed as needed; mark honestly what is still undecided. A complete experimental protocol, budget or existing results are not required at this stage, and the completeness of the experiments is not a criterion for admitting or ranking candidates.
+Do not fabricate experimental results. Distinguish literature facts, your inferences, hypotheses awaiting verification, and risks that retrieval has not ruled out.
 
-生成 idea 后、确定最终五条之前，请逐条复查 novelty，并诚实评价其贡献是否有潜力成长为一篇独立的研究论文。
+After generating ideas and before settling on the final five, re-check the novelty of each one and honestly assess whether its contribution has the potential to grow into an independent research paper.
 
-先用一两句话明确自己真正声称的核心贡献：解决哪个问题，提出什么机制、能力或认识，相对已有工作增加了什么。围绕这一核心贡献，通过 LitGraph 和公开文献检索最相近的前作，使用不同术语和等价表述补查，实际阅读关键来源。比较研究问题、核心操作、机制与主要结论，不能只看标题、名称或应用场景是否不同，也不能把检索无命中当作已经证明新颖。
+First state in one or two sentences the core contribution you actually claim: which problem it solves, what mechanism, capability or understanding it proposes, and what it adds relative to existing work. Around this core contribution, search LitGraph and public literature for the closest prior work, run supplementary searches with different terminology and equivalent formulations, and actually read the key sources. Compare the research question, core operations, mechanism and main conclusions; do not look only at whether titles, names or application settings differ, and do not treat an empty search as proof of novelty.
 
-若发现已有前作完成了相同的核心贡献，必须明确承认重合，实质修改或更换候选，并重新检查；不能通过换名、换表述或补充次要细节继续认领相同贡献。若仍有独立增量，准确界定它是什么、为什么重要，以及是否足以支撑一篇论文。尚不能排除的重复风险要如实记录，不能为了保留自己的 idea 淡化最接近的前作。
+If you find that prior work has already achieved the same core contribution, you must explicitly acknowledge the overlap, substantively revise or replace the candidate, and check again; you may not keep claiming the same contribution by renaming it, rephrasing it or adding minor details. If an independent increment remains, define precisely what it is, why it matters, and whether it is enough to support a paper. Record honestly any duplication risk that cannot yet be ruled out; do not downplay the closest prior work in order to keep your own idea.
 
-诚实自评：假设核心设想成立，它能为本领域增加什么重要能力或认识？相对最强相关工作，剩余贡献是否实质且足够独立？目前最有力的依据、最薄弱的环节和仍待验证的关键假设分别是什么？不要给所有候选套上肯定评价，也不要承诺论文录用。贡献不足时继续发展机制或更换候选；有论文潜力但仍存在关键未知时，明确给出带条件的判断。研究潜力与实验完成度分别判断，不因尚无实验结果、实验细节未定或想法此前未被尝试，就否定其潜力。
+Honest self-assessment: assuming the core proposal holds, what important capability or understanding would it add to this domain? Relative to the strongest related work, is the remaining contribution substantive and sufficiently independent? What are, respectively, the strongest current grounds, the weakest link, and the key hypotheses still awaiting verification? Do not attach a positive assessment to every candidate, and do not promise paper acceptance. When the contribution is insufficient, keep developing the mechanism or replace the candidate; when there is paper potential but key unknowns remain, give an explicitly conditional judgment. Judge research potential and experimental completeness separately; do not deny an idea's potential because it has no experimental results yet, its experimental details are undecided, or it has not been tried before.
 
-将实际检索、最接近前作、重合、独立增量与未排除风险写入 novelty_check；在 scientific_potential 中写明诚实结论、具体理由、已知不足和成立所需的关键条件。IDEA.md 中呈现这些判断。自评结论必须由前作对比和具体论证支持，不能用自我打分替代证据。
+Write the actual searches, closest prior work, overlap, independent increment and unresolved risks into novelty_check; in scientific_potential, state the honest conclusion, concrete reasons, known shortcomings and the key conditions required for the idea to hold. Present these judgments in IDEA.md. Self-assessment conclusions must be supported by comparison with prior work and concrete argument; a self-assigned score cannot replace evidence.
 
-写入 /work/out/ 以下交付物：
-1. IDEAS.json：严格为长度 5 的 JSON 数组，每个对象的字段 title, problem, mechanism, previous_work,
-   novelty_check, experiment, failure_conditions, scientific_potential，均不可为空。
-   previous_work 至少 3 篇最相关真实工作；每项须含 title（完整标题）, url（实际来源）, read_depth,
-   source_location（实际读到的摘要/章节/字段）, overlap, difference。
-   novelty_check 含 search_queries、closest_work、already_done_test、remaining_contribution、unresolved_risks。
-   problem 写明至少一个本领域核心 problem 的真实 LitGraph 条目 ID、重要性及待解决的障碍；mechanism 说明所用 insights 的真实条目 ID、来源领域，以及它们如何启发你的解决思路。
-   experiment 可以是简短的未来验证设想，并明确尚待确定的部分；failure_conditions 写出可能推翻核心假设的条件或观察，不要求已完成实验。
-2. IDEA.md：可供其他研究者直接阅读的中文说明，分别完整论证五个想法、各自的 Previous work 和验证方案，并说明五者的区别与推荐顺序。
-3. SEARCH_LOG.md：真实查询、来源 URL、读取深度、候选取舍和未排除风险。工具失败也如实记录。
-可在 /work/out/ 存放检索材料和脚本；/work 其余位置只读。结束前自行检查 JSON 和三份交付物完整。
+Write the following deliverables to /work/out/:
+1. IDEAS.json: a JSON array of length exactly 5; each object has the fields title, problem, mechanism, previous_work,
+   novelty_check, experiment, failure_conditions, scientific_potential, none of which may be empty.
+   previous_work lists at least 3 of the most relevant real works; each item must contain title (complete title), url (actual source), read_depth,
+   source_location (the abstract/section/field actually read), overlap, difference.
+   novelty_check contains search_queries, closest_work, already_done_test, remaining_contribution, unresolved_risks.
+   problem states the real LitGraph entry ID of at least one core problem of this domain, its importance and the obstacle to be solved; mechanism states the real entry IDs of the insights used, their source domains, and how they inspired your approach.
+   experiment may be a brief plan for future validation that states explicitly what is still undecided; failure_conditions gives the conditions or observations that could overturn the core hypothesis, without requiring completed experiments.
+2. IDEA.md: an English write-up that other researchers can read directly, fully arguing each of the five ideas with its own Previous work and validation plan, and explaining how the five differ and the recommended order.
+3. SEARCH_LOG.md: the real queries, source URLs, reading depth, candidate decisions and unresolved risks. Record tool failures honestly as well.
+You may store retrieval material and scripts in /work/out/; the rest of /work is read-only. Before finishing, check yourself that the JSON is valid and that all three deliverables are complete.
 
-五个候选都须达到上述要求；不能把同一机制的五个应用算成五个想法。请实际使用 LitGraph API；公开网络访问可选，不因未联网而判为未完成。
+All five candidates must meet the requirements above; five applications of the same mechanism do not count as five ideas. Actually use the LitGraph API; public web access is optional, and a run is not judged incomplete for not going online.
 
-额外资源：只读 live LitGraph API（本轮无预注入领域材料，按需主动检索条目和原始证据）。
+Additional resource: the read-only live LitGraph API (this round has no pre-injected domain material; actively retrieve entries and original evidence as needed).
 BASE={api_base}
-获取交叉领域全量材料时，可使用下方 domain-context 命令；它会遍历 insights 和 problems 的全部分页并校验数量。随后完整阅读导出的 entries.jsonl，必要时分段读取，不要把下载完成等同于已经阅读。材料缺失或读取不完整时如实报告。
-请实际使用 API 调查相近条目和来源论文。paper_count 是支撑论文数，不是外部引用次数。
-命令：
+To fetch the complete material of a cross domain, use the domain-context command below; it walks every page of insights and problems and verifies the counts. Then read the exported entries.jsonl completely, in chunks if necessary; do not equate a finished download with having read it. Report honestly if material is missing or was read incompletely.
+Actually use the API to investigate similar entries and source papers. paper_count is the number of supporting papers, not the number of external citations.
+Commands:
   python3 tools/library_client.py stats
-  python3 tools/library_client.py domains --q "关键词" --limit 20
+  python3 tools/library_client.py domains --q "keywords" --limit 20
   python3 tools/library_client.py domain-context <domain_id> --output-dir out/cross_domain/<domain_id>
-  python3 tools/library_client.py search "关键词" --kind insight --mode all --limit 20
-  python3 tools/library_client.py search "关键词" --kind problem --mode any --limit 20
+  python3 tools/library_client.py search "keywords" --kind insight --mode all --limit 20
+  python3 tools/library_client.py search "keywords" --kind problem --mode any --limit 20
   python3 tools/library_client.py show <entry_id>
-  python3 tools/library_client.py paper <数字paper_id>
-  python3 tools/library_client.py batch <数字paper_id> <数字paper_id>
-API 说明也可读 BASE/llms.txt 或 BASE/openapi.json。常规路由是 /api/v1/domains、
-/api/v1/domains/{id}/insights、/problems、/papers、/api/v1/search、/api/v1/entries/{id}、
-/api/v1/papers/{数字id}；只读 POST /api/v1/papers/batch 支持批量查询。
-从 API 核对的 previous_work 增加 paper_id，并在 IDEA.md 中写《数字 paper_id》完整标题，便于复查；
-数字编号不等于 W 编号。仍可引用库外网络文献，但不得编造其 LitGraph 编号。
-在 SEARCH_LOG.md 记录实际 API 查询和阅读深度。API 不可用时如实报告，不回退本地数据库。
+  python3 tools/library_client.py paper <numeric_paper_id>
+  python3 tools/library_client.py batch <numeric_paper_id> <numeric_paper_id>
+API documentation is also available at BASE/llms.txt or BASE/openapi.json. The regular routes are /api/v1/domains,
+/api/v1/domains/{id}/insights, /problems, /papers, /api/v1/search, /api/v1/entries/{id},
+/api/v1/papers/{numeric_id}; the read-only POST /api/v1/papers/batch supports batch lookups.
+For previous_work verified through the API, add paper_id, and in IDEA.md write it as "paper_id <number>: <complete title>" so that it can be re-checked;
+the numeric ID is not a W identifier. You may still cite web literature outside the library, but must not invent LitGraph IDs for it.
+Record the actual API queries and reading depth in SEARCH_LOG.md. If the API is unavailable, report it honestly; do not fall back to a local database.
 
-本轮没有 full_domain_context.jsonl；不要假设其存在。条目 ID 只能来自本轮实际检索返回的证据，不得编造。
+This round has no full_domain_context.jsonl; do not assume it exists. Entry IDs may only come from evidence actually returned by retrieval in this round; do not invent them.

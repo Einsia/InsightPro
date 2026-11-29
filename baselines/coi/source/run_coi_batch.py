@@ -238,7 +238,7 @@ def run_one(task, args, config, extra_env, publish):
         if task.get("form") == "insight_lib":
             # CoI reuses topic in relevance/search stages without reattaching
             # the anchor packet. Keep the domain available in every stage.
-            prompt = f"研究领域：{task['domain']}（{task.get('domain_id', task['task_id'])}）。\n\n" + prompt
+            prompt = f"Research domain: {task['domain']} ({task.get('domain_id', task['task_id'])}).\n\n" + prompt
         effective_topic_path = run_dir / "effective_topic.txt"
         effective_topic_path.write_text(prompt, encoding="utf-8")
         (run_dir / "config.yaml").write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8")

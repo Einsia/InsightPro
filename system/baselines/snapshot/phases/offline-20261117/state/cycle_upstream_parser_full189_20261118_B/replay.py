@@ -135,7 +135,7 @@ def prepare_inventory():
     assert len(rows) == 189 and collections.Counter(x['prior_status'] for x in rows) == {'native_failure': 159, 'completed': 30}
     bindings = {str(p): sha(p) for p in [Path(__file__), D / 'adapter.py', D / 'format_compatibility.py', D / 'manifest.json',
         SOURCE / 'ai_researcher/cycle_researcher.py', SOURCE / 'ai_researcher/deep_reviewer.py', SOURCE / 'ai_researcher/utils.py',
-        SOURCE / 'Tutorial/tutorial_3.ipynb', NORMATIVE / 'handoff.json', NORMATIVE / 'normative_protocol_candidate.json', NORMATIVE / 'REPLAY_SPEC.zh.md']}
+        SOURCE / 'Tutorial/tutorial_3.ipynb', NORMATIVE / 'handoff.json', NORMATIVE / 'normative_protocol_candidate.json', NORMATIVE / 'REPLAY_SPEC.md']}
     save(S / 'derivation_manifest.json', {
         'at': now(), 'selection_semantics_revision': REVISION, 'source_commit': '8c1b253092f3f41b3efc414fb189004855bb49f8',
         'source_bindings': bindings, 'upstream_parser': 'DeepReviewer._parse_review on the complete original raw text',

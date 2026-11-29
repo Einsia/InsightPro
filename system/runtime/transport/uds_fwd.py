@@ -1,4 +1,4 @@
-"""命名空间内部的转发桥：127.0.0.1:<port> → 宿主出口闸门的 unix socket。
+"""Forwarding bridge inside the namespace: 127.0.0.1:<port> -> the unix socket of the host egress gate.
 
   python3 uds_bridge.py <port> <sock>
 """
