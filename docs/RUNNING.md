@@ -176,5 +176,5 @@ python benchmarks/run.py founder report --out runs/founder
 
 The public scoring entry validates every card × target pair before aggregation.
 It reports each judge's direction hits, mechanism hits and mean per-target best
-level. Main coverage is 58 tasks / 69 targets; the three supplementary
-Efficiency targets remain in the data but are excluded from the main score.
+level. Coverage is 58 tasks / 69 targets across 37 domains; the three
+supplementary Efficiency targets were removed from the release data on 2026-11-29.

@@ -1,0 +1,54 @@
+{
+  "protocol": "web-evidence-v1",
+  "files": [
+    {
+      "path": "collect_web.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/qwen_dual_judging_v1/web_evidence_v1/collect_web.py",
+      "source_sha256": "77a6aee754c7596e391b7d6e931b99aa6db8c95ace802da522ff55207d41a12f",
+      "release_sha256": "77a6aee754c7596e391b7d6e931b99aa6db8c95ace802da522ff55207d41a12f",
+      "mode": "verbatim"
+    },
+    {
+      "path": "gpt_cis_web.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/qwen_dual_judging_v1/web_evidence_v1/gpt_cis_web.py",
+      "source_sha256": "df3d972363bfc397f5acc855f5626f2f3c153b98c775d0b1e09b0c2ce615a2b9",
+      "release_sha256": "df3d972363bfc397f5acc855f5626f2f3c153b98c775d0b1e09b0c2ce615a2b9",
+      "mode": "verbatim"
+    },
+    {
+      "path": "run_web_cis.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/astra_s11_20261127/web_cis/run_web_cis.py",
+      "source_sha256": "fec326608b8edced87138d87ebd8796abedda5ebf4630dbbb9ec321792c66db8",
+      "release_sha256": "fec326608b8edced87138d87ebd8796abedda5ebf4630dbbb9ec321792c66db8",
+      "mode": "verbatim"
+    },
+    {
+      "path": "spec/SPEC.md",
+      "source": "/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/SPEC.md",
+      "source_sha256": "7deabb5975f92d653d88bafc165d20fccab2d46d58d4037769d1df6be08e985c",
+      "release_sha256": "7deabb5975f92d653d88bafc165d20fccab2d46d58d4037769d1df6be08e985c",
+      "mode": "verbatim"
+    },
+    {
+      "path": "spec/1_CIS_planner_prompt.md",
+      "source": "/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/1_CIS_planner_prompt.md",
+      "source_sha256": "6057da7dc60e0b148b770d488f15d871a96b7e7dcd26dc31fada3b2d58fd54d8",
+      "release_sha256": "6057da7dc60e0b148b770d488f15d871a96b7e7dcd26dc31fada3b2d58fd54d8",
+      "mode": "verbatim"
+    },
+    {
+      "path": "spec/2_CIS_selector_prompt.md",
+      "source": "/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/2_CIS_selector_prompt.md",
+      "source_sha256": "225435756b82a2d092995afbf48b9b787a848a32ea9e932a3579429e976b7cf2",
+      "release_sha256": "225435756b82a2d092995afbf48b9b787a848a32ea9e932a3579429e976b7cf2",
+      "mode": "verbatim"
+    },
+    {
+      "path": "spec/3_CIS_reviewer_output_contract.md",
+      "source": "/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/3_CIS_reviewer_output_contract.md",
+      "source_sha256": "6af9b69d2b2265b7b0b9030574a6134d2d4d1977300cfeac1554ab92afd622b0",
+      "release_sha256": "6af9b69d2b2265b7b0b9030574a6134d2d4d1977300cfeac1554ab92afd622b0",
+      "mode": "verbatim"
+    }
+  ]
+}

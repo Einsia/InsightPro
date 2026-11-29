@@ -4,13 +4,16 @@ This repository packages the InsightPro experiment implementations and their loc
 adaptations. The upstream baseline identities are retained; they are not
 reimplemented as InsightPro prompts.
 
-* **CoI-Agent**: [DAMO-NLP-SG/CoI-Agent](https://github.com/DAMO-NLP-SG/CoI-Agent).
+* **CoI-Agent**: [DAMO-NLP-SG/CoI-Agent](https://github.com/DAMO-NLP-SG/CoI-Agent),
+  pinned at commit `ac94317ff2d1997f362747edc2c9e5f0fdc9c450` (see `baselines/coi/source.json`).
   Apache-2.0; the complete license is in `baselines/coi/LICENSE`.
   Local adaptations include GPT Responses transport, arXiv/OpenAlex retrieval,
   lexical reranking, PDF reading, domain-relative tasks, retry/checkpoint handling,
   and a deterministic delivery adapter. The reported configuration uses one
   chain of 2–3 papers and one native review refinement per proposal.
-* **IdeaScientist**: *Orchestrating Agents for Grounded Scientific Ideation*.
+* **IdeaScientist**: *Orchestrating Agents for Grounded Scientific Ideation*
+  ([jiarui-liu/IdeaScientist](https://github.com/jiarui-liu/IdeaScientist), pinned at commit
+  `82a98a08772eab08d11fd097445afa4a8eaaa5b3`; see `baselines/ideascientist/source.json`).
   CC-BY-NC-4.0; see `baselines/ideascientist/LICENSE`. Its upstream data is
   [Jerry999/SvalbardIdeaVault](https://huggingface.co/datasets/Jerry999/SvalbardIdeaVault).
   This inference snapshot retains the native gap finder, innovator, reviewer,
@@ -41,7 +44,6 @@ available license and notice files are preserved in `upstream-notices/`.
 * CycleResearcher: `zhu-minjun/Researcher` (CycleResearcher research license).
 * SciAgents: `lamm-mit/SciAgentsDiscovery` (Apache-2.0).
 * DeepScientist: `ResearAI/DeepScientist` (Apache-2.0, with trademark notice).
-* InsightAgents: `MichelleMa8/InsightAgents` (Apache-2.0, with NOTICE).
 * AI-Scientist v3: `SakanaAI/AI-Scientist-v3` (see the preserved upstream license).
 
 The adapters retain native method identities and stage boundaries. The shared

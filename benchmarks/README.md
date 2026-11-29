@@ -33,4 +33,4 @@ Top1 必须是外部评审前选择器记录的第一名。卡片/Blueprint、�
 
 ## 源码范围
 
-公开可移植入口提供单次双裁判流程及论文报告层。原 Reviewer 的 `N` 在论文中显示为 Contribution（C）；论文 Novelty（N）来自独立 Interesting 分数除以20，二者不可混淆。当前 AR 离线取证、材料版本和恢复有[独立源码快照](../system/baselines/README.md)。离线检查通过不表示已经用新入口重跑并复现论文分数。
+公开可移植入口提供单次双裁判流程及论文报告层。原 Reviewer 的 `N` 在论文中显示为 Contribution（C）；论文 Novelty（N）来自独立 Interesting 分数除以20，二者不可混淆。当前 AR 离线取证、材料版本和恢复有[独立源码快照](../system/baselines/README.md)。论文分数的 C/I/S 证据来自该快照中的离线原始论文库协议（offline-common-raw-evidence-v1：只给原始论文的全文、摘要或元数据，不含 InsightPro 压缩的 insight/problem 条目），Novelty 为逐份单卡评审；新入口的 LitGraph 条目取证是便携版本，没有用来产生论文分数，详见 [Reviewer 说明](reviewer/README.md)。离线检查通过不表示已经用新入口重跑并复现论文分数。

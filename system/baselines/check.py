@@ -8,7 +8,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 EXPECTED = {'autoresearchclaw', 'dr_claw', 'researchagent', 'cycleresearcher',
-            'sciagents', 'deepscientist', 'insightagents', 'ai_scientist_v3_native_ideation'}
+            'sciagents', 'deepscientist', 'ai_scientist_v3_native_ideation'}
 FORBIDDEN = {'runs', 'evaluations', 'api_requests', 'model_calls', 'original_run',
              '.git', '.env', 'reviewed_queue.json', 'campaign.json', 'activation.json',
              'credentials.json', 'auth.json'}
@@ -21,7 +21,7 @@ def load(path):
 def validate(root=ROOT):
     catalog = load(root/'catalog.json')
     methods = catalog['methods']
-    assert len(methods) == 8 and {m['id'] for m in methods} == EXPECTED
+    assert len(methods) == 7 and {m['id'] for m in methods} == EXPECTED
     assert catalog['shared_physical_request_limit'] == 250
     assert catalog['model'] == 'gpt-6-astra' and catalog['reasoning_effort'] == 'xhigh'
     assert [m['id'] for m in methods if m['comparison'] == 'additional'] == ['ai_scientist_v3_native_ideation']

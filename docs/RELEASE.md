@@ -1,8 +1,27 @@
+# Paper alignment — 2026-11-29
+
+* Baselines: InsightAgents was removed (it is not among the paper's compared systems);
+  `system/baselines/` now lists seven methods. The compared systems are these seven plus
+  IdeaScientist and CoI. Their upstream commits are recorded in `baselines/*/source.json`.
+* Reconstruction: the three supplementary Efficiency targets and their three tasks were
+  removed from `benchmarks/founder/data/` (and the Efficiency plan file), so the release
+  data are exactly the paper's 69 targets / 58 tasks / 37 domains.
+* Case studies and the old demo site (`case_studies/`, `demo/`, the demo workflow and its
+  test) were removed; the demo link is left empty until the new site is published.
+* Scoring documentation now states the protocols behind the paper's numbers: C/I/S use
+  the offline raw-paper evidence (offline-common-raw-evidence-v1, no condensed
+  insight/problem entries) and Novelty is judged one proposal at a time.
+* Added source snapshots for the web version: `system/single-api-web/` (the 2026-11-27
+  Astra S11 web-draft generation batch) and `benchmarks/reviewer/web_evidence_v1/` (the
+  web-evidence C/I/S protocol). They are recorded with source hashes in their own
+  `SOURCE.json` and are not part of the four portable `system/run.py` configurations.
+* README lists the five generation models used in the paper.
+
 # Code organization revision — 2026-11-12
 
 ## Offline AR baseline source snapshot — 2026-11-18
 
-The eight current offline baseline adapters are now indexed under
+The current offline baseline adapters (seven since 2026-11-29) are indexed under
 [`system/baselines/`](../system/baselines/README.md). The snapshot includes native
 integration code, the local literature service, the isolated model bridge,
 same-input recovery code and the current scoring implementation. Its own

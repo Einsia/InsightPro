@@ -1,6 +1,6 @@
 # 当前离线 AR baselines
 
-这里保存 2026-11-18 当前离线批次的八套 baseline 适配源码，以及共享断网执行、模型桥、本地文献访问、故障恢复和评分实现。[catalog.json](catalog.json) 记录比较范围和上游 commit。
+这里保存 2026-11-18 当前离线批次的七套 baseline 适配源码，以及共享断网执行、模型桥、本地文献访问、故障恢复和评分实现。[catalog.json](catalog.json) 记录比较范围和上游 commit。
 
 | 系统 | 范围 | 原生流程与适配 |
 |---|---|---|
@@ -10,7 +10,6 @@
 | [CycleResearcher](cycleresearcher/README.md) | 主比较 | 每槽 10 候选，Standard Mode / 4 reviewers，官方教程 Top1 |
 | [SciAgents](sciagents/README.md) | 主比较 | 匹配领域图与原生对话；原图迁移单列 |
 | [DeepScientist](deepscientist/README.md) | 主比较 | 原生 idea stage、候选比较和选择；proposal-only 边界 |
-| [InsightAgents](insightagents/README.md) | 主比较 | 原生专家推荐、讨论和最终提案；本地文献接口 |
 | [AI-Scientist v3 native ideation](ai_scientist_v3_native_ideation/README.md) | Additional | 原生 ideation 阶段单列 |
 
 现有 CoI、IdeaScientist 入口仍在仓库根目录的 [`baselines/`](../../baselines/)。已退休 AI-Researcher、旧在线运行和 source probes 不在本次方法清单中。
@@ -22,8 +21,8 @@
 - `snapshot/phases/offline-20261117/adapters/`：原生方法适配和隔离内模型客户端。
 - `snapshot/phases/offline-20261117/runtime/`：网络 namespace、只读挂载、Unix socket 模型桥。
 - `snapshot/phases/offline-20261117/services/local_literature/`：共享离线语料的构建、检索、阅读与核验。
-- `snapshot/phases/offline-20261117/scoring/`：当前 C/I/S 和同系统、同模型、同领域五份原提案的 Novelty 评审。
-- `snapshot/phases/offline-20261117/staging/`：InsightAgents、SciAgents、AI-Scientist v3 的集成版本。
+- `snapshot/phases/offline-20261117/scoring/`：当前 C/I/S 与 Novelty 评审。C/I/S 证据为 `offline_evidence.py`（offline-common-raw-evidence-v1）：只取共同冻结原始论文库的全文、摘要或元数据，不含 InsightPro 压缩的 insight/problem 条目。论文主结果的 Novelty 为逐份单卡评审（同一 `novelty_prompt.md`，单卡输入）；同系统、同模型、同领域五份原提案的 panel 是旧协议，单独留档。
+- `snapshot/phases/offline-20261117/staging/`：SciAgents、AI-Scientist v3 的集成版本。
 - `snapshot/phases/offline-20261117/state/`：版本化恢复程序源码；没有生产队列、运行状态、准入签发文件或历史 checkpoint。
 - `snapshot/adapters/common.py`：宿主模型传输与共享物理请求限流。凭据文件不在仓库；迁移时须配置自己的受保护凭据位置。
 

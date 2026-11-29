@@ -896,8 +896,7 @@
     "file": "benchmarks/founder/data/plans/efficiency_per_target_plan.jsonl",
     "source": "benchmarks/founder_bench_v1/data/plans/efficiency_per_target_plan.jsonl",
     "source_sha256": "9793569d5c7db05fe0d01fe115f783f140b9d9b1a37520bf3ad128531ac8cb84",
-    "release_sha256": "6dc6e41ccb9f02772e931045a4f623f050a38058d3ac93a6766d5b896076b6de",
-    "status": "adapted"
+    "status": "omitted"
   },
   {
     "file": "benchmarks/founder/data/plans/main_min2_per_target_plan.jsonl",
@@ -924,15 +923,15 @@
     "file": "benchmarks/founder/data/targets.jsonl",
     "source": "benchmarks/founder_bench_v1/data/targets.jsonl",
     "source_sha256": "01ee0e7e0a0873811c55b4e1ecf5d3c30efbe3003f78086755dc8cf8c871c9de",
-    "release_sha256": "01ee0e7e0a0873811c55b4e1ecf5d3c30efbe3003f78086755dc8cf8c871c9de",
-    "status": "unchanged"
+    "release_sha256": "1d5bb995fef08077587db03f68bd9608a1cd85e61d7ec7715a37a7a07ba34161",
+    "status": "adapted"
   },
   {
     "file": "benchmarks/founder/data/tasks.jsonl",
     "source": "benchmarks/founder_bench_v1/data/tasks.jsonl",
     "source_sha256": "e613a85d082c2b50406279553b13c531fce24807e412a1aabf6f80bb3c7bc1cd",
-    "release_sha256": "e613a85d082c2b50406279553b13c531fce24807e412a1aabf6f80bb3c7bc1cd",
-    "status": "unchanged"
+    "release_sha256": "6feb0e16d1fb745b1fe369364be32606f884760828b1c6f1230d4a1dfc02b466",
+    "status": "adapted"
   },
   {
     "file": "benchmarks/founder/prompts/PROMPTS.md",

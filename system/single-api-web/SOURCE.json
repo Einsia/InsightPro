@@ -1,0 +1,78 @@
+{
+  "snapshot": "astra-s11-webdraft-20261127",
+  "files": [
+    {
+      "path": "prompts/generation_api_top1.md",
+      "source": "/opt/dlami/nvme/data/autoresearch/liuhanzuo/IdeaX/system/IdeaX-s11-webdraft-20261127/prompts/generation_api_top1.md",
+      "source_sha256": "5047f3379d4e93c5a5ae8cc340110dec29e4886c0b2c70a393ff3dc3d6564709",
+      "release_sha256": "5047f3379d4e93c5a5ae8cc340110dec29e4886c0b2c70a393ff3dc3d6564709",
+      "mode": "verbatim"
+    },
+    {
+      "path": "tools/web_search.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/native_ours_astra_web_v1/web_search.py",
+      "source_sha256": "4b632173a982c0f5d52e8ef27404d4395e0a64e506fe2fde64a8ac85918419ac",
+      "release_sha256": "121a009bcff025e449954177cf42da9a3bc01115768c8794da445479dd6728bb",
+      "mode": "renamed"
+    },
+    {
+      "path": "host/runner/settings.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/native_ours_astra_web_v1/settings.py",
+      "source_sha256": "b5538a611c9cdc2bbe9289d80ccc9ac41c3b8305c7f32d66bdec16f70549982e",
+      "release_sha256": "b5538a611c9cdc2bbe9289d80ccc9ac41c3b8305c7f32d66bdec16f70549982e",
+      "mode": "verbatim"
+    },
+    {
+      "path": "host/runner/online_entry.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/native_ours_astra_web_v1/online_entry.py",
+      "source_sha256": "a426c855bc543c4c8b3920612731f0c228ea27743fe8f1d28eb1d65917abf711",
+      "release_sha256": "a426c855bc543c4c8b3920612731f0c228ea27743fe8f1d28eb1d65917abf711",
+      "mode": "verbatim"
+    },
+    {
+      "path": "host/runner/native_worker.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/native_ours_astra_web_v1/native_worker.py",
+      "source_sha256": "bbd9a6eb679c057f050a572adc3ee2bbcef460faf316373c2145108cd0d5b767",
+      "release_sha256": "bbd9a6eb679c057f050a572adc3ee2bbcef460faf316373c2145108cd0d5b767",
+      "mode": "verbatim"
+    },
+    {
+      "path": "host/runner/native_binding.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/native_ours_astra_web_v1/native_binding.py",
+      "source_sha256": "36d8593b4bac3e5064c77fbb7b61359ce9fbec2a6dd1955d09f9119eae1a9e41",
+      "release_sha256": "36d8593b4bac3e5064c77fbb7b61359ce9fbec2a6dd1955d09f9119eae1a9e41",
+      "mode": "verbatim"
+    },
+    {
+      "path": "host/run_astra.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/astra_s11_20261127/run_astra.py",
+      "source_sha256": "23d19dec10befa578398678297f2b76653a8d9ee3e8ec5233b6f42903315f052",
+      "release_sha256": "23d19dec10befa578398678297f2b76653a8d9ee3e8ec5233b6f42903315f052",
+      "mode": "verbatim"
+    },
+    {
+      "path": "host/web_proxy.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/astra_s11_20261127/web_proxy.py",
+      "source_sha256": "f352c8268c469880d956effddbc0c605dac2c9666fc15a66da29c337b65c57e2",
+      "release_sha256": "f352c8268c469880d956effddbc0c605dac2c9666fc15a66da29c337b65c57e2",
+      "mode": "verbatim"
+    },
+    {
+      "path": "host/arxiv_slot.py",
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/astra_s11_20261127/arxiv_slot.py",
+      "source_sha256": "404220fa577a7ec396f6e0cd7925254d6d92d993b5b0d316246aba3cae313277",
+      "release_sha256": "404220fa577a7ec396f6e0cd7925254d6d92d993b5b0d316246aba3cae313277",
+      "mode": "verbatim"
+    }
+  ],
+  "offline_counterpart": {
+    "offline_prompt": {
+      "source": "/opt/dlami/nvme/data/autoresearch/liuhanzuo/IdeaX/system/IdeaX/prompts/generation_api_top1.md",
+      "sha256": "3d563920159f93b80df196838f129f2678d65ee5aee24041b7832cd9668c64fb"
+    },
+    "offline_web_search": {
+      "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/native_ours_astra_v1/web_search.py",
+      "sha256": "b83e53c064a4111aafec0ced8b92b873687663c4f325fe49b663616f3b10aa63"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/jiarui-liu/IdeaScientist",
+  "commit": "82a98a08772eab08d11fd097445afa4a8eaaa5b3",
+  "bundled_upstream_source": true,
+  "note": "Adapted inference source is bundled under source/; see THIRD_PARTY.md and docs/RELEASE.md for local adaptations."
+}
