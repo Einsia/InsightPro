@@ -109,7 +109,7 @@ def invoke(run, phase, prompt, output, validator, session=None):
             current = prompt if not error else '继续当前阶段，修复以下已定位的产物问题，保留其余研究内容：\n'+error+'\n原任务：\n'+prompt
             (attempt/'prompt.md').write_text(current)
             result = R.recover_call(E.isolate.run_codex, run, run.name, 'single_agent', current,
-                thread_id=session, resume=bool(session), model='gpt-6-astra', effort='xhigh', web=True, timeout=14400)
+                thread_id=session, resume=bool(session), model=MODEL, effort=EFFORT, web=True, timeout=14400)
             result['provider_configured_cost_estimate_usd'] = result.pop('cost',None); save(attempt/'result.json',result)
             verify(protected)
             if not result.get('ok') or not result.get('session'): raise ValueError('Incomplete native turn: '+str(result.get('error')))
@@ -206,7 +206,7 @@ def selection(root, domain):
         E.prepare_work(run,domain)
         (run/'work/ideas/pool').mkdir(parents=True,exist_ok=True)
         for name in ['final_pool.json','discussions.json','responses.json']: freeze(run/'work/debate'/name,read(root/name))
-        save(run/'run.json',{'created':now(),'domain':domain,'model':'gpt-6-astra','effort':'xhigh','provider':E.PROVIDER})
+        save(run/'run.json',{'created':now(),'domain':domain,'model':MODEL,'effort':EFFORT,'provider':E.PROVIDER})
     prompt = prompts.SELECT.format(domain=read(SYSTEM/'domains'/domain/'task.json')['name'])
     output = run/'work/out/TOP5.json'
     receipt = invoke(run,'select',prompt,output,lambda x:validate_selection(x,pool))

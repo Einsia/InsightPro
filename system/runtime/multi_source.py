@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 
@@ -40,7 +41,8 @@ def accepted_multi_source(run, condition, storage, since):
     meta = read(run / 'run.json')
     if epoch(meta['created']) < epoch(since):
         return None
-    if (meta.get('model'), meta.get('effort'), meta.get('matrix_condition')) != ('gpt-6-astra', 'xhigh', condition):
+    expected = (os.environ.get('INSIGHTPRO_GENERATION_MODEL', 'gpt-6-astra'), os.environ.get('INSIGHTPRO_GENERATION_EFFORT', 'xhigh'), condition)
+    if (meta.get('model'), meta.get('effort'), meta.get('matrix_condition')) != expected:
         return None
     state_path = run / 'work/ideas/idea_run_state.json'
     state = read(state_path)

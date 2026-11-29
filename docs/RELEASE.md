@@ -16,6 +16,10 @@
   web-evidence C/I/S protocol). They are recorded with source hashes in their own
   `SOURCE.json` and are not part of the four portable `system/run.py` configurations.
 * README lists the five generation models used in the paper.
+* The generation model is configurable: `system/run.py --model / --effort / --base-url`
+  (or `INSIGHTPRO_GENERATION_MODEL` / `_EFFORT` / `_BASE_URL`); the default stays
+  `gpt-6-astra` / xhigh, and each `run.json` records the values used.
+* Demo: <https://litgraph-api.xiaoaojianghu.fun>; homepage: <https://lab.einsia.ai/insightpro>.
 
 # Code organization revision — 2026-11-12
 

@@ -1,6 +1,6 @@
 # InsightPro
 
-论文：*InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research* · 数据集：[Einsia/LitGraph](https://huggingface.co/datasets/Einsia/LitGraph) · Demo：（链接稍后公布）
+论文：*InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research* · 主页：<https://lab.einsia.ai/insightpro> · 数据集：[Einsia/LitGraph](https://huggingface.co/datasets/Einsia/LitGraph) · Demo：<https://litgraph-api.xiaoaojianghu.fun>
 
 LitGraph 驱动的研究 idea 生成系统及评测代码。此仓库整理了当前使用的 **Single Full / Single API、Multi Full / Multi API、IdeaScientist、CoI**，包含原始 prompt、38 个领域任务、生成流程、Research Blueprint 写作阶段，以及 **Generation、Reconstruction、IS** 三类评测，均分别报告 GPT 和 Claude 分数。
 
@@ -37,7 +37,7 @@ Multi 的讨论和修订合为一轮。Top1 取外部评审之前 selector 选�
 
 ## Demo
 
-Demo 链接稍后公布。
+<https://litgraph-api.xiaoaojianghu.fun>
 
 ## 当前离线 AR baselines
 
@@ -70,13 +70,19 @@ Full 的领域快照随代码提供；运行中读取关联论文和跨领域材
 
 | 论文名称 | 模型 ID | 服务方式 | 上下文 |
 |---|---|---|---|
-| GPT-6 Astra（xhigh） | `gpt-6-astra` | 托管 API | Codex 窗口 1,050,000 |
+| GPT-6 Astra（xhigh） | `gpt-6-astra` | 托管 API（OpenAI 兼容） | Codex 窗口 1,050,000 |
 | Qwen3.8-27B | `Qwen/Qwen3.8-27B` | 自部署 vLLM（OpenAI 兼容） | 每请求总上下文 262,144 |
 | Qwen3.8-Flash-Next | `Qwen/Qwen3.8-Flash-Next` | 自部署 vLLM（OpenAI 兼容） | 每请求总上下文 262,144 |
-| DeepSeek-V4.1-Flash-1017 | `deepseek-v4.1-flash-1017` | — | — |
-| GLM-5.3-Flash | `glm-5.3-flash` | 托管 API | 1M 窗口，单次输出上限 131,072 |
+| DeepSeek-V4.1-Flash-1017 | `deepseek-v4.1-flash-1017` | 托管 API（OpenAI 兼容） | 1M 窗口，单次输出上限 384K |
+| GLM-5.3-Flash | `glm-5.3-flash` | 托管 API（OpenAI 兼容） | 1M 窗口，单次输出上限 131,072 |
 
-非 Astra 模型经 OpenAI 兼容端点接入同一 Codex 原生会话；`system/runtime/` 中的模型名默认是 `gpt-6-astra`，换模型时需要自己配置端点与凭据。
+五个模型都经 OpenAI 兼容的 Responses 端点接入同一个 Codex 原生会话，prompt、流程与产物校验相同。默认是 `gpt-6-astra` / xhigh；换模型时传 `--model`（可选 `--effort`、`--base-url`），或设置 `INSIGHTPRO_GENERATION_MODEL` / `INSIGHTPRO_GENERATION_EFFORT` / `INSIGHTPRO_GENERATION_BASE_URL`。凭据仍按下文配置，凭据里的 base URL 必须与生成端点一致；每个 run 的 `run.json` 记录实际使用的模型、effort 和端点。
+
+```bash
+# 例：用自部署 vLLM 上的 Qwen3.8-27B 跑 Single API
+OPENAI_BASE_URL=http://127.0.0.1:8000/v1 python system/run.py single-api run --execution runs/single-api \
+  --model Qwen/Qwen3.8-27B --effort high --base-url http://127.0.0.1:8000/v1 --gpt-budget 1 --external-gpt-reserved 0
+```
 
 ## 联网版
 

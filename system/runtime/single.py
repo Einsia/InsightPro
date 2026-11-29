@@ -30,7 +30,7 @@ def configure():
     configure.done = True
     cfg = isolate.sub2api_env()
     if cfg.get('SUB2API_BASE_URL', '').rstrip('/') != PROVIDER or not cfg.get('SUB2API_API_KEY'):
-        raise ValueError('Configured sbtunnel profile is required')
+        raise ValueError('The Codex credential base URL must equal the generation endpoint (%s); set INSIGHTPRO_GENERATION_BASE_URL or --base-url' % PROVIDER)
     isolate.CODEX_DIR = str(Path(os.environ['INSIGHTPRO_CODEX_RAW_BIN']).parent)
     isolate.CODEX_CONFIG = 'model_context_window = 1050000\nmodel_auto_compact_token_limit = 900000\n' + isolate.CODEX_CONFIG
     os.environ.update(LITGRAPH_CODEX_NATIVE_WEB='0', LITGRAPH_CODEX_REQUIRE_CLEAN_TRANSPORT='1',
@@ -134,7 +134,7 @@ def prepare(run, domain):
     implementation={str(p):sha(p) for p in HERE.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix in ('.py','.sh')}
     save(run/'run.json',dict(created=now(),domain_id=domain,domain_name=entry['name'],
         condition=CONDITION,matrix_condition=CONDITION,matrix_domain=domain,
-        model='gpt-6-astra',effort='xhigh',runner='codex',provider=PROVIDER,
+        model=MODEL,effort=EFFORT,runner='codex',provider=PROVIDER,
         scouts=['single_agent'],ideas_per_agent=5,stages=1,workflow='single-autonomous-new-v4',
         prompt_version=release['prompt_version'],prompt_sha256=sha(run/'initial_prompt.md'),
         prompt_template_sha256=release['template_sha256'],library_api=values['api_base'],
@@ -189,7 +189,7 @@ def worker(run):
                     prompt=original if not thread else ('继续同一研究会话，保留研究内容，完成 /work/out 的原定五卡交付。不要重启研究或调用子代理。\n'+(error or '请检查并完成原任务。'))
                     save(attempt/'request.json',dict(at=now(),phase=1,repair=repair,prompt_sha256=__import__('hashlib').sha256(prompt.encode()).hexdigest()))
                     result=R.recover_call(isolate.run_codex,run,run.name,'single_agent',prompt,
-                        thread_id=thread,resume=bool(thread),model='gpt-6-astra',effort='xhigh',web=True,timeout=14400)
+                        thread_id=thread,resume=bool(thread),model=MODEL,effort=EFFORT,web=True,timeout=14400)
                     result['provider_configured_cost_estimate_usd']=result.pop('cost',None);save(attempt/'model_result.json',result)
                     if thread and result.get('session') and thread!=result['session']: raise ValueError('Native session identity changed')
                     thread=result.get('session') or thread;state.update(session_id=thread,updated_at=now());save(run/'session.json',state)

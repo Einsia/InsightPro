@@ -2312,7 +2312,7 @@
     "file": "system/runtime/blueprint.py",
     "source": "benchmarks/generation_six_v4_20261108/blueprint.py",
     "source_sha256": "c8ba2d48a8b3e90b0296d565ce9ece343d5b725b430e25bd1d6daec1a3c1f9bd",
-    "release_sha256": "eb27f2af10a884d67ab0062bbc2fa18ed39b18c85fedc169cf14f984a644bfd6",
+    "release_sha256": "02178941181c4208eb821bf07725927546a03f1cd092e445cc6f68b3e147cdc5",
     "status": "adapted"
   },
   {
@@ -2326,14 +2326,14 @@
     "file": "system/runtime/common.py",
     "source": "benchmarks/generation_six_v4_20261108/common.py",
     "source_sha256": "61e513af5021faed2e98649eac8123158126e69d69b9f67e041d5c7afe665ddd",
-    "release_sha256": "715a2b2222dcef02260f172e87ad49e54f52ba06e0c03e85efcdbb30de349066",
+    "release_sha256": "482d26bd0f537b37fd5a005c6ea1956ca45ba68e0f62757ec28d25783aed1f0e",
     "status": "adapted"
   },
   {
     "file": "system/runtime/multi.py",
     "source": "benchmarks/generation_six_v4_20261108/light.py",
     "source_sha256": "5f0e0ef13a0f61bb8597604341e8f822fac4964f17c5914122d584a1014dd929",
-    "release_sha256": "73bfcdc5eefc23133943690aadb532a2b0e2873ed9694e1c0ddf0458773ad582",
+    "release_sha256": "cacb91d688d5913b0fefc9624f981732acfc460faa5c9ebd2445afc8cf1d5d98",
     "status": "adapted"
   },
   {
@@ -2347,8 +2347,8 @@
     "file": "system/runtime/multi_source.py",
     "source": "benchmarks/generation_six_v4_20261108/multi_source.py",
     "source_sha256": "c14bf9834a35477f3e774d6ed25d97ebe05ecb38c1f31e8537d605cd570c0d4d",
-    "release_sha256": "c14bf9834a35477f3e774d6ed25d97ebe05ecb38c1f31e8537d605cd570c0d4d",
-    "status": "unchanged"
+    "release_sha256": "d26a9a234538a3a26774061282aaa41f5bf08522dfce767b4556a7f8abcaa422",
+    "status": "adapted"
   },
   {
     "file": "system/runtime/prompts.py",
@@ -2375,14 +2375,14 @@
     "file": "system/runtime/single.py",
     "source": "benchmarks/generation_six_v4_20261108/single.py",
     "source_sha256": "0efd972dab2bae04194563fe3a55323af9cc90620a07633b8bca02eff1e26464",
-    "release_sha256": "73c2b0b81c1cabcf5416a0fe3047743d491e4cecda0d1d2dc60d5cfa75757080",
+    "release_sha256": "417fb9c6177f7155e87ff43488f5314364c0ab4c95dc5571f7a962bde1165bcf",
     "status": "adapted"
   },
   {
     "file": "system/runtime/single_selector.py",
     "source": "benchmarks/generation_six_v4_20261108/single_selector.py",
     "source_sha256": "831f8eabec12e80d00f6bc2d5e5c37d4d96b4679487bac3a66773b3adbac9188",
-    "release_sha256": "2d05cc41eb006ed2e133bf8ca8b95b0614cb40b4bafb144e694157ba772e4ec0",
+    "release_sha256": "19003c57f224a35425189ada483cae7d6d39e5fbb554b66a4d74ad3aaee6170d",
     "status": "adapted"
   },
   {

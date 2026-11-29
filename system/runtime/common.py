@@ -10,7 +10,11 @@ import uuid
 HERE = Path(__file__).resolve().parent
 BENCH = HERE.parent
 SYSTEM = Path(os.environ.get('INSIGHTPRO_CURRENT_SYSTEM', str(HERE.parent/'single-full'))).resolve()
-PROVIDER = 'https://sbtunnel.xiaoaojianghu.fun/v1'
+PROVIDER = os.environ.get('INSIGHTPRO_GENERATION_BASE_URL', 'https://sbtunnel.xiaoaojianghu.fun/v1').rstrip('/')
+# Generation model, configurable since 2026-11-29 (the paper uses GPT-6 Astra and four open models through the same
+# OpenAI-compatible Responses endpoint). Set by system/run.py --model / --effort / --base-url; every run.json records them.
+MODEL = os.environ.get('INSIGHTPRO_GENERATION_MODEL', 'gpt-6-astra')
+EFFORT = os.environ.get('INSIGHTPRO_GENERATION_EFFORT', 'xhigh')
 RELEASE = json.loads((SYSTEM/'release.json').read_text())
 ACCESS = RELEASE['access']
 CONDITION = RELEASE['version']

@@ -64,7 +64,7 @@ def prepare_domain(source_run, output, domain):
     files={str(p.relative_to(temp)):sha(p) for folder in ('inputs','evidence') for p in (temp/folder).rglob('*') if p.is_file()}
     save(temp/'manifest.json',dict(created=now(),condition=CONDITION,access=ACCESS,items=items,files=files,
         source_run=str(source_run),source_acceptance=source['acceptance_file'],source_acceptance_sha256=source['acceptance_sha256'],
-        selector=top1,model='gpt-6-astra',effort='xhigh',provider=PROVIDER,baseline_blueprints=False,
+        selector=top1,model=MODEL,effort=EFFORT,provider=PROVIDER,baseline_blueprints=False,
         prompt_sha256=sha(SYSTEM/'prompts/blueprint.md')))
     temp.rename(output);return read(output/'manifest.json')
 
@@ -91,7 +91,7 @@ def worker(root, ident):
             shutil.copy2(root/'inputs'/ident/name,run/'work'/name)
         (run/'work/evidence').mkdir()
         save(run/'work/debate/source_binding.json',dict(original_sha256=item['original_sha256'],manifest_sha256=sha(root/'manifest.json')))
-        save(run/'run.json',dict(domain_id=item['domain'],access=ACCESS,condition=CONDITION,model='gpt-6-astra',effort='xhigh',created=now()))
+        save(run/'run.json',dict(domain_id=item['domain'],access=ACCESS,condition=CONDITION,model=MODEL,effort=EFFORT,created=now()))
     single.configure();original_bwrap=single.isolate.bwrap
     def bwrap(*args,**kwargs):
         command=original_bwrap(*args,**kwargs);i=command.index('--chdir')
@@ -143,5 +143,5 @@ def worker(root, ident):
     (dest/'RESEARCH_BLUEPRINT.md').write_text(md)
     files={str(p):sha(p) for p in dest.iterdir() if p.is_file()}
     save(run/'completion.json',dict(at=now(),original_sha256=item['original_sha256'],files=files,output_dir=str(dest),
-        native_session=receipt['session'],model='gpt-6-astra',effort='xhigh',provider=PROVIDER,access=ACCESS,
+        native_session=receipt['session'],model=MODEL,effort=EFFORT,provider=PROVIDER,access=ACCESS,
         selector_top1=item['selector_top1'],validation='Binding and structural checks; mechanism status is writer self-assessment'))

@@ -12,7 +12,7 @@ def select(root, domain):
     run = root/'selector'
     if not (run/'run.json').exists():
         single.prepare_work(run, domain)
-        save(run/'run.json', dict(domain_id=domain, access=ACCESS, model='gpt-6-astra', effort='xhigh', created=now()))
+        save(run/'run.json', dict(domain_id=domain, access=ACCESS, model=MODEL, effort=EFFORT, created=now()))
     cards = read(source['ideas'])
     pool = [dict(card, id=f'idea-{i:02}') for i,card in enumerate(cards,1)]
     freeze(run/'work/debate/final_pool.json', pool)
