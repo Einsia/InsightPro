@@ -60,7 +60,7 @@ Do not deduct points for lacking experimental results, a budget, pseudocode or a
 
 ## Tool Notes
 
-The insightpro_api_base_url provided in this round takes priority; the currently verified service root address is https://litgraph-api.xiaoaojianghu.fun . Make read-only queries only; do not modify the database.
+The insightpro_api_base_url provided in this round takes priority; the currently verified service root address is https://insightpro-api.xiaoaojianghu.fun . Make read-only queries only; do not modify the database.
 
 |Purpose|Interface|
 |---|---|

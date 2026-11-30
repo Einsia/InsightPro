@@ -5,8 +5,8 @@ everywhere: prompts, code, environment variables (`LITGRAPH_*` -> `INSIGHTPRO_*`
 `INSIGHTPRO_API_BASE_URL`), data keys (`litgraph_domain_ids`, `litgraph_support`,
 `litgraph_api` -> `insightpro_*`), folders (`data/insightpro-context/`,
 `system/*/insightpro/tools/`) and the Hugging Face dataset (`Einsia/LitGraph` ->
-`Einsia/InsightPro`). Only the name changed. Kept: the live API hostname
-`litgraph-api.xiaoaojianghu.fun` and original source paths in `provenance/source_files.json`.
+`Einsia/InsightPro`). Only the name changed. The public API moves to `insightpro-api.xiaoaojianghu.fun` (same service as the
+former `litgraph-api` host). Kept: original source paths in `provenance/source_files.json`.
 
 # English translation — 2026-11-29
 
@@ -54,7 +54,7 @@ and in the two `SOURCE.json` files, with `source_sha256` still recording the ori
 * Demo: <https://insightpro-demo.einsia.ai>; homepage: <https://lab.einsia.ai/insightpro>.
 * InsightPro API: the public read-only endpoint moved from the temporary tunnel
   `kevin-wake-stuffed-anti.trycloudflare.com` to the stable domain
-  <https://litgraph-api.xiaoaojianghu.fun> (README, `.env.example`, the copy-paste prompt and
+  <https://insightpro-api.xiaoaojianghu.fun> (README, `.env.example`, the copy-paste prompt and
   the integrated reviewer protocol); responses are identical.
 
 # Code organization revision — 2026-11-12
