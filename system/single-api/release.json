@@ -1,8 +1,8 @@
 {
   "version": "current-six-v4-single-api",
   "kind": "single",
-  "prompt_version": "pre-tuning-novelty-self-review-v4",
-  "template_sha256": "0dd2fae6b672e485219fa39abedd4030a1f520e8ab1112a609814e243a77b241",
+  "prompt_version": "one-idea-per-session-v5",
+  "template_sha256": "4bd2d5bf712797389ee4ea6d7b9f03d017e1b540cb43bc2f4fa500a47faede69",
   "domains": [
     {
       "id": "agent-memory",
@@ -163,12 +163,14 @@
   "authors_per_domain": 1,
   "discussion_rounds": 0,
   "ideas_per_domain": 5,
+  "sessions_per_domain": 5,
+  "ideas_per_session": 1,
   "access": "api",
   "blueprint_scope": "InsightPro-only; frozen core idea and condition-specific evidence",
   "prompt_files": {
     "discuss.md": "4cf40b3d847c6f2aa0114e3aa340c48143d27b65c1df0f0306809bd698829fef",
     "blueprint.md": "c12b5fd95159dbb1679807a90e32b2697b37969a846fb82855bcc21aa8208d51",
-    "generation.md": "0dd2fae6b672e485219fa39abedd4030a1f520e8ab1112a609814e243a77b241",
+    "generation.md": "4bd2d5bf712797389ee4ea6d7b9f03d017e1b540cb43bc2f4fa500a47faede69",
     "respond.md": "6b5ae376a564b84d612cd88c66686c3c6d05e45e530a4b4eb2f25ad01fc0e198",
     "select.md": "42988f86d11ac8cb93808a880fc2b139431a45951662dac4604a9a2d03d0dcb5"
   },

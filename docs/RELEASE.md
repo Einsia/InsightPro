@@ -1,3 +1,18 @@
+# Single: five isolated one-idea sessions per domain — 2026-11-30
+
+Single now runs the same way for every generation model: each domain starts five
+isolated sessions, and each session delivers exactly one complete Idea Card
+(`IDEAS.json` of length 1). The runtime binds the five accepted cards into one frozen
+domain-level scoring source (`runs/<domain>/evaluation_source.json`); a domain advances
+only when all five sessions are accepted, and the independent score-blind selector
+still fixes Top1 among the five cards. Changed: `system/single-*/prompts/generation.md`
+(one idea), `system/runtime/single.py` (`prepare_domain`, `domain_worker`, `assemble`),
+`cli.py` (internal `session` action; budgets count sessions, 5 per Single domain),
+`single_selector.py`, `blueprint.py` (search logs of all five sessions), and
+`release.json` (`sessions_per_domain` 5, `ideas_per_session` 1). Multi is unchanged:
+each author still drafts five cards. The copy-paste prompts in `docs/` ask for one idea
+as well.
+
 # LitGraph renamed to InsightPro — 2026-11-30
 
 The literature library was called LitGraph in earlier releases; it is now InsightPro

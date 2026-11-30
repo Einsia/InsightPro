@@ -8,8 +8,8 @@ Research-idea generation on top of InsightPro, plus the evaluation code. This re
 
 | Path | Contents |
 |---|---|
-| `system/single-full/` | One independent researcher; full domain insights/problems + InsightPro API + web |
-| `system/single-api/` | One independent researcher; retrieves from InsightPro on its own, web optional, no domain material pre-loaded |
+| `system/single-full/` | Five isolated one-idea sessions per domain; full domain insights/problems + InsightPro API + web |
+| `system/single-api/` | Five isolated one-idea sessions per domain; retrieves from InsightPro on its own, web optional, no domain material pre-loaded |
 | `system/multi-full/` | Six Full authors with five candidates each; discussion → one revision round → independent Top5 selection |
 | `system/multi-api/` | The same collaboration workflow with API-access authors |
 | `system/runtime/` | Shared native execution, stage checks, retries, source verification and Blueprint writing |
@@ -104,7 +104,7 @@ python system/run.py single-full status --execution runs/single-full
 python system/run.py single-full export --execution runs/single-full
 ```
 
-Replace `single-full` with one of the other three directory names to switch systems. Multi budgets in units of a complete six-author domain run, so `--gpt-budget` must be at least 6; a stage that fails validation never advances to the next. `--external-gpt-reserved` is the capacity the same account already uses for other jobs. Each run keeps its prompts, tool access, failed attempts, native sessions and source checks.
+Replace `single-full` with one of the other three directory names to switch systems. Single runs five isolated one-idea sessions per domain and Multi six authors, so `--gpt-budget` is counted in sessions and must be at least 5 for Single and 6 for Multi; a stage that fails validation never advances to the next. `--external-gpt-reserved` is the capacity the same account already uses for other jobs. Each run keeps its prompts, tool access, failed attempts, native sessions and source checks.
 
 Baseline, Blueprint and benchmark commands are in the [running guide](docs/RUNNING.md). Scoring versions and protocols that must not be mixed are described in the [benchmark notes](benchmarks/README.md). Sources and third-party licenses are in [THIRD_PARTY.md](THIRD_PARTY.md).
 

@@ -34,7 +34,8 @@ def prepare_domain(source_run, output, domain):
             index['debate/'+name]=snapshot(source_run/name,evidence/'debate'/name)
         top1=dict(original_rank=1,policy='Existing selector rank 1, frozen before external review',files={})
     else:
-        roots=[('single',source_run/'work/out')]
+        sessions=sorted((source_run/'sessions').glob('session-*')) if (source_run/'sessions').is_dir() else []
+        roots=[(s.name,s/'work/out') for s in sessions] or [('single',source_run/'work/out')]
         top1=read(source_run/'selector_top1.json')
         verify(top1['files'])
     for label,folder in roots:

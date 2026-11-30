@@ -2746,7 +2746,7 @@
     "file": "system/single-api/prompts/generation.md",
     "source": "system/current-six-v4-20261108/single-api/prompts/generation.md",
     "source_sha256": "d94255591c1d84336ffbd95c8b994f92d21743ed4c41920beff033eaadc3bf9b",
-    "release_sha256": "0dd2fae6b672e485219fa39abedd4030a1f520e8ab1112a609814e243a77b241",
+    "release_sha256": "4bd2d5bf712797389ee4ea6d7b9f03d017e1b540cb43bc2f4fa500a47faede69",
     "status": "adapted"
   },
   {
@@ -3075,7 +3075,7 @@
     "file": "system/single-full/prompts/generation.md",
     "source": "system/current-six-v4-20261108/single-full/prompts/generation.md",
     "source_sha256": "51f4ad41b231f86cf6751888b50ffa954a3102720a207fe3aa485354a43fcd63",
-    "release_sha256": "42fe1398b42c5e40ca45ab9d82271619c80081901f1a433f53431951891c4ace",
+    "release_sha256": "4abf7a9cc0dded2e2b086a62d530ab6ce21080482c5c1e6989ec0be0eb0c798b",
     "status": "adapted"
   },
   {

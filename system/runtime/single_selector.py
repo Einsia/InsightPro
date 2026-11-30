@@ -1,4 +1,4 @@
-"""A fresh, score-blind selector fixes Top1 without changing any generated card."""
+"""A fresh, score-blind selector fixes Top1 among the five session cards without changing any card."""
 from common import *
 
 def select(root, domain):
@@ -27,9 +27,10 @@ Exactly five distinct original IDs, with rank strictly 1 to 5; rank=1 freezes To
                'web':'This group may use only the public web; InsightPro and other experiment groups\' materials are not provided and must not be accessed.'}[ACCESS]
     output=run/'work/out/TOP5.json'
     receipt=invoke(run,'single-select',prompt,output,lambda x:validate_selection(x,pool))
-    if receipt['session'] == read(root/'session.json')['session_id']: raise ValueError('Selector reused author session')
+    authors={read(r/'session.json',{}).get('session_id') for r in single.session_dirs(root)} if (root/'sessions').exists() else {read(root/'session.json')['session_id']}
+    if receipt['session'] in authors: raise ValueError('Selector reused author session')
     first=read(output)['top5'][0]['card']; rank=int(first.split('-')[-1])
     files={str(output):sha(output),str(root/'evaluation_source.json'):sha(root/'evaluation_source.json'),source['ideas']:source['ideas_sha256']}
     result=dict(at=now(),original_rank=rank,card=first,session=receipt['session'],files=files,
-                policy='Independent score-blind selector fixed before external review; original five cards unchanged')
+                policy='Independent score-blind selector fixed before external review; the five session cards unchanged')
     freeze(saved,result);return result

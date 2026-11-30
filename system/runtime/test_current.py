@@ -158,6 +158,53 @@ class Contracts(unittest.TestCase):
         validate_source(read(root/'evaluation_source.json'))
         self.assertEqual(read(root/'completion_check.json')['generation_cards'],30)
 
+    def single_domain(self, domain='latent-reasoning'):
+        root=self.root/'single-domain';single.prepare_domain(root,domain);return root
+
+    @unittest.skipUnless(RELEASE['kind']=='single','Single release only')
+    def test_single_prepares_five_isolated_one_idea_sessions(self):
+        root=self.single_domain();runs=single.session_dirs(root)
+        self.assertEqual(len(runs),5)
+        for run in runs:
+            meta=read(run/'run.json');self.assertEqual(meta['ideas_per_agent'],1)
+            self.assertIn('length exactly 1',(run/'initial_prompt.md').read_text())
+        self.assertEqual(len({str(r.resolve()) for r in runs}),5)
+
+    @unittest.skipUnless(RELEASE['kind']=='single','Single release only')
+    def test_single_session_rejects_five_cards(self):
+        run=self.root/'session';(run/'work/out').mkdir(parents=True)
+        save(run/'work/out/IDEAS.json',[idea(i) for i in range(5)])
+        errors,_=single.artifact_errors(run,dict(ok=True),network=False)
+        self.assertIn('IDEAS.json must contain exactly one object',errors)
+        save(run/'work/out/IDEAS.json',[idea(1)])
+        for n in ('IDEA.md','SEARCH_LOG.md'): (run/'work/out'/n).write_text('x'*300)
+        self.assertEqual(single.artifact_errors(run,dict(ok=True),network=False)[0],[])
+
+    @unittest.skipUnless(RELEASE['kind']=='single','Single release only')
+    def test_single_domain_binds_five_session_cards(self):
+        root=self.single_domain()
+        for i,run in enumerate(single.session_dirs(root),1):
+            save(run/'work/out/IDEAS.json',[idea(i)])
+            for n in ('IDEA.md','SEARCH_LOG.md'): (run/'work/out'/n).write_text('offline fixture evidence')
+            save(run/'verification.json',dict(ok=True));single.accept(run,[idea(i)])
+        launched=[]
+        self.assertEqual(single.domain_worker(root,'latent-reasoning',launch=lambda *a:launched.append(a)),0)
+        self.assertEqual(launched,[])
+        source=read(root/'evaluation_source.json')
+        from multi_source import validate_source
+        validate_source(source)
+        self.assertEqual(read(source['ideas']),[idea(i) for i in range(1,6)])
+        self.assertEqual(read(root/'domain_state.json')['status'],'completed')
+
+    @unittest.skipUnless(RELEASE['kind']=='single','Single release only')
+    def test_failed_session_blocks_single_domain(self):
+        root=self.single_domain()
+        class Failed:
+            def wait(self): return 1
+        self.assertEqual(single.domain_worker(root,'latent-reasoning',launch=lambda *a:Failed()),1)
+        self.assertFalse((root/'evaluation_source.json').exists())
+        self.assertEqual(read(root/'domain_state.json')['status'],'needs_review')
+
 def release_hash(): return read(SYSTEM/'release.json')['template_sha256']
 
 if __name__=='__main__': unittest.main()

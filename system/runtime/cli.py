@@ -54,7 +54,7 @@ def initialize(out, domains):
     jobs={};out.mkdir(parents=True)
     for domain in sorted(requested):
         root=out/'runs'/domain
-        if r['kind']=='single': single.prepare(root,domain)
+        if r['kind']=='single': single.prepare_domain(root,domain)
         else:
             (root/'logs').mkdir(parents=True)
             for author in AUTHORS: single.prepare(root/'authors'/author,domain)
@@ -63,10 +63,11 @@ def initialize(out, domains):
     impl={str(p):sha(p) for p in HERE.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix in ('.py','.sh')}
     save(out/'manifest.json',dict(version=r['version'],kind=r['kind'],system=str(SYSTEM),created=now(),
          domains=sorted(requested),authors_per_domain=r['authors_per_domain'],ideas_per_domain=5,
+         sessions_per_domain=r.get('sessions_per_domain',1),
          discussion_rounds=r['discussion_rounds'],prompt_version=r['prompt_version'],
          prompt_sha256=r['template_sha256'],benchmark=r['benchmark'],implementation=impl))
     save(out/'state.json',dict(status='prepared',jobs=jobs,model_calls=0))
-    return dict(prepared=str(out),domains=len(jobs),authors=len(jobs)*r['authors_per_domain'],model_calls=0)
+    return dict(prepared=str(out),domains=len(jobs),sessions=len(jobs)*r['authors_per_domain']*r.get('sessions_per_domain',1),model_calls=0)
 
 
 def checked_manifest(out):
@@ -97,7 +98,7 @@ def reserve(slots, external):
 
 
 def run_batch(out, limit, external):
-    m=checked_manifest(out);weight=m['authors_per_domain'];parallel=limit//weight
+    m=checked_manifest(out);weight=m['authors_per_domain']*m.get('sessions_per_domain',1);parallel=limit//weight
     if parallel<1: raise ValueError('Budget must fit at least one complete run')
     with (out/'scheduler.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -117,7 +118,7 @@ def run_batch(out, limit, external):
                         stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
                     with state_guard: job['handle']=handle(proc.pid)
                     code=proc.wait()
-                detail=read(root/('session.json' if m['kind']=='single' else 'domain_state.json'),{})
+                detail=read(root/'domain_state.json',{})
                 with state_guard: job.update(status='completed' if code==0 else 'needs_review',exit_code=code,error=detail.get('error'),finished=now())
             with ThreadPoolExecutor(max_workers=parallel) as pool:
                 futures=[pool.submit(one,j) for j in pending]
@@ -156,7 +157,7 @@ def export(out, dest):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=('check','domains','prepare','run','status','export','prepare-review','domain','author'))
+    p.add_argument('action',choices=('check','domains','prepare','run','status','export','prepare-review','domain','session','author'))
     p.add_argument('--execution',type=Path);p.add_argument('--out',type=Path)
     p.add_argument('--domains',nargs='+',default=['all']);p.add_argument('--gpt-budget',type=int,default=38)
     p.add_argument('--external-gpt-reserved',type=int)
@@ -170,15 +171,19 @@ def main():
     elif a.action=='prepare':
         if not a.out: p.error('prepare requires --out')
         result=initialize(a.out,a.domains)
-    elif a.action in ('domain','author'):
+    elif a.action in ('domain','session','author'):
         if not a.root or not a.domain: p.error('Internal worker requires root and domain')
         if a.action=='author':
             if not a.author or not a.phase: p.error('Author and phase required')
             import multi
             multi.author_worker(a.root,a.author,a.phase)
-        elif release()['kind']=='single':
+        elif a.action=='session':
             import single
             code=single.worker(a.root)
+            if code: sys.exit(code)
+        elif release()['kind']=='single':
+            import single
+            code=single.domain_worker(a.root,a.domain)
             if code: sys.exit(code)
             from single_selector import select
             select(a.root,a.domain)
@@ -196,7 +201,10 @@ def main():
         elif a.action=='status':
             result=read(a.execution/'state.json')
             for j in result['jobs'].values():
-                root=Path(j['run']);j['detail']=read(root/('session.json' if release()['kind']=='single' else 'domain_state.json'),{})
+                root=Path(j['run']);j['detail']=read(root/'domain_state.json',{})
+                if release()['kind']=='single':
+                    import single
+                    j['detail']['sessions']={r.name:read(r/'session.json',{}) for r in single.session_dirs(root)}
                 if release()['kind']=='multi':
                     j['detail']['authors']={author:dict(generation=read(root/'authors'/author/'session.json',{}),
                         collaboration=read(root/'authors'/author/'collaboration/state.json',{}),

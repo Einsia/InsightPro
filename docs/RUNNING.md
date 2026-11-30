@@ -25,7 +25,9 @@ python system/run.py multi-api run --execution runs/multi-api-38 --gpt-budget 12
 
 These are separate example commands, not a recommendation to run all four at
 once with zero external reservation. Declare other active usage explicitly.
-The multi budget reserves six complete authors at a time: 12 means at most two
+Single runs five isolated one-idea sessions per domain, so its budget reserves
+five sessions per domain run: 38 means at most seven domain runs at a time. The
+multi budget reserves six complete authors at a time: 12 means at most two
 domain runs. Generation, discussion, revision, and selection have validation
 barriers. Infrastructure failures retain attempts and do not count as success.
 Inspect `state.json`, per-domain logs, `recovery_blocked.json`, and validation
@@ -35,7 +37,8 @@ force progression.
 The Full prompt preloads the complete frozen domain snapshot. The API prompt
 provides the same library interface and asks the author to explore it. These
 are the experiment prompts, including the six ideation rules, novelty check,
-five-card schema and source requirements. The four `prompts/` directories also
+card schema and source requirements (one card per Single session, five per
+Multi author). The four `prompts/` directories also
 contain the exact discuss/respond/select instructions.
 
 ## Research Blueprint
