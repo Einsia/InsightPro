@@ -77,7 +77,7 @@ requests across baseline roles and readers. `COI_PYTHON` / `ISCI_PYTHON` can
 select separate Python environments; their defaults are the current interpreter.
 
 CoI uses arXiv/OpenAlex, PyMuPDF, lexical reranking, one 2–3-paper chain, and one
-native review refinement. Set `OPENALEX_API_KEY`, or point `LITGRAPH_SECRETS_DIR`
+native review refinement. Set `OPENALEX_API_KEY`, or point `INSIGHTPRO_SECRETS_DIR`
 to an existing directory containing `openalex.env`; the key is not distributed.
 Its native retry/checkpoint, chain repair and terminal novelty rejection policy
 are included. A verified terminal novelty rejection occupies a zero-score slot;
@@ -98,7 +98,7 @@ python -m ideascientist.serving.vault_api --db .state/idea_vault.db --index .sta
 Run the server in a separate terminal. The native evaluation configuration uses
 `2027-01-01` as its year-level corpus ceiling for the current-literature 2026
 experiment; this is distinct from Founder's historical cutoff protocol. The
-vault is not replaced with LitGraph. Public-source reading and structured
+vault is not replaced with InsightPro. Public-source reading and structured
 fallback retain per-source read-depth records. Dataset versions and upstream
 model availability affect exact reproduction.
 
@@ -115,7 +115,7 @@ they do not restart historical online queues.
 
 All regular generation exports are arrays with `system`, `task_id`, `idea_id`,
 `domain`, `domain_ids`, `task_context`, `idea_text`, and optional source texts
-and `selector_top1`. Reviewer needs real LitGraph domain IDs. IS transfer needs
+and `selector_top1`. Reviewer needs real InsightPro domain IDs. IS transfer needs
 explicit method text; Markdown baseline/Blueprint exports provide a companion
 `mechanisms.json` rather than inferring a mechanism from a score.
 

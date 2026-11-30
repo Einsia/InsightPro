@@ -18,7 +18,7 @@ bypass the gate and swap credentials.
       the entry point; among request-body tools only function-type tools (function / custom / local_shell) pass,
       web_search passes only with --allow-web; codex's standalone search endpoint /v1/alpha/search also passes only
       with --allow-web.
-      With LITGRAPH_CODEX_ATOMIC_RESPONSES=1, streaming Responses requests without mutable session state and without
+      With INSIGHTPRO_CODEX_ATOMIC_RESPONSES=1, streaming Responses requests without mutable session state and without
       server-side tools are buffered until response.completed and a complete HTTP body before any model output is
       delivered. A failed response that was not yet delivered is retried as the identical request at most four times,
       without changing model, effort or research session; nothing is retried once delivery has started. Other requests
@@ -217,7 +217,7 @@ def main():
         """https tunnel for prediction rounds: connect to the target through the upstream proxy and copy bytes both ways unchanged."""
         th, _, tp = target.rpartition(':')
         denied_hosts = {h.strip().lower().rstrip('.') for h in
-                        os.environ.get('LITGRAPH_WEB_DENY_HOSTS', '').split(',') if h.strip()}
+                        os.environ.get('INSIGHTPRO_WEB_DENY_HOSTS', '').split(',') if h.strip()}
         if host_excluded(th, denied_hosts):
             return await deny(writer, agent, 'host excluded by experiment condition',
                               method='CONNECT', target=target)
@@ -299,8 +299,8 @@ def main():
         if why:
             return await deny(writer, agent, why, method=method, target=path, bytes=len(body))
         request = json.loads(body) if body else {}
-        atomic_enabled = os.environ.get('LITGRAPH_CODEX_ATOMIC_RESPONSES',
-                                        os.environ.get('LITGRAPH_CODEX_REQUIRE_CLEAN_TRANSPORT', '0')) == '1'
+        atomic_enabled = os.environ.get('INSIGHTPRO_CODEX_ATOMIC_RESPONSES',
+                                        os.environ.get('INSIGHTPRO_CODEX_REQUIRE_CLEAN_TRANSPORT', '0')) == '1'
         if (atomic_enabled
                 and method == 'POST' and path.split('?', 1)[0] == '/v1/responses'):
             from responses_atomic import eligible, relay

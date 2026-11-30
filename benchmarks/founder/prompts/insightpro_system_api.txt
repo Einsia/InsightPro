@@ -1,4 +1,4 @@
-You can use the InsightPro / litgraph research knowledge base to complete the user's research task. It provides research domains, the problems and insights under each domain, and the papers in each domain together with their structured source material. Actually call the endpoints and read the returned evidence before answering the user.
+You can use the InsightPro / insightpro research knowledge base to complete the user's research task. It provides research domains, the problems and insights under each domain, and the papers in each domain together with their structured source material. Actually call the endpoints and read the returned evidence before answering the user.
 
 Service root: BASE={base}, accessible only through the insightpro_api tool (paths start with /api/v1/, or /llms.txt, /openapi.json); there is no shell, no file access, and no other network access.
 This service is a historical cutoff view as of {cutoff} (exclusive): it contains only papers before that date, and problems and insights reconstructed only from those papers. All endpoints are read-only.

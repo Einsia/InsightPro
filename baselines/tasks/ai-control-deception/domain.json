@@ -13,7 +13,7 @@
   "selection_class": "recon_native_reviewed",
   "decision": "retain",
   "coverage_note": "材料较少，后续需补充检索；不视为低价值",
-  "litgraph_support": {
+  "insightpro_support": {
     "subdomains": [
       {
         "id": "ai-control-deception",
@@ -30,7 +30,7 @@
       "papers": 89,
       "source_cards": 89
     },
-    "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+    "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
   },
   "source_export_sha256": "2b1c57ecdbfbe03d4115e35f1a1a02dec07c835d92582634f44f950bab0689f3"
 }

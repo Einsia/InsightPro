@@ -5,8 +5,8 @@
       "path": "prompts/generation_api_top1.md",
       "source": "/opt/dlami/nvme/data/autoresearch/liuhanzuo/IdeaX/system/IdeaX-s11-webdraft-20261127/prompts/generation_api_top1.md",
       "source_sha256": "5047f3379d4e93c5a5ae8cc340110dec29e4886c0b2c70a393ff3dc3d6564709",
-      "release_sha256": "227e17aa13aacfcbeca789ad8a287a6d8284e9dd2a2a5f2325c22da87ab234ed",
-      "mode": "translated"
+      "release_sha256": "d8860ebf9d1746299e57e3651c5e8edbc181a0abca9efa09ee742ad85252c401",
+      "mode": "translated+renamed"
     },
     {
       "path": "tools/web_search.py",
@@ -19,8 +19,8 @@
       "path": "host/runner/settings.py",
       "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/native_ours_astra_web_v1/settings.py",
       "source_sha256": "b5538a611c9cdc2bbe9289d80ccc9ac41c3b8305c7f32d66bdec16f70549982e",
-      "release_sha256": "b5538a611c9cdc2bbe9289d80ccc9ac41c3b8305c7f32d66bdec16f70549982e",
-      "mode": "verbatim"
+      "release_sha256": "300fd4b035eeb8c5645c6735df13a3615ef58540144c230c76c1baa214f1864e",
+      "mode": "renamed"
     },
     {
       "path": "host/runner/online_entry.py",
@@ -33,22 +33,22 @@
       "path": "host/runner/native_worker.py",
       "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/native_ours_astra_web_v1/native_worker.py",
       "source_sha256": "bbd9a6eb679c057f050a572adc3ee2bbcef460faf316373c2145108cd0d5b767",
-      "release_sha256": "bbd9a6eb679c057f050a572adc3ee2bbcef460faf316373c2145108cd0d5b767",
-      "mode": "verbatim"
+      "release_sha256": "900bbdae579639de269d0ffb944ac743a8b14334c080a7fe15f99d475a4ec583",
+      "mode": "renamed"
     },
     {
       "path": "host/runner/native_binding.py",
       "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/native_ours_astra_web_v1/native_binding.py",
       "source_sha256": "36d8593b4bac3e5064c77fbb7b61359ce9fbec2a6dd1955d09f9119eae1a9e41",
-      "release_sha256": "36d8593b4bac3e5064c77fbb7b61359ce9fbec2a6dd1955d09f9119eae1a9e41",
-      "mode": "verbatim"
+      "release_sha256": "5d883f0eea995515127dcd205a5b64e9d4e72499afdf0ad913599a44c5681a92",
+      "mode": "renamed"
     },
     {
       "path": "host/run_astra.py",
       "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/astra_s11_20261127/run_astra.py",
       "source_sha256": "23d19dec10befa578398678297f2b76653a8d9ee3e8ec5233b6f42903315f052",
-      "release_sha256": "9f2b6586c466d55567aa73587b7205c229b447caf3ff0c348fc2e600cbee5980",
-      "mode": "translated"
+      "release_sha256": "1403dd4b9efada97f906e136a102b1d5d9c3d89282cf04906214bdbb1e4042ba",
+      "mode": "translated+renamed"
     },
     {
       "path": "host/web_proxy.py",

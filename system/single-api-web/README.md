@@ -1,12 +1,12 @@
 # Single with web access (Astra S11 web-draft batch, 2026-11-27)
 
-This is the source snapshot actually used by the **web group** (webdraft) of the 2026-11-27 two-group Astra S11 comparison. The control group (offline group) used the same runtime, the same model and the same LitGraph library, only without public egress; both groups ran 5 independent runs per domain, each run delivering 1 idea card (Top1), for 38 × 5 = 190 slots in total.
+This is the source snapshot actually used by the **web group** (webdraft) of the 2026-11-27 two-group Astra S11 comparison. The control group (offline group) used the same runtime, the same model and the same InsightPro library, only without public egress; both groups ran 5 independent runs per domain, each run delivering 1 idea card (Top1), for 38 × 5 = 190 slots in total.
 
 | Item | Web group | Offline group |
 |---|---|---|
 | Generation model | `gpt-6-astra` / xhigh | same |
 | Codex window / compaction threshold / per-turn budget | 1,050,000 / 900,000 / 43,200 s | same |
-| LitGraph | the same frozen library, accessed through a host Unix socket | same |
+| InsightPro | the same frozen library, accessed through a host Unix socket | same |
 | Public web | the sandbox is still `--unshare-net`; the only egress is a host-side HTTPS proxy, one per run (`host/web_proxy.py`), and every connection is logged to `gate/egress.log` | none; `web_search.py` points to the frozen local corpus |
 | Prompt | `prompts/generation_api_top1.md` (the web prior-art search is a required step) | the corresponding offline version; differences in `provenance/prompt_offline_to_web.diff` |
 | Search tool | `tools/web_search.py`: arXiv / OpenAlex / Crossref / DataCite search, `citing` for later citing work, bounded reading of original sources | differences in `provenance/web_search_offline_to_web.diff` |

@@ -2,7 +2,7 @@
   "source_commit": "804ba2151472f28051f33c00f7b4c57478dd30e5",
   "source": "system/single-api/prompts/generation.md",
   "source_sha256": "d94255591c1d84336ffbd95c8b994f92d21743ed4c41920beff033eaadc3bf9b",
-  "output_sha256": "191d90532edc9510aabecf3da329c70a0d20f8ab386b266694ec67daa13a9047",
+  "output_sha256": "33c293d632d77f3f8ed60e238229813094879568a10e4eb3f9d2acb04bd09fdc",
   "adaptations": [
     "public endpoint prefilled",
     "domain placeholder with ID discovery",
@@ -10,9 +10,10 @@
     "portable output directory and no-file fallback",
     "project renamed to InsightPro (2026-11-27)",
     "translated into English together with the source prompt (2026-11-29)",
-    "stable public LitGraph domain litgraph-api.xiaoaojianghu.fun (2026-11-30)"
+    "stable public InsightPro domain litgraph-api.xiaoaojianghu.fun (2026-11-30)",
+    "LitGraph renamed to InsightPro (2026-11-30)"
   ],
   "scientific_instructions": "retained from Single API; no forced full-domain preload",
   "output": "docs/single_api_copyable_en.md",
-  "translated_source_sha256": "c84a4bf73c9f1ad9d23fe28c077a55256cd0ac0e47c12800203218f09a7482db"
+  "translated_source_sha256": "0dd2fae6b672e485219fa39abedd4030a1f520e8ab1112a609814e243a77b241"
 }

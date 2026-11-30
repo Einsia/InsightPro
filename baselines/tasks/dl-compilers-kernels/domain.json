@@ -13,7 +13,7 @@
   "selection_class": "recon_native_reviewed",
   "decision": "retain",
   "coverage_note": "完整导出，数量不代表新颖性",
-  "litgraph_support": {
+  "insightpro_support": {
     "subdomains": [
       {
         "id": "dl-compilers-kernels",
@@ -30,7 +30,7 @@
       "papers": 119,
       "source_cards": 119
     },
-    "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+    "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
   },
   "source_export_sha256": "5297575db5d639dcdebd91ae1ee7e1d361ce049ad8bf0305b7cc6248395fd0aa"
 }

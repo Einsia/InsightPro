@@ -5,7 +5,7 @@ from settings import *
 
 def load(system):
  source=S11 if system=='S11' else S12
- os.environ.update(IDEAX_CURRENT_SYSTEM=str(source),IDEAX_CODEX_RAW_BIN=str(BINARY),LITGRAPH_PY_PREFIX='/usr',LITGRAPH_API_BASE_URL=LIBRARY)
+ os.environ.update(IDEAX_CURRENT_SYSTEM=str(source),IDEAX_CODEX_RAW_BIN=str(BINARY),INSIGHTPRO_PY_PREFIX='/usr',INSIGHTPRO_API_BASE_URL=LIBRARY)
  sys.path.insert(0,str(source/'runtime'))
  import common
  common.PROVIDER=PROVIDER

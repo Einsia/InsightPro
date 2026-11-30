@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 from common import *
-sys.path[:0] = [str(HERE/'transport'), str(SYSTEM/'litgraph/tools')]
+sys.path[:0] = [str(HERE/'transport'), str(SYSTEM/'insightpro/tools')]
 import isolate
 import recovery as R
 from retry_runtime_audit import audit as runtime_audit
@@ -33,12 +33,12 @@ def configure():
         raise ValueError('The Codex credential base URL must equal the generation endpoint (%s); set INSIGHTPRO_GENERATION_BASE_URL or --base-url' % PROVIDER)
     isolate.CODEX_DIR = str(Path(os.environ['INSIGHTPRO_CODEX_RAW_BIN']).parent)
     isolate.CODEX_CONFIG = 'model_context_window = 1050000\nmodel_auto_compact_token_limit = 900000\n' + isolate.CODEX_CONFIG
-    os.environ.update(LITGRAPH_CODEX_NATIVE_WEB='0', LITGRAPH_CODEX_REQUIRE_CLEAN_TRANSPORT='1',
-                      LITGRAPH_CODEX_ATOMIC_RESPONSES='1', LITGRAPH_WEB_DENY_HOSTS=','.join(denied_hosts()))
+    os.environ.update(INSIGHTPRO_CODEX_NATIVE_WEB='0', INSIGHTPRO_CODEX_REQUIRE_CLEAN_TRANSPORT='1',
+                      INSIGHTPRO_CODEX_ATOMIC_RESPONSES='1', INSIGHTPRO_WEB_DENY_HOSTS=','.join(denied_hosts()))
     original = isolate.agent_env
     def clean_env():
         env = original()
-        for key in ('LITGRAPH_DB', 'LITGRAPH_TEMPLATES', 'LITGRAPH_MAIL'): env.pop(key, None)
+        for key in ('INSIGHTPRO_DB', 'INSIGHTPRO_TEMPLATES', 'INSIGHTPRO_MAIL'): env.pop(key, None)
         return env
     isolate.agent_env = clean_env
 
@@ -104,9 +104,9 @@ def prepare_work(run, domain):
     if ACCESS=='full': shutil.copy2(source/'full_context.jsonl',run/'work/full_domain_context.jsonl')
     if ACCESS!='web':
         for name in ('library_client.py','idea_provenance.py'):
-            shutil.copy2(SYSTEM/'litgraph/tools'/name,run/'work/tools'/name)
+            shutil.copy2(SYSTEM/'insightpro/tools'/name,run/'work/tools'/name)
     shutil.copy2(SYSTEM/'insightpro/scripts/single_web_search.py',run/'work/tools/web_search.py')
-    if ACCESS!='web': save(run/'work/library_api.json',{'base_url':os.environ['LITGRAPH_API_BASE_URL'],'request_log':'out/api_requests.jsonl'})
+    if ACCESS!='web': save(run/'work/library_api.json',{'base_url':os.environ['INSIGHTPRO_API_BASE_URL'],'request_log':'out/api_requests.jsonl'})
 
 
 def prepare(run, domain):
@@ -122,7 +122,7 @@ def prepare(run, domain):
     if ACCESS=='full' and (counts['insight']!=entry['insights'] or counts['problem']!=entry['problems']):
         raise ValueError('Incomplete domain context')
     values=dict(current_date=now()[:10],domain_name=entry['name'],domain_id=domain,
-                api_base=os.environ['LITGRAPH_API_BASE_URL'] if ACCESS!='web' else None,entries=len(rows),
+                api_base=os.environ['INSIGHTPRO_API_BASE_URL'] if ACCESS!='web' else None,entries=len(rows),
                 insights=counts['insight'],problems=counts['problem'],context_chars=len(context),
                 full_domain_context_jsonl=context)
     prompt=template.read_text()

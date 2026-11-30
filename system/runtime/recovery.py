@@ -214,7 +214,7 @@ def audit_recovery(run, runtime):
     if failed_count != runtime['cli_failed_turns']: errors.append('Unaccounted failed native turn')
     if runtime['atomic_delivery_errors']: errors.append('Unverified/partial delivery or changed request input')
     if runtime['client_stream_disconnects']: errors.append('Client disconnect requires explicit inspection')
-    if runtime['library_tool_errors']: errors.append('Unresolved LitGraph tool failures')
+    if runtime['library_tool_errors']: errors.append('Unresolved InsightPro tool failures')
     return {'ok': not errors, 'errors': errors, 'recovered_calls': recovered,
             'tracked_attempts': len(covered), 'historical_failures_retained': len(failed_streams)}
 

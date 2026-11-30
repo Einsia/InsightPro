@@ -1,4 +1,4 @@
-"""Read existing per-directory LitGraph logs without rewriting research evidence."""
+"""Read existing per-directory InsightPro logs without rewriting research evidence."""
 import hashlib
 import json
 from pathlib import Path

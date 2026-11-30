@@ -13,7 +13,7 @@
   "selection_class": "recon_native_reviewed",
   "decision": "retain",
   "coverage_note": "完整导出，数量不代表新颖性",
-  "litgraph_support": {
+  "insightpro_support": {
     "subdomains": [
       {
         "id": "preference-reward-alignment",
@@ -30,7 +30,7 @@
       "papers": 1118,
       "source_cards": 1118
     },
-    "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+    "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
   },
   "source_export_sha256": "616f9f0f97e3092a61ce6d08b0aff0a81d6159251a745a84fde4d6d7ca0febb5"
 }

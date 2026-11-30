@@ -10,7 +10,7 @@ ENTRY = re.compile(r'(?<![\w-])[A-Za-z0-9_-]+-[IP]\d+(?:-s\d+)?')
 
 def denied_hosts():
     if ACCESS != 'web': return []
-    hosts = {urlsplit(os.environ['LITGRAPH_API_BASE_URL']).hostname,
+    hosts = {urlsplit(os.environ['INSIGHTPRO_API_BASE_URL']).hostname,
              'loc-serves-annotation-tomatoes.trycloudflare.com'}
     return sorted(h for h in hosts if h)
 
@@ -42,11 +42,11 @@ def check_sources(item, run):
     problem_ids = set(ENTRY.findall(json.dumps(item.get('problem'), ensure_ascii=False)))
     insight_ids = set(ENTRY.findall(json.dumps(item.get('mechanism'), ensure_ascii=False)))
     if ACCESS == 'web':
-        if problem_ids or insight_ids: errors.append('Web condition must cite public literature, not LitGraph entry IDs')
+        if problem_ids or insight_ids: errors.append('Web condition must cite public literature, not InsightPro entry IDs')
         return errors
     entries = evidence_entries(run)
     domain = read(run/'run.json')['domain_id']
-    domains = set(read(SYSTEM/'domains'/domain/'task.json')['litgraph_domain_ids'])
+    domains = set(read(SYSTEM/'domains'/domain/'task.json')['insightpro_domain_ids'])
     problems = {k for k,v in entries.items() if v.get('kind') == 'problem' and v.get('unit', v.get('domain_id')) in domains}
     insights = {k for k,v in entries.items() if v.get('kind') == 'insight'}
     if not problems & problem_ids:
@@ -60,17 +60,17 @@ def check_sources(item, run):
 def check_network(run):
     errors = []
     connections = [r for r in rows(run/'gate/egress.log') if r.get('method') == 'CONNECT' and r.get('allowed') is True and not r.get('error')]
-    library_host = urlsplit(os.environ['LITGRAPH_API_BASE_URL']).hostname
+    library_host = urlsplit(os.environ['INSIGHTPRO_API_BASE_URL']).hostname
     if ACCESS != 'api' and not any(r.get('target','').rsplit(':',1)[0] != library_host for r in connections):
         errors.append('No observed public HTTPS access')
     if ACCESS == 'web':
         for rel in ('full_domain_context.jsonl','library_api.json','tools/library_client.py','lit.db'):
             if (run/'work'/rel).exists(): errors.append('Forbidden Web material: '+rel)
         if any(r.get('target','').rsplit(':',1)[0].lower().rstrip('.') in denied_hosts() for r in connections):
-            errors.append('Web condition accessed LitGraph')
+            errors.append('Web condition accessed InsightPro')
     else:
         logs, sources = collect(run/'work/out', read(run/'work/library_api.json')['base_url'])
         count = sum(r.get('status') == 200 for r in logs)
-        if not count: errors.append('No observed successful LitGraph request')
+        if not count: errors.append('No observed successful InsightPro request')
         save(run/'api_log_audit.json', {'at':now(),'sources':sources,'successful_requests':count})
     return errors

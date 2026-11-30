@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory(dir=os.environ['INSIGHTPRO_SCRATCH']) as tmp:
  raw=json.dumps(data).encode();h=hashlib.sha256(raw).hexdigest();p=run/'work/out/api_responses';p.mkdir();(p/(h+'.json')).write_bytes(raw)
  # A source file without a recorded successful API response is not admissible.
  assert check_sources(card,run)
- log={'url':os.environ['LITGRAPH_API_BASE_URL']+'/api/v1/search','request_id':'test','attempt':1,'at':'test','status':200,'sha256':h}
+ log={'url':os.environ['INSIGHTPRO_API_BASE_URL']+'/api/v1/search','request_id':'test','attempt':1,'at':'test','status':200,'sha256':h}
  (run/'work/out/api_requests.jsonl').write_text(json.dumps(log)+'\n')
  assert not check_sources(card,run)
  card['problem']='other-domain-P0001';assert check_sources(card,run)

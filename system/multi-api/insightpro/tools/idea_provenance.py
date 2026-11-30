@@ -35,7 +35,7 @@ ENTRY_ROLES = {
 
 
 def validate_entry_usage(card, lookup):
-    """Validate the semantic link from a card to LitGraph entries.
+    """Validate the semantic link from a card to InsightPro entries.
 
     A successful HTTP request is not evidence that a model used an entry.  New
     API runs therefore record the IDs separately by kind and explain the role
@@ -60,9 +60,9 @@ def validate_entry_usage(card, lookup):
             try:
                 record = lookup(identifier)
             except Exception as exc:
-                raise ValueError(f'could not read LitGraph entry {identifier}: {exc}') from exc
+                raise ValueError(f'could not read InsightPro entry {identifier}: {exc}') from exc
             if not isinstance(record, dict) or record.get('id') != identifier:
-                raise ValueError(f'unknown LitGraph entry: {identifier}')
+                raise ValueError(f'unknown InsightPro entry: {identifier}')
             if record.get('kind') != kind:
                 raise ValueError(f'entry {identifier} is {record.get("kind")!r}, expected {kind!r}')
             all_ids[identifier] = kind
@@ -91,27 +91,27 @@ def validate_entry_usage(card, lookup):
     if missing:
         raise ValueError('source entries without an entry_usage explanation: ' + ', '.join(missing))
 
-    queries = card.get('litgraph_queries')
+    queries = card.get('insightpro_queries')
     if not isinstance(queries, list) or not queries:
-        raise ValueError('litgraph_queries must record the purpose and result of API searches')
+        raise ValueError('insightpro_queries must record the purpose and result of API searches')
     for query in queries:
         if not isinstance(query, dict):
-            raise ValueError('each litgraph_queries item must be an object')
+            raise ValueError('each insightpro_queries item must be an object')
         endpoint = query.get('endpoint')
         if not isinstance(endpoint, str) or not endpoint.startswith('/api/v1/'):
-            raise ValueError('litgraph_queries.endpoint must be a /api/v1/ path')
+            raise ValueError('insightpro_queries.endpoint must be a /api/v1/ path')
         for field in ('purpose', 'read_depth'):
             if not isinstance(query.get(field), str) or not query[field].strip():
-                raise ValueError(f'litgraph_queries.{field} is required')
+                raise ValueError(f'insightpro_queries.{field} is required')
         if not isinstance(query.get('result_ids'), list):
-            raise ValueError('litgraph_queries.result_ids must be an array')
+            raise ValueError('insightpro_queries.result_ids must be an array')
     return card
 
 
 def validate_previous_work(card, lookup):
     works = card.get('previous_work')
     if not isinstance(works, list) or not works:
-        raise ValueError('previous_work must list real numeric litgraph paper IDs and comparisons')
+        raise ValueError('previous_work must list real numeric insightpro paper IDs and comparisons')
     seen = set()
     for work in works:
         if not isinstance(work, dict):
@@ -132,7 +132,7 @@ def validate_previous_work(card, lookup):
             raise ValueError(f'paper_id {pid} has a mismatched api_path')
         paper = lookup(pid)
         if not paper:
-            raise ValueError(f'Unknown litgraph paper_id: {pid}')
+            raise ValueError(f'Unknown insightpro paper_id: {pid}')
         if not titles_match(paper.get('title', ''), work['title']):
             raise ValueError(f'paper_id {pid} title differs from the library; resolve identity before citing')
         # Keep a portable path: temporary tunnel hostnames must not become paper IDs.
@@ -142,7 +142,7 @@ def validate_previous_work(card, lookup):
         raise ValueError('external_previous_work must be a list')
     for work in external:
         if not isinstance(work, dict) or work.get('paper_id') is not None:
-            raise ValueError('An unmapped external work cannot claim a litgraph paper_id')
+            raise ValueError('An unmapped external work cannot claim a insightpro paper_id')
         for key in ('title', 'url', 'lookup_attempt', 'overlap', 'difference'):
             text_field(work, key)
         if urlsplit(work['url']).scheme not in ('http', 'https'):
@@ -204,9 +204,9 @@ def validate_run_cards(ideas, author=None):
             if not any(r.get('status') == 200 and ('/api/v1/search' in r.get('url', '')
                                                    or '/api/v1/domains' in r.get('url', ''))
                        for r in records):
-                return ['LitGraph API requires a successful domain/search exploration']
+                return ['InsightPro API requires a successful domain/search exploration']
         except (OSError, ValueError, TypeError, KeyError) as exc:
-            return [f'Cannot validate LitGraph API request log: {exc}']
+            return [f'Cannot validate InsightPro API request log: {exc}']
     try:
         with run_sources(ideas.parent) as (paper, entry):
             for path in sorted((ideas / 'pool').glob('c-*.json')):

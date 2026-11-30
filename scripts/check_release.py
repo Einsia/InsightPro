@@ -32,7 +32,7 @@ def main():
         for domain in release['domains']:
             path=folder/'domains'/domain['id']/'full_context.jsonl'
             task=json.loads((path.parent/'task.json').read_text())
-            assert task['litgraph_domain_ids']
+            assert task['insightpro_domain_ids']
             if release['access']=='api':
                 assert not path.exists();continue
             assert sha(path)==domain['context_sha256']

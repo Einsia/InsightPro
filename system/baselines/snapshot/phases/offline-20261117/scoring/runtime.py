@@ -10,7 +10,7 @@ import offline_evidence
 from idea_benchmark import core
 from idea_benchmark.panel import interesting_sequential as panel
 from idea_benchmark.panel import sequential as seq
-LITGRAPH='http://127.0.0.1:8766'
+INSIGHTPRO='http://127.0.0.1:8766'
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def direct_call(judge,prompt,packet,attempt):
@@ -47,7 +47,7 @@ def row_from_slot(slot):
         except OSError:pass
     if not isinstance(text,str) or not text.strip():raise ValueError('No proposal text')
     method,domain,index=slot.parts[-3:];d=read(ROOT/'inputs'/domain/'domain.json')
-    return {'system':method,'system_label':method,'task_id':domain,'idea_id':f'{method}-{domain}-{index}','domain':d['name'],'domain_ids':[x['id'] for x in d['litgraph_support']['subdomains']],'task_context':d['prompt'],'idea_text':text,'provided_reference_texts':[]}
+    return {'system':method,'system_label':method,'task_id':domain,'idea_id':f'{method}-{domain}-{index}','domain':d['name'],'domain_ids':[x['id'] for x in d['insightpro_support']['subdomains']],'task_context':d['prompt'],'idea_text':text,'provided_reference_texts':[]}
 
 def card(method,domain,index):
     verify_sources();slot=ROOT/'runs'/method/domain/f'slot-{index:02}';row=row_from_slot(slot)
@@ -57,7 +57,7 @@ def card(method,domain,index):
     old=read(out/'inputs'/f'{ident}.json')
     if old is not None and old!=packet:raise ValueError('Frozen card changed')
     save(out/'inputs'/f'{ident}.json',packet)
-    save(out/'manifest.json',{'raw_evidence_base_url':LITGRAPH,'evidence_protocol':offline_evidence.PROTOCOL,'protocol_id':'offline-common-corpus-20261117','source_result':str(slot/'result.json'),'source_sha256':sha(slot/'result.json'),'model':'gpt-6-astra','effort':'xhigh','repetitions':1,'mapping':{'C':'N','I':'I','S':'S'},'input_sha256':sha(out/'inputs'/f'{ident}.json')})
+    save(out/'manifest.json',{'raw_evidence_base_url':INSIGHTPRO,'evidence_protocol':offline_evidence.PROTOCOL,'protocol_id':'offline-common-corpus-20261117','source_result':str(slot/'result.json'),'source_sha256':sha(slot/'result.json'),'model':'gpt-6-astra','effort':'xhigh','repetitions':1,'mapping':{'C':'N','I':'I','S':'S'},'input_sha256':sha(out/'inputs'/f'{ident}.json')})
     (out/'score_prompt.md').write_text((HERE/'reviewer_prompt.md').read_text()+E.OUTPUT_CONTRACT)
     E.ROOT=out;E.MODELS={'astra':'gpt-6-astra'}
     E.evidence(ident);E.score(ident,'astra')

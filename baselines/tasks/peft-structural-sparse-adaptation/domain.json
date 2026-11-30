@@ -13,7 +13,7 @@
   "selection_class": "recon_native_reviewed",
   "decision": "retain",
   "coverage_note": "完整导出，数量不代表新颖性",
-  "litgraph_support": {
+  "insightpro_support": {
     "subdomains": [
       {
         "id": "peft-structural-sparse-adaptation",
@@ -30,7 +30,7 @@
       "papers": 972,
       "source_cards": 971
     },
-    "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+    "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
   },
   "source_export_sha256": "5cd269e2bff973125b4e319ca8b95f2b9b6e837edeaab056a4cea92df9fdc137"
 }

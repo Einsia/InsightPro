@@ -10,9 +10,9 @@ N and I are the primary dimensions of research value; S checks whether the card'
 
 ## Inputs and Boundaries
 
-The input should contain: idea_id, idea_text, task_context, domain, and any known resource/information constraints. It may provide evidence_mode, litgraph_api_base_url, related_insights, related_problems, reference_materials and knowledge_cutoff; do not invent missing constraints.
+The input should contain: idea_id, idea_text, task_context, domain, and any known resource/information constraints. It may provide evidence_mode, insightpro_api_base_url, related_insights, related_problems, reference_materials and knowledge_cutoff; do not invent missing constraints.
 
-- evidence_mode=live_retrieval: collect evidence independently with the LitGraph and paper search/reading tools actually provided in this round.
+- evidence_mode=live_retrieval: collect evidence independently with the InsightPro and paper search/reading tools actually provided in this round.
 - evidence_mode=frozen_evidence: use only the given frozen evidence packet and make no external retrieval calls. State explicitly that this is an assessment within the scope of the material.
 - If no mode is specified, default to live_retrieval and use the API below. If no HTTP/terminal tool is available, or the interface fails and no new evidence is obtained, rely only on the given material, label the actual evidence_mode as provided_material_only, and state the limitation in retrieval_summary; do not claim that retrieval was completed.
 
@@ -26,7 +26,7 @@ State briefly: what the target problem is; what the core method/explanation is; 
 
 Distinguish the idea's central contribution from its supporting implementation. What is checked is whether the central contribution holds, not a count of modules, formulas, citations or experiments.
 
-## 2. Build the Basis for Comparison with LitGraph
+## 2. Build the Basis for Comparison with InsightPro
 
 ### Actual API and How to Call It
 
@@ -38,7 +38,7 @@ Service root address (verified reachable on 2026-11-07):
 https://loc-serves-annotation-tomatoes.trycloudflare.com
 ```
 
-The service is currently public and read-only; no API key is needed. If this round provides litgraph_api_base_url, use that address; if the runtime environment has LITGRAPH_API_BASE_URL or library_api.json configured, use the runtime configuration; the public address above is the default entry point when nothing is configured. The root address has no /api/v1 suffix. Temporary public domains may change; on failure, check this round's configuration and do not guess a new address.
+The service is currently public and read-only; no API key is needed. If this round provides insightpro_api_base_url, use that address; if the runtime environment has INSIGHTPRO_API_BASE_URL or library_api.json configured, use the runtime configuration; the public address above is the default entry point when nothing is configured. The root address has no /api/v1 suffix. Temporary public domains may change; on failure, check this round's configuration and do not guess a new address.
 
 On first access, read `GET {BASE}/llms.txt` and `GET {BASE}/openapi.json` to confirm the current interface. They describe the interface; they are not scoring criteria for the idea.
 
@@ -60,17 +60,17 @@ HTTP query values must be URL-encoded. Any HTTP-capable tool can call these dire
 
 ```bash
 # Use the public entry point above when there is no runtime configuration; replace it when this round provides an address.
-LITGRAPH_REVIEW_BASE="${LITGRAPH_API_BASE_URL:-https://loc-serves-annotation-tomatoes.trycloudflare.com}"
-curl -fsS --max-time 20 "$LITGRAPH_REVIEW_BASE/llms.txt"
-curl -fsS --max-time 20 "$LITGRAPH_REVIEW_BASE/openapi.json"
-curl -fsS --max-time 20 --get "$LITGRAPH_REVIEW_BASE/api/v1/domains" \
+INSIGHTPRO_REVIEW_BASE="${INSIGHTPRO_API_BASE_URL:-https://loc-serves-annotation-tomatoes.trycloudflare.com}"
+curl -fsS --max-time 20 "$INSIGHTPRO_REVIEW_BASE/llms.txt"
+curl -fsS --max-time 20 "$INSIGHTPRO_REVIEW_BASE/openapi.json"
+curl -fsS --max-time 20 --get "$INSIGHTPRO_REVIEW_BASE/api/v1/domains" \
   --data-urlencode 'q=distillation' --data-urlencode 'limit=20'
-curl -fsS --max-time 20 --get "$LITGRAPH_REVIEW_BASE/api/v1/search" \
+curl -fsS --max-time 20 --get "$INSIGHTPRO_REVIEW_BASE/api/v1/search" \
   --data-urlencode 'q=control variate' --data-urlencode 'kind=insight' \
   --data-urlencode 'mode=any' --data-urlencode 'limit=20'
 ```
 
-The example keywords only show how to call the API; when reviewing, replace them with the current idea's problem and core operation. After assigning the address provided in this round, or the base_url in library_api.json, to LITGRAPH_REVIEW_BASE, the HTTP commands above can be reused as well.
+The example keywords only show how to call the API; when reviewing, replace them with the current idea's problem and core operation. After assigning the address provided in this round, or the base_url in library_api.json, to INSIGHTPRO_REVIEW_BASE, the HTTP commands above can be reused as well.
 
 Inside an existing InsightPro `/work` sandbox, prefer the installed client, which reads this round's `library_api.json` / environment configuration:
 
@@ -89,8 +89,8 @@ On this project's aws01 host, call the same client with the existing path config
 
 ```bash
 source /mnt/einsia/aws01-nvme/liuhanzuo/repos/ideax/.agents/paths.aws01.env
-"$LITGRAPH_PYTHON" "$LITGRAPH_API_CLIENT" --base-url "$LITGRAPH_API_BASE_URL" domains --q "domain keywords" --limit 20
-"$LITGRAPH_PYTHON" "$LITGRAPH_API_CLIENT" --base-url "$LITGRAPH_API_BASE_URL" search "core mechanism" --kind insight --mode any --limit 20
+"$INSIGHTPRO_PYTHON" "$INSIGHTPRO_API_CLIENT" --base-url "$INSIGHTPRO_API_BASE_URL" domains --q "domain keywords" --limit 20
+"$INSIGHTPRO_PYTHON" "$INSIGHTPRO_API_CLIENT" --base-url "$INSIGHTPRO_API_BASE_URL" search "core mechanism" --kind insight --mode any --limit 20
 ```
 
 The other subcommands are the same. When this round explicitly provides a different root address, pass it to the client's global `--base-url` option (placed before the subcommand). If the sandbox path does not exist, use HTTP; do not assume the tool is installed.

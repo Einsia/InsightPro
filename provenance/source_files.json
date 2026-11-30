@@ -840,7 +840,7 @@
     "file": "baselines/runtime/retrieval_recovery.py",
     "source": "benchmarks/baselines-full38-20261107/runtime-recovery-v3/retrieval_recovery.py",
     "source_sha256": "a5332efe0fcbb1c5826a6b091d2ac0dd510baaf28791136771eee2e925d8bfbd",
-    "release_sha256": "7b83be1c4bab3b135ee6a7df3ec2f75854a39bb60d4f7e3d222165063205dcab",
+    "release_sha256": "3109a12c57a4411614303036118dcfde3e9d77f0314c36e150982e2a4bde54a6",
     "status": "adapted"
   },
   {
@@ -937,49 +937,49 @@
     "file": "benchmarks/founder/prompts/PROMPTS.md",
     "source": "benchmarks/founder_bench_v1/prompts/PROMPTS.md",
     "source_sha256": "4e672662c58c85c856a07b384ec8b13ce860a37231b77308d364054b74cc9ffe",
-    "release_sha256": "05bde1994ee94eca1967e931ed7292ee995529936910a773804426d45464abb8",
+    "release_sha256": "708d8d05efbf08854abc690bf8c001be621f8e4fc458b78c86d51baf3cd2b095",
     "status": "adapted"
   },
   {
     "file": "benchmarks/founder/prompts/insightpro_single_r_api.txt",
     "source": "benchmarks/founder_bench_v1/prompts/ideax_single_r_api.zh.txt",
     "source_sha256": "161af26aef03ca21c99943545e2b4ae67030c8891e981a1b11f05371067d5152",
-    "release_sha256": "e99024a57c53ad03d1b54dae2bbd11253368e0e3c2c6c9486254a7f2e332179a",
+    "release_sha256": "e9f19e6a2e5634f0910ab837bf037997d4ac05f49101c1be12997d28baa180b1",
     "status": "adapted"
   },
   {
     "file": "benchmarks/founder/prompts/insightpro_system.txt",
     "source": "benchmarks/founder_bench_v1/prompts/ideax_system.zh.txt",
     "source_sha256": "38f67e749a8c6cf3849f72016bfb3edf651bbc9292dd343b6a4411d20a68a950",
-    "release_sha256": "1771963eebc8f5a5c96b38ab8baf9d617b861a909b2674b12929efb6c3603b10",
+    "release_sha256": "3ad6777b69172badeadacabd4b21c296d6542397b579ef89fecdc3c7c84a2869",
     "status": "adapted"
   },
   {
     "file": "benchmarks/founder/prompts/insightpro_system_api.txt",
     "source": "benchmarks/founder_bench_v1/prompts/ideax_system_api.zh.txt",
     "source_sha256": "133825f8dd16a524adbeb84bb8af46c1460a6fb57780d5a3030e46e9cc5ea64b",
-    "release_sha256": "bab9ce1e588acd5624400df3e31fb2d19184db4874330696f01fba7a8fac2b5b",
+    "release_sha256": "3ef5c637fd3aa8b0c2592bc61fd0bf6af6194ffb3084337f081fdbc97d31b949",
     "status": "adapted"
   },
   {
     "file": "benchmarks/founder/prompts/insightpro_v7_recon.md",
     "source": "benchmarks/founder_bench_v1/prompts/ideax_v7_recon.md",
     "source_sha256": "c2370c7cd47678414bfcfa51a02f43524d4a534739ddd3b6d03a15eacb1e9665",
-    "release_sha256": "476678c50af0177f430df0c104f8b61eb18f77b0aae7b99964ef2ca1aec98b44",
+    "release_sha256": "0e9749d45860aa67530d527d4f6e0fbb2ba7492b5e2727d91cd98e843a28746b",
     "status": "adapted"
   },
   {
     "file": "benchmarks/founder/prompts/insightpro_v7g_recon.md",
     "source": "benchmarks/founder_bench_v1/prompts/ideax_v7g_recon.md",
     "source_sha256": "31c363cfbc2fd7822e3f312d3bd570d34aaf022cdffe7aba9937ae307489a92c",
-    "release_sha256": "0036921446a8859c91a9b2b1438fd4dfac8795c028d677e155f4933707f8fc26",
+    "release_sha256": "746fb6650abe3f5b0285370e6736f6ef68effd1da44fc95058361970c59f6db3",
     "status": "adapted"
   },
   {
     "file": "benchmarks/founder/prompts/insightpro_v7r_recon.md",
     "source": "benchmarks/founder_bench_v1/prompts/ideax_v7r_recon.md",
     "source_sha256": "f004cff4666e4697748649cc9524fda22d314aa6ebb1084dd45fd17d03dac5fc",
-    "release_sha256": "44a29990d79bafb8fd014fd28440349dd0d16897ac82a62786689ac3ced88284",
+    "release_sha256": "2b22a3a2ba1ce5611512445f9c94f3df7c4e7534e48533d05f2833057cf74819",
     "status": "adapted"
   },
   {
@@ -1301,7 +1301,7 @@
     "file": "benchmarks/reviewer/README.md",
     "source": "benchmarks/reviewer_three_axis_once_v1/README.md",
     "source_sha256": "83e17c3b2ecabab0f2abf7266f973fa67620b1cb18cb29e52a5bf20d3681d5a5",
-    "release_sha256": "13295ff14ecf8feab6dec6b9dc4989f6bd62dc3f0ab4c2725cf71e168add9c8e",
+    "release_sha256": "fe82456d83f26ae9a062dfa2af35b0b270dc6306df88f7239d9aabd2235cf96e",
     "status": "adapted"
   },
   {
@@ -1315,14 +1315,14 @@
     "file": "benchmarks/reviewer/pipeline.py",
     "source": "benchmarks/reviewer_three_axis_once_v1/pipeline.py",
     "source_sha256": "fc2a37bd8832f00f0421f42654e3f148973c6026e4a3173b2a363710fa48e761",
-    "release_sha256": "7f5cb17205b46e6fc8786eb51c614d64b87f2ba6d6a730edab2f26b4f373553c",
+    "release_sha256": "a47a991d3b2abbd3391c0abe275c55ff83b7c7d4f31de252ee6f8343f913d6ce",
     "status": "adapted"
   },
   {
     "file": "benchmarks/reviewer/reviewer_prompt.md",
     "source": "benchmarks/reviewer_three_axis_once_v1/reviewer_prompt.md",
     "source_sha256": "30e4d06a5351e39f3611907b645fc69fc4c40bae6d7325bbb77a2eb980f8c1ee",
-    "release_sha256": "637e8b8d86a0da87cd27d3aae026dad6228ec46e683c1ec0af30911bbd1e8fa9",
+    "release_sha256": "34bd75ee327bb9b33e4418904febea78a7e15f30d2556e6282d0331e0f44695c",
     "status": "adapted"
   },
   {
@@ -1336,7 +1336,7 @@
     "file": "benchmarks/reviewer/vendor/evaluate.py",
     "source": "benchmarks/reviewer_three_axis_once_v1/vendor/evaluate.py",
     "source_sha256": "110dca4f2b8760d64f17589693f5e8175998dabd708e01919ea529bd080a3cdc",
-    "release_sha256": "7deda9068d2c2234b45b780b9e1dd372733ed096a0cc714dfc951eb7fbeb33f4",
+    "release_sha256": "2ecad9ef870887b638e7a188dc56cfa8b68f3f4ffc265a555836e23054444a60",
     "status": "adapted"
   },
   {
@@ -1367,270 +1367,270 @@
     "file": "data/domains.json",
     "source": "benchmarks/six-condition-live20-20261105/domains.json",
     "source_sha256": "fc68196f8d38cd51c3995d44646f3b5f20722eaad828310ddf0216be4e299819",
-    "release_sha256": "23a83498a61ca4d1e880445f7540763d777a7315f0b9b9a19a3ccfb91aea994b",
+    "release_sha256": "e01a3d3eca34f4338e69217916376771fe7879e54c3bf6df831c5ed390f61dec",
     "status": "adapted"
   },
   {
-    "file": "data/litgraph-context/adaptive-compute-termination/full_context.jsonl",
+    "file": "data/insightpro-context/adaptive-compute-termination/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/adaptive-compute-termination/full_context.jsonl",
     "source_sha256": "120524b769e42ed3f609f62ec6681530e5a0407fc77f917ced7b71e8e0feb144",
     "release_sha256": "120524b769e42ed3f609f62ec6681530e5a0407fc77f917ced7b71e8e0feb144",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/agent-env-benchmark/full_context.jsonl",
+    "file": "data/insightpro-context/agent-env-benchmark/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/agent-env-benchmark/full_context.jsonl",
     "source_sha256": "b3a9a9e1f88f823c37a9b7e2eba194529af19a282c96fec4bbaa4a13f10a7e2c",
     "release_sha256": "b3a9a9e1f88f823c37a9b7e2eba194529af19a282c96fec4bbaa4a13f10a7e2c",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/agent-memory/full_context.jsonl",
+    "file": "data/insightpro-context/agent-memory/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/agent-memory/full_context.jsonl",
     "source_sha256": "9b4c3ea5a2c7e8eb0f4a781430ec7d29d133cd460bed5edf8007f1dc7aa4a27d",
     "release_sha256": "9b4c3ea5a2c7e8eb0f4a781430ec7d29d133cd460bed5edf8007f1dc7aa4a27d",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/agentic-rl/full_context.jsonl",
+    "file": "data/insightpro-context/agentic-rl/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/agentic-rl/full_context.jsonl",
     "source_sha256": "cd7506c1a7ed13f1d834e1f6aa3d042bc0295bf656f81cf8419380c463f80e49",
     "release_sha256": "cd7506c1a7ed13f1d834e1f6aa3d042bc0295bf656f81cf8419380c463f80e49",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/ai-control-deception/full_context.jsonl",
+    "file": "data/insightpro-context/ai-control-deception/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/ai-control-deception/full_context.jsonl",
     "source_sha256": "2b1c57ecdbfbe03d4115e35f1a1a02dec07c835d92582634f44f950bab0689f3",
     "release_sha256": "2b1c57ecdbfbe03d4115e35f1a1a02dec07c835d92582634f44f950bab0689f3",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/consistent-local-editing/full_context.jsonl",
+    "file": "data/insightpro-context/consistent-local-editing/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/consistent-local-editing/full_context.jsonl",
     "source_sha256": "a703abc45cead2c930966a706bafcf28b705f136376e407cae45cdc1bf9cfeff",
     "release_sha256": "a703abc45cead2c930966a706bafcf28b705f136376e407cae45cdc1bf9cfeff",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/continual-learning/full_context.jsonl",
+    "file": "data/insightpro-context/continual-learning/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/continual-learning/full_context.jsonl",
     "source_sha256": "3c4c2f2340888bde6b6bf6e85a184bd3a7a07e9bf5c0dd60bf17241afe341765",
     "release_sha256": "3c4c2f2340888bde6b6bf6e85a184bd3a7a07e9bf5c0dd60bf17241afe341765",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/cross-modal-retrieval/full_context.jsonl",
+    "file": "data/insightpro-context/cross-modal-retrieval/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/cross-modal-retrieval/full_context.jsonl",
     "source_sha256": "9f3afa349389bffa3a71167dfb6be1483e9fd3d425ccb802c76b35d2b2800331",
     "release_sha256": "9f3afa349389bffa3a71167dfb6be1483e9fd3d425ccb802c76b35d2b2800331",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/diffusion-guidance/full_context.jsonl",
+    "file": "data/insightpro-context/diffusion-guidance/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/diffusion-guidance/full_context.jsonl",
     "source_sha256": "15b93cfce959920712736a9af99680bf575e776c05ed1900c1da76dc63c53488",
     "release_sha256": "15b93cfce959920712736a9af99680bf575e776c05ed1900c1da76dc63c53488",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/discrete-diffusion/full_context.jsonl",
+    "file": "data/insightpro-context/discrete-diffusion/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/discrete-diffusion/full_context.jsonl",
     "source_sha256": "2edbcbdb79c7ae775260214a53bdf73ab968d5cb6e1d10dc303994dba262d3f8",
     "release_sha256": "2edbcbdb79c7ae775260214a53bdf73ab968d5cb6e1d10dc303994dba262d3f8",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/dl-compilers-kernels/full_context.jsonl",
+    "file": "data/insightpro-context/dl-compilers-kernels/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/dl-compilers-kernels/full_context.jsonl",
     "source_sha256": "5297575db5d639dcdebd91ae1ee7e1d361ce049ad8bf0305b7cc6248395fd0aa",
     "release_sha256": "5297575db5d639dcdebd91ae1ee7e1d361ce049ad8bf0305b7cc6248395fd0aa",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/dynamic-scene-reconstruction/full_context.jsonl",
+    "file": "data/insightpro-context/dynamic-scene-reconstruction/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/dynamic-scene-reconstruction/full_context.jsonl",
     "source_sha256": "4621f76d80ea5dbe9338b680367927d2f4523c50d84791c6601008dd3b425c9e",
     "release_sha256": "4621f76d80ea5dbe9338b680367927d2f4523c50d84791c6601008dd3b425c9e",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/efficient_inference_long_context_serving/full_context.jsonl",
+    "file": "data/insightpro-context/efficient_inference_long_context_serving/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/efficient_inference_long_context_serving/full_context.jsonl",
     "source_sha256": "b38332bfec506bf202eaf76ceea62bc27e390c5868445af6ebb5652fcd45121d",
     "release_sha256": "b38332bfec506bf202eaf76ceea62bc27e390c5868445af6ebb5652fcd45121d",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/generative-evaluation/full_context.jsonl",
+    "file": "data/insightpro-context/generative-evaluation/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/generative-evaluation/full_context.jsonl",
     "source_sha256": "451862aa67e193683f44c3cc38a8ea14450572c842e224b26ea6822c18ae738e",
     "release_sha256": "451862aa67e193683f44c3cc38a8ea14450572c842e224b26ea6822c18ae738e",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/generative-policies/full_context.jsonl",
+    "file": "data/insightpro-context/generative-policies/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/generative-policies/full_context.jsonl",
     "source_sha256": "11b0e8cf40315710c398bdf6721914f2e6e8ece4095dce7b2c844d75647eb14b",
     "release_sha256": "11b0e8cf40315710c398bdf6721914f2e6e8ece4095dce7b2c844d75647eb14b",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/generative-synthetic-data/full_context.jsonl",
+    "file": "data/insightpro-context/generative-synthetic-data/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/generative-synthetic-data/full_context.jsonl",
     "source_sha256": "ba1a34dcb6a943ca3b243ebb749f389cf3b308f5d3878104c3bffbb4328970b6",
     "release_sha256": "ba1a34dcb6a943ca3b243ebb749f389cf3b308f5d3878104c3bffbb4328970b6",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/in-context-learning/full_context.jsonl",
+    "file": "data/insightpro-context/in-context-learning/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/in-context-learning/full_context.jsonl",
     "source_sha256": "d7298ffcd7db1e8d0bbacd726ea043929a4d61cf2967e5a8e81d7c578b5cd93b",
     "release_sha256": "d7298ffcd7db1e8d0bbacd726ea043929a4d61cf2967e5a8e81d7c578b5cd93b",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/knowledge-distillation/full_context.jsonl",
+    "file": "data/insightpro-context/knowledge-distillation/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/knowledge-distillation/full_context.jsonl",
     "source_sha256": "785ca39782799c04c3033da446e040ec59b63d3ea1e5ba6b8791cc4c1420ab01",
     "release_sha256": "785ca39782799c04c3033da446e040ec59b63d3ea1e5ba6b8791cc4c1420ab01",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/latent-reasoning/full_context.jsonl",
+    "file": "data/insightpro-context/latent-reasoning/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/latent-reasoning/full_context.jsonl",
     "source_sha256": "a4811e40a01228a76fe09fdbe4299bd8220a0854605a3e2ae8cc1801df2ea0aa",
     "release_sha256": "a4811e40a01228a76fe09fdbe4299bd8220a0854605a3e2ae8cc1801df2ea0aa",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/learned-legged-musculoskeletal-control/full_context.jsonl",
+    "file": "data/insightpro-context/learned-legged-musculoskeletal-control/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/learned-legged-musculoskeletal-control/full_context.jsonl",
     "source_sha256": "7d5be2de9e98a314f96094bf454d565c906fcaa46d863c7c48d0ba06aac79b01",
     "release_sha256": "7d5be2de9e98a314f96094bf454d565c906fcaa46d863c7c48d0ba06aac79b01",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/llm-evolutionary-heuristic-design/full_context.jsonl",
+    "file": "data/insightpro-context/llm-evolutionary-heuristic-design/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/llm-evolutionary-heuristic-design/full_context.jsonl",
     "source_sha256": "9e342c889bdc4461ca4e406ccee55cf652fc676732fd13aaa0acda9ed79ebd5a",
     "release_sha256": "9e342c889bdc4461ca4e406ccee55cf652fc676732fd13aaa0acda9ed79ebd5a",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/llm-formal-logic-reasoning/full_context.jsonl",
+    "file": "data/insightpro-context/llm-formal-logic-reasoning/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/llm-formal-logic-reasoning/full_context.jsonl",
     "source_sha256": "f15dc69421a91cc6bc3cc25f8f5043b11f9981690641ec1500413615afb442a3",
     "release_sha256": "f15dc69421a91cc6bc3cc25f8f5043b11f9981690641ec1500413615afb442a3",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/mllm-benchmarking/full_context.jsonl",
+    "file": "data/insightpro-context/mllm-benchmarking/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/mllm-benchmarking/full_context.jsonl",
     "source_sha256": "72bc6be318e4516e90196c3edf5ce3c6f2f05c2be823cc91f6fbad537f0c6a18",
     "release_sha256": "72bc6be318e4516e90196c3edf5ce3c6f2f05c2be823cc91f6fbad537f0c6a18",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/multi-agent-coordination/full_context.jsonl",
+    "file": "data/insightpro-context/multi-agent-coordination/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/multi-agent-coordination/full_context.jsonl",
     "source_sha256": "9ea60d958a533f0e48cc1e2e813637d42e78f7a260317d8f8fee007e9218215b",
     "release_sha256": "9ea60d958a533f0e48cc1e2e813637d42e78f7a260317d8f8fee007e9218215b",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/multi-llm-routing-ensemble/full_context.jsonl",
+    "file": "data/insightpro-context/multi-llm-routing-ensemble/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/multi-llm-routing-ensemble/full_context.jsonl",
     "source_sha256": "83afc7c0d059bdf6934a04a973cbb1852561800fe9bc6f0a9fb91c61f4cbc62b",
     "release_sha256": "83afc7c0d059bdf6934a04a973cbb1852561800fe9bc6f0a9fb91c61f4cbc62b",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/multimodal-reasoning-rl/full_context.jsonl",
+    "file": "data/insightpro-context/multimodal-reasoning-rl/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/multimodal-reasoning-rl/full_context.jsonl",
     "source_sha256": "333e1c4454b77c41c81216b1b85a8ca7bc18ab237e70d4e5ad6a04feece89595",
     "release_sha256": "333e1c4454b77c41c81216b1b85a8ca7bc18ab237e70d4e5ad6a04feece89595",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/network-expressivity/full_context.jsonl",
+    "file": "data/insightpro-context/network-expressivity/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/network-expressivity/full_context.jsonl",
     "source_sha256": "9822597a045fbf109342057546fbde83edcc5faa2c60241cef1ede2a54068f78",
     "release_sha256": "9822597a045fbf109342057546fbde83edcc5faa2c60241cef1ede2a54068f78",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/network-pruning/full_context.jsonl",
+    "file": "data/insightpro-context/network-pruning/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/network-pruning/full_context.jsonl",
     "source_sha256": "737dd6cd27dc078002a73df693407cd1b2f23e224944cbb323420f99119251e7",
     "release_sha256": "737dd6cd27dc078002a73df693407cd1b2f23e224944cbb323420f99119251e7",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/neural-scaling-laws/full_context.jsonl",
+    "file": "data/insightpro-context/neural-scaling-laws/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/neural-scaling-laws/full_context.jsonl",
     "source_sha256": "8cda00626b99d290456a10558ca80eb5f30790000436b78b9bd36217b39bd84e",
     "release_sha256": "8cda00626b99d290456a10558ca80eb5f30790000436b78b9bd36217b39bd84e",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/peft-structural-sparse-adaptation/full_context.jsonl",
+    "file": "data/insightpro-context/peft-structural-sparse-adaptation/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/peft-structural-sparse-adaptation/full_context.jsonl",
     "source_sha256": "5cd269e2bff973125b4e319ca8b95f2b9b6e837edeaab056a4cea92df9fdc137",
     "release_sha256": "5cd269e2bff973125b4e319ca8b95f2b9b6e837edeaab056a4cea92df9fdc137",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/practical-adaptive-optimizers/full_context.jsonl",
+    "file": "data/insightpro-context/practical-adaptive-optimizers/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/practical-adaptive-optimizers/full_context.jsonl",
     "source_sha256": "d3c03a2a7d2beba56ba10ea275c09ad9ef6b7e179b6723f22b7bb2c889ab814a",
     "release_sha256": "d3c03a2a7d2beba56ba10ea275c09ad9ef6b7e179b6723f22b7bb2c889ab814a",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/preference-reward-alignment/full_context.jsonl",
+    "file": "data/insightpro-context/preference-reward-alignment/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/preference-reward-alignment/full_context.jsonl",
     "source_sha256": "616f9f0f97e3092a61ce6d08b0aff0a81d6159251a745a84fde4d6d7ca0febb5",
     "release_sha256": "616f9f0f97e3092a61ce6d08b0aff0a81d6159251a745a84fde4d6d7ca0febb5",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/process-verification-search/full_context.jsonl",
+    "file": "data/insightpro-context/process-verification-search/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/process-verification-search/full_context.jsonl",
     "source_sha256": "5b01922d3c69b6a015dad54a03677bbc3fa6dff1fd7a6936ebe4aaf6d132bfa0",
     "release_sha256": "5b01922d3c69b6a015dad54a03677bbc3fa6dff1fd7a6936ebe4aaf6d132bfa0",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/rlvr-reasoning/full_context.jsonl",
+    "file": "data/insightpro-context/rlvr-reasoning/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/rlvr-reasoning/full_context.jsonl",
     "source_sha256": "ca80a7302a02f49ba7cddf0a564d0837ccfa7b2186204c7f784dea03ee152639",
     "release_sha256": "ca80a7302a02f49ba7cddf0a564d0837ccfa7b2186204c7f784dea03ee152639",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/speculative-decoding/full_context.jsonl",
+    "file": "data/insightpro-context/speculative-decoding/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/speculative-decoding/full_context.jsonl",
     "source_sha256": "aa62a6420689904dda856230407f5d295d1aa88bfbafc04ee2cac95e65ffb59f",
     "release_sha256": "aa62a6420689904dda856230407f5d295d1aa88bfbafc04ee2cac95e65ffb59f",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/swe-agent/full_context.jsonl",
+    "file": "data/insightpro-context/swe-agent/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/swe-agent/full_context.jsonl",
     "source_sha256": "826afcd6dc232ca62bbd86e0a7ce80613817fd05c3f9a25c1332180fac9e7d16",
     "release_sha256": "826afcd6dc232ca62bbd86e0a7ce80613817fd05c3f9a25c1332180fac9e7d16",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/training-dynamics-feature-learning/full_context.jsonl",
+    "file": "data/insightpro-context/training-dynamics-feature-learning/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/training-dynamics-feature-learning/full_context.jsonl",
     "source_sha256": "c8bfb43a83bafa7acb2f9b2ba9c90cc1787eec7abfc3d82e704b606cce4dd1f1",
     "release_sha256": "c8bfb43a83bafa7acb2f9b2ba9c90cc1787eec7abfc3d82e704b606cce4dd1f1",
     "status": "unchanged"
   },
   {
-    "file": "data/litgraph-context/vision-language-action/full_context.jsonl",
+    "file": "data/insightpro-context/vision-language-action/full_context.jsonl",
     "source": "system/current-six-v4-20261108/single-full/domains/vision-language-action/full_context.jsonl",
     "source_sha256": "e329c2928f3524722b89a049dd422c210e2ea730fc44f9c4ebbd126aed43c6ee",
     "release_sha256": "e329c2928f3524722b89a049dd422c210e2ea730fc44f9c4ebbd126aed43c6ee",
@@ -1640,273 +1640,273 @@
     "file": "docs/single_full_copyable_en.txt",
     "source": "paper/manuscript/prompts_reusable/single_full_en.txt",
     "source_sha256": "a36456a5a2a4060e6d4c77785817d6289e5f27cbe32bf36ae104f5b0a56c7725",
-    "release_sha256": "408c68f80522c388217b4f04240a4d305d60cd81aa0cefbf12724686566e6db6",
+    "release_sha256": "139b60022dcbe8b135494fcf5d355cb9a8bfc2941dd19e516a3f63a9ef767fbd",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/adaptive-compute-termination/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/adaptive-compute-termination/task.json",
     "source_sha256": "73a2a33dd503944739d608d54e76c5bc067686f2b1cb34869a60f43ad99f05f3",
-    "release_sha256": "930a7afef9865abcc55d9cd68b1bb5f9a59d3b40acc75bc4c40ee18dcf8e7c43",
+    "release_sha256": "625dcc787e19ef232bcde5902c50a3b0e2c510abb60d1ff1c1ecd9606acda87d",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/agent-env-benchmark/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/agent-env-benchmark/task.json",
     "source_sha256": "28e6c50935f2f2765f9dcb7a91b09cd8d26e0ff0a1af3260bd76ae5544cc95ba",
-    "release_sha256": "8cdb10a1f31ac7205e3ee212a58f0c39c3dd585e9afd87bfd19087bcfa03b2f8",
+    "release_sha256": "169d12d34dc42b3aaffe36abb100c57b152742e60504942e15ba8977c056212e",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/agent-memory/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/agent-memory/task.json",
     "source_sha256": "1c2348d6a917b53d65868e76b278f40848eb13602ad2fcf3f7ad3cd487ced3e9",
-    "release_sha256": "81573e23f3f34570374b47c43fecffc1b469425dce8e08f4a4dcebe4482b9689",
+    "release_sha256": "5ca8f6ddd1d75e4608c3741dcfa30e27c2f5c3931983bbe969173bb4aa617b8e",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/agentic-rl/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/agentic-rl/task.json",
     "source_sha256": "44ae2d26ac47784493afec9ccd33c557c737cc4e46c1efe434ee6ccd71d69aec",
-    "release_sha256": "0ae046617ce30b973d3ac46f184e10485eb0c2bfda7ab5af22ea3db30f5e08be",
+    "release_sha256": "9f8c2e51ed801a0a432b0277f296f805e94ec70aa2f88f9e3979626c5f127b59",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/ai-control-deception/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/ai-control-deception/task.json",
     "source_sha256": "259412efd5cdecf6ffc65854b7dffe5ee2514f53faaf511e21ef8ccc1e0f14bd",
-    "release_sha256": "27d62f1ba42c88a450886137705553164d0a5c4e618a57412bf83f19f6588ba6",
+    "release_sha256": "0cf7f3b488e7495f1683094fcccf0934261a0546efe6a82d87a909691486de89",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/consistent-local-editing/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/consistent-local-editing/task.json",
     "source_sha256": "26c7825301db2a390b7e259b3b6921e1c521f339ee2e3e049dcccdeeb802a0f3",
-    "release_sha256": "3360f50a0cf58143f5fc25e9feb27a4b6f464abd9a336fa26587f2b4722d2a1b",
+    "release_sha256": "faaa9aeffb2370b9d6580ed8e1246a1f31e068c31695e364fdba2e45e0f1afc1",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/continual-learning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/continual-learning/task.json",
     "source_sha256": "0a9f688c389b3bd828400fb0fae379c577db95ec9614257bf62b5dfa669446ab",
-    "release_sha256": "85f10b4c7bd81a606c3b3c2411361b51aa331a46a1939ffa76a555290a32d93f",
+    "release_sha256": "5c427624d3ae0edf93b20cc1812d9a0e131b7bd435ebc71817a0de2da1a78719",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/cross-modal-retrieval/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/cross-modal-retrieval/task.json",
     "source_sha256": "e51abe629f023bfe422899122448f4cf33b836e63d23866618acf15960e731b8",
-    "release_sha256": "731cc8e05eb87306ee96f9d4dbc1d09d2721aad8e6d783c67030685bc12d6938",
+    "release_sha256": "4ef4cb2c0175da86c88cd1b396e33039e0944337994984ef060f0de408c250ae",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/diffusion-guidance/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/diffusion-guidance/task.json",
     "source_sha256": "06f19a13c3e286193a1fcbdf5d17d1945445d24c529f3760e26ee39805dca381",
-    "release_sha256": "1ace10d578dfa63cc9f1e2ef193c423948ba3eb3894da9a1b005df51d18efff5",
+    "release_sha256": "2361df88f8e18376256afc324517322af8dfd15736e18ea6eb9b088afb852449",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/discrete-diffusion/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/discrete-diffusion/task.json",
     "source_sha256": "bb4d3854f30afa8476e95ce83f95e4e0c6ce2a931a1d4729ba7f1313f4bbc57f",
-    "release_sha256": "a7721efa0b80225d4142d1dd8879927f674b3d0a6a24eaea306e346bf1692ef0",
+    "release_sha256": "18499c735fb99fda82db9f56024b368758a1e3d55618b4ee91f94597dd16d184",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/dl-compilers-kernels/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/dl-compilers-kernels/task.json",
     "source_sha256": "40feb4087514b32c993ff8252436d9d0b26871e9b842acdb1a25638a8de1c23b",
-    "release_sha256": "8f59a987e0a3c5816324c78a4a63a673194640cb00a740f547a75362340cae7e",
+    "release_sha256": "6adc4f885062e0a06c2f030099d4787ef243dd46b67d8502fc35aceffa26e65a",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/dynamic-scene-reconstruction/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/dynamic-scene-reconstruction/task.json",
     "source_sha256": "f1c20a756f0578ad5ff695dba21593ab247bc3ca0b6628ed5a43dd4c15c89fa5",
-    "release_sha256": "93ee3b16a596ce4131977df25eedb34537b7fefceb873b90719467491157a7b4",
+    "release_sha256": "f41d641650060e348ac76f0ce80a3046bb9d14131141483398ad6de25cfd8216",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/efficient_inference_long_context_serving/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/efficient_inference_long_context_serving/task.json",
     "source_sha256": "7da0492068ff1924b2e928198c49c5d9fa077bc99ebcb23fd9ea8662c2a9d68a",
-    "release_sha256": "da8496e02cf07d432ad535db01a541e0f46fc873218e68aa7dcb88aefbb725bd",
+    "release_sha256": "292943de89ea778a7d4ba072d0181d1a37b1256234b459f9c82b837c16475f82",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/generative-evaluation/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/generative-evaluation/task.json",
     "source_sha256": "19b9e354beb236e50daedef29741cf256e5533be9a186c55017b254f10bc56df",
-    "release_sha256": "075a02fc88ab360366891a42403cbcfc7f1dfc5f00550c69c932a4e975da0fe8",
+    "release_sha256": "ff1bc47a9f62c6eb9bd697c60c9be59f74a364f98c0ba017f2386fa861e6fc3b",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/generative-policies/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/generative-policies/task.json",
     "source_sha256": "ee17ce93dbf16daaf2f0d7d8b095d8446bd1593691c4b5c8132c934e54c3a69e",
-    "release_sha256": "d98ea22f378f6512f92f4486aef74a43d3a82715be3e35817a6ec20687a3f1ff",
+    "release_sha256": "9b88b55d9d2c4b67ed2b6e665985ae57aa3898ea0112d1f654bf1672e4b93277",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/generative-synthetic-data/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/generative-synthetic-data/task.json",
     "source_sha256": "58d41424dbb03cac1c7dd31f6c823b6af19561cea89af51aa7ee8d3ed4b0acfe",
-    "release_sha256": "7aaebb8425a12bcd9999e54b22bbb0fdfeb942d33616af4ee974e66c99e8cc52",
+    "release_sha256": "363055f85e71d578c2c813329ae06c2aaa9a637dd395cc02d317ffec522dab00",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/in-context-learning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/in-context-learning/task.json",
     "source_sha256": "ccb11be00454016ccfe764ec352d72d74bb359e902b2c107d4ceacfe566f5312",
-    "release_sha256": "ca8e59dedbe4d9bb6bfa740954c9d6acaea5b3619ae068255ad8b63d258def07",
+    "release_sha256": "9d54577b1310e2093fc2787d95cc784e8ef66ea7899ca28c7058ff5d4c862d72",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/knowledge-distillation/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/knowledge-distillation/task.json",
     "source_sha256": "62a3218c91eeca69af6d23b4edbcc322dd90493aba8386146526bc2719a5dd54",
-    "release_sha256": "4522555051aa70fe4286ce934dae18f800bbd06c1d7340d651c0a7ae17691be6",
+    "release_sha256": "c6d06006beeed7b85fd219b27a87006531f9e094092d6768c16d1aafe16269f3",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/latent-reasoning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/latent-reasoning/task.json",
     "source_sha256": "392138ef495e15dbc89b150e79c8cad4dcdd15f6c8568b5c1ceefe10b62878ac",
-    "release_sha256": "6d69a891475bf3417ee1d0b8dd7cc4bc49823147870449ab749e7417d0478251",
+    "release_sha256": "152b6e2374a18d0d4414d5dfde00e850505804a9bb005d4035ab41055b17bc54",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/learned-legged-musculoskeletal-control/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/learned-legged-musculoskeletal-control/task.json",
     "source_sha256": "5cb20b4df4811855e82ac0b2971365fdabe2d0dc521f8f9465eb940ae699d9f2",
-    "release_sha256": "d382312dac8173704e79ff621cf5f636b4cae379dae8c0cb9a78e48eeb9306ce",
+    "release_sha256": "e824756d3f58d9b1d71b5b8d273f46095866e3f71022a90c1baf967056a43a2e",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/llm-evolutionary-heuristic-design/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/llm-evolutionary-heuristic-design/task.json",
     "source_sha256": "024bb1338b7e644f9ce9af471f7af98cbfe0b8868d628e6f1655edaf6ce03cfd",
-    "release_sha256": "2cb51e2e6cb739c3e36dd7f7fc3cb6573a0617b6b0eb294085f0a4b757f151f6",
+    "release_sha256": "136d204e61e7c7f2557f162dbb5a347acdd591e41ffa1bde49ffed372eeaa073",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/llm-formal-logic-reasoning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/llm-formal-logic-reasoning/task.json",
     "source_sha256": "ade1660736912ab9b84ff98156d0320d47dbb6f8ef1974dfd504faad1feda07d",
-    "release_sha256": "65f8fbbe7d500c0a6d7845a078586612fb7335bc6babd03eed663e4dd8fc5cbf",
+    "release_sha256": "e7ccbc208ecfcda93df70ec6c19fa28648b00caed48339e5c349fc8acb1fe3ba",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/mllm-benchmarking/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/mllm-benchmarking/task.json",
     "source_sha256": "53b09e62d45b388844b9d6852d8564736294cbb0a893eb5d527f5e6540256efd",
-    "release_sha256": "66478b693f1f18c9c79cf9178c66602e26ec4bce985380084c4961679a707f74",
+    "release_sha256": "ac6dfa6bdc284928dd6db83b4ebbf1bf98a6b5ed28217805f01f4422587ac05e",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/multi-agent-coordination/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/multi-agent-coordination/task.json",
     "source_sha256": "df555296482ad5161910ce0c62d1ba75afd4b67b45a3c37f5777a4f9e3649077",
-    "release_sha256": "b9bbffc264330cd691ab21124f284a0d41efaf679cceb040a6abbf049be11eb3",
+    "release_sha256": "52f66770188e8a158b54a29253b8a88e57415a7236e86f69b163c38be39c3391",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/multi-llm-routing-ensemble/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/multi-llm-routing-ensemble/task.json",
     "source_sha256": "1f44389b167884f00a5ba2fce73c66574233063145628826f2f0525273a4e0b9",
-    "release_sha256": "244f5227268147019eb784fb768d9bc93192b0193f5c9b1d64b996ab4b707b80",
+    "release_sha256": "16a58e42a0aa1ea3852c2f9cdf2fe799977ab1eb7e6f5a27a8df4523b043f067",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/multimodal-reasoning-rl/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/multimodal-reasoning-rl/task.json",
     "source_sha256": "e4324f8994c4eaa04d1e169e7977334afe9a0201181025d5130e4b7b14ecde59",
-    "release_sha256": "8abb8df124def78052a26eb96a09b12af9c66d00d35482b6409585e3af2ce2d5",
+    "release_sha256": "4e6502d8f8786fc902bd55751271bea103628fb1ea85d07aa83c7b148c5193f0",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/network-expressivity/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/network-expressivity/task.json",
     "source_sha256": "9316f0fae015d559fd03d0c8b7822fa996ee179d73500a06f27cb627de01b5a9",
-    "release_sha256": "52b9d1cfba3d93392eacc24df4ba1457d5abc69104f903c39fe5a8340593fc13",
+    "release_sha256": "5e7e8a98217eaade93ded3505982a1a590c7cd341463478099782eed7c84469c",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/network-pruning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/network-pruning/task.json",
     "source_sha256": "6f8efd7272eb9487cbc158a3964c2e89fd30eb4acbae59644e0c25d225f6ff38",
-    "release_sha256": "d3925477f44f08dd2aee0c37d6197c77296b1378cca60332ac438b2091175cfc",
+    "release_sha256": "4fe29d4cfc01b9eafa7ae0627b525f243425007caf6d5fdd316e676f933e1dcd",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/neural-scaling-laws/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/neural-scaling-laws/task.json",
     "source_sha256": "19d970527f5b93b442355b417216c91743f4978d525ec2f54b09d1ced7191a3b",
-    "release_sha256": "cf1083f99674949f20f28cc513d54397b258631835390c47318b579bf53b7cd2",
+    "release_sha256": "ef6b4feb18efd59d739ff799189608755243f06a19710b5158f431ad7e1fdd86",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/peft-structural-sparse-adaptation/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/peft-structural-sparse-adaptation/task.json",
     "source_sha256": "84db82dddedbcaa42ab2bc67aa9197bed9b94089d7d3ee3c4b63002406cc7d8e",
-    "release_sha256": "89ab441411dff0328a33902dda4758554db454f65fb186dda375ea9b82a8cf3b",
+    "release_sha256": "dadbba474f727ac677d0777aca6ce5ccc61f57bcb4a6a50e3f84bdfc5e527164",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/practical-adaptive-optimizers/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/practical-adaptive-optimizers/task.json",
     "source_sha256": "50ba580f495b2d39459e848206e11120943b140375f540da147f62faa58440e7",
-    "release_sha256": "f76694513162b77d59d4570381cfa5bc6746394d5bf1a28b5e2d6e78c10dbfbe",
+    "release_sha256": "4c42caebf7cff262d7578f4d88fd94bb06093d20daf2349c93375b3af4067558",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/preference-reward-alignment/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/preference-reward-alignment/task.json",
     "source_sha256": "c06ff1de9e753a0674e33f3a44636c523d28d8be58929f1f88105678585f037f",
-    "release_sha256": "58788a6f9849f9cb625fb65ea9b0f3ffc4b9d8b59f3d947b8ce50fdd67d00912",
+    "release_sha256": "4d6ca420fc42f269747d2b25e6beef77021f42b057981e7685b2c606dabf5ebd",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/process-verification-search/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/process-verification-search/task.json",
     "source_sha256": "4ca0727dee0817b2adf664166b8be970a1d2f4bcb8c05ab727156f3555a6326c",
-    "release_sha256": "d99fdc0f94741d3d8e14c187193d08e84c1e8e1e6e9cc3ec6ff052299c00cb93",
+    "release_sha256": "67206a908d1203c3b1f2ce12e49c8061fc343c27f490691f99fe221cfed2f1ec",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/rlvr-reasoning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/rlvr-reasoning/task.json",
     "source_sha256": "895a5aa9e0e7c6057c0e4cf8ca7c94693d41369cd3ff376481259529ff944b8a",
-    "release_sha256": "0c43b8db46244fd2e829b0016539cbb7debfdba5ad6f70d4fce113866497bab3",
+    "release_sha256": "97377a7cedd7b4dd9ab0cf318b1dcf287670cde288c404c5e5138a497afbcbc2",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/speculative-decoding/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/speculative-decoding/task.json",
     "source_sha256": "9ffe0897012c415325cde2f63727294a7c9cbcf53272cab4bb6ea54c3e86bb84",
-    "release_sha256": "77eecc014ad435727e88d39b9d7c33366ddd19ba4d096ab3643d758fc1aef609",
+    "release_sha256": "9544eed3d964dd72f3d78cfad36a6e417fa21452a7f7cf5ee77188d1ca5d6273",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/swe-agent/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/swe-agent/task.json",
     "source_sha256": "b36fc5774e1b4e74dc9b19f119491f833135a258f7018a3d06ad12951f1ae667",
-    "release_sha256": "5cc953dda1aa18980405e8584766f799fc7d3f8875090e29817f8d09d70ce5f9",
+    "release_sha256": "d16c200391006de9e715422ef705b3cf4fe2d5c0877c8db54cba8a1cc4e78db4",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/training-dynamics-feature-learning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/training-dynamics-feature-learning/task.json",
     "source_sha256": "68c891fa5f24ebfe240ea051b253416745b132133b91fd59f0f7d2f138e58f1f",
-    "release_sha256": "98ac3e6afe90895b857a205bdf9e28e30d25cd1294073378a6f52f6b7e87d71c",
+    "release_sha256": "31869a866535814fed799dd64835c2c5cc76fcc324592dae02b64ab8dd15e8fc",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/domains/vision-language-action/task.json",
     "source": "system/current-six-v4-20261108/light-multi-api/domains/vision-language-action/task.json",
     "source_sha256": "13c726f2e2980db3d88d81b684e3af19b51848e1cda97e8f73ddbca07d48ae7e",
-    "release_sha256": "1604e3dec10081b37d8eaa3aa58a61875503c4c97e4e3683897bd8d74082baa2",
+    "release_sha256": "a9b7f96818940d2a513178811568724faec700cb24f2d72cb1bb6e69b1a5e94f",
     "status": "adapted"
   },
   {
@@ -1917,325 +1917,325 @@
     "status": "adapted"
   },
   {
-    "file": "system/multi-api/litgraph/tools/idea_provenance.py",
+    "file": "system/multi-api/insightpro/tools/idea_provenance.py",
     "source": "system/current-six-v4-20261108/light-multi-api/litgraph/tools/idea_provenance.py",
     "source_sha256": "19d9b6a3685a47d8fdbb25a2949892c3b594a17f5d235ab87209a261cd2b2be1",
-    "release_sha256": "61aafb0279166bd5a1eebc8ca6054ea98e8984a54013bcc8f1fcd39a2228cba2",
+    "release_sha256": "8df581d1c39e006aba1f52eb8fc63574353549deb0384257c3e12af941768aca",
     "status": "adapted"
   },
   {
-    "file": "system/multi-api/litgraph/tools/library_client.py",
+    "file": "system/multi-api/insightpro/tools/library_client.py",
     "source": "system/current-six-v4-20261108/light-multi-api/litgraph/tools/library_client.py",
     "source_sha256": "e3cde2c5bcdfa8a9af138f4957f0b50d7c847b014b98e7e50d925a1e9fa52f41",
-    "release_sha256": "9826e0a9994df81bf3afe972d364e522db2ce53f7ba3a92c7bd33e303d5de122",
+    "release_sha256": "f8edf5a14afb3ea3a6c8b679112d3f69a9f9b4c5932fa758e84bb2cc4a7b33e5",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/prompts/blueprint.md",
     "source": "system/current-six-v4-20261108/light-multi-api/prompts/blueprint.md",
     "source_sha256": "ec6e757db9979d2b8f0d62c26ee501168f24901dbd749beb59ad242bad3c1f23",
-    "release_sha256": "961b4f088e5652e0fd0898c5da04be074610a486a8db5abeba34f4341b207861",
+    "release_sha256": "c12b5fd95159dbb1679807a90e32b2697b37969a846fb82855bcc21aa8208d51",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/prompts/discuss.md",
     "source": "system/current-six-v4-20261108/light-multi-api/prompts/discuss.md",
     "source_sha256": "5ea88967ee6a5e76995fd42465bdf9854f9449fb0f43d64606f5582c2a07f668",
-    "release_sha256": "e6b5d3d58bf2a3d2fc51c721ff69455289462aca48e4158ff35c0e9152c4b07e",
+    "release_sha256": "4cf40b3d847c6f2aa0114e3aa340c48143d27b65c1df0f0306809bd698829fef",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/prompts/generation.md",
     "source": "system/current-six-v4-20261108/light-multi-api/prompts/generation.md",
     "source_sha256": "d94255591c1d84336ffbd95c8b994f92d21743ed4c41920beff033eaadc3bf9b",
-    "release_sha256": "c84a4bf73c9f1ad9d23fe28c077a55256cd0ac0e47c12800203218f09a7482db",
+    "release_sha256": "0dd2fae6b672e485219fa39abedd4030a1f520e8ab1112a609814e243a77b241",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/prompts/respond.md",
     "source": "system/current-six-v4-20261108/light-multi-api/prompts/respond.md",
     "source_sha256": "31244a3168f4c125384cdd3ad66cb199fe8f8cefef49c6d0e96acfcb3d372011",
-    "release_sha256": "04b714a61dbbc43859f7585a53ce8c56b5813e3876b40ee13f94d7b54babe227",
+    "release_sha256": "6b5ae376a564b84d612cd88c66686c3c6d05e45e530a4b4eb2f25ad01fc0e198",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/prompts/select.md",
     "source": "system/current-six-v4-20261108/light-multi-api/prompts/select.md",
     "source_sha256": "39bc127e12a7c64ddfc640374945f7bcc39366098101678b68e856ede2252186",
-    "release_sha256": "ad5f0c6770a275c1add2a137ce2d4c34a9c94ebac3a6cfd3bc4a48076c0a0272",
+    "release_sha256": "42988f86d11ac8cb93808a880fc2b139431a45951662dac4604a9a2d03d0dcb5",
     "status": "adapted"
   },
   {
     "file": "system/multi-api/release.json",
     "source": "system/current-six-v4-20261108/light-multi-api/release.json",
     "source_sha256": "73bcb6c0ab6ffbaa63a80b04eb04033397a24194fce42e33e591756d48d4cbcd",
-    "release_sha256": "dd553b0515d868eeba8534323cc8eee44a57ea2353d1708c5d9c6d5e8d25495f",
+    "release_sha256": "68a93e57857392350b4cbc8535d6e135c6f60439176c5d83dfc9dcc1ad6f6b8f",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/adaptive-compute-termination/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/adaptive-compute-termination/task.json",
     "source_sha256": "0162c3d3f4ff626bd13b6ec8a5679b6d37f48f51fac597d4b6fd23297a0dee32",
-    "release_sha256": "cfef92142d6067abfe5bacd6f022c7bbd204914303cd7fe06532fe18214019ba",
+    "release_sha256": "4980f460db7d3aa847690031198bacc900ad34d061989d4e33a0c3007c6c649a",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/agent-env-benchmark/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/agent-env-benchmark/task.json",
     "source_sha256": "32060a76339e139731a04be74e3ee2838af73fc90476e7b9f6f9f82f9a5bf098",
-    "release_sha256": "1ce0e7dd8b362ffb626f8893cf34c920f70e8a003cc1fcce7c1195a8228a3cce",
+    "release_sha256": "b0273dbc8259f7edb07e298d69a3ac3e61174a3f2866959bfea4aecdb2c0501d",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/agent-memory/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/agent-memory/task.json",
     "source_sha256": "ea1243f11061341292c0079fbe088c0c84ef47be564d054e4458594a8a0ea866",
-    "release_sha256": "28452bae602f7a5cd9442a4789091b7074cf8457ab692c0fe70aa88cc4645e75",
+    "release_sha256": "f45392563654b785b86491f435329a3205a142bbf8f500c5d4d333fc5915969c",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/agentic-rl/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/agentic-rl/task.json",
     "source_sha256": "5f2ae59a08888d51dee366dd151d6b8ff081107323e2297633a2ddd5f388353a",
-    "release_sha256": "122b74b4384096b7c7a040f802a7e5321bbc83ceb118c44f4210564031d362e8",
+    "release_sha256": "6d5f04077eb9af66b3a40b657244c05d558f10227cc9e208d2c32f684a0b0a8d",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/ai-control-deception/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/ai-control-deception/task.json",
     "source_sha256": "e7d3c3167ea19c339b51b8cfd0334323109e4129302a1fd00ca41b94f31a9bfd",
-    "release_sha256": "9fa5744d21ecfa1a2985d711b9932b665d8600bf7c608e2f3e9fa99d7c334072",
+    "release_sha256": "541313ec4d7bffbd9646073618a6a97502dd34f52e905b64da932c10716cb396",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/consistent-local-editing/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/consistent-local-editing/task.json",
     "source_sha256": "071d899f594185569f3879b660e7ae567bab599aedf49e92bbf4ea5c3f42a735",
-    "release_sha256": "12db6e49ecbf003fd27e02d3ee6e5fd8328d44b8ca2f9b8788ef2a97a7f1997d",
+    "release_sha256": "f09818963ea7251a9d3425ad11656f9e35e1606e431ea29461409660f1b71a6a",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/continual-learning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/continual-learning/task.json",
     "source_sha256": "ee63aa55dda1c403cce92b7d29ea894d8de6a52b3f98f4b9655e7cf431dd6dfe",
-    "release_sha256": "69147a4e7f690e32550184121a45e7967c0bf80810f3a6b3b999901f802aed2e",
+    "release_sha256": "6f8faa2feb21a4177c4bfd8f5097fa145de9ec653788c846fea208e9d76df524",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/cross-modal-retrieval/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/cross-modal-retrieval/task.json",
     "source_sha256": "54cacf61c3970b8281898498f947b2d8a7b65453c82a186ffdb3204a3d144955",
-    "release_sha256": "598bb96eb3dc53067ca64b98ec6e1b1b9467ccf1f91a51c7f75f5c9be2f2ac64",
+    "release_sha256": "9c1cce1cb2105ed65ec77b1f65093b9a14e5ccb64daf1eec743c191d884d5c3c",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/diffusion-guidance/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/diffusion-guidance/task.json",
     "source_sha256": "f0be4ca1d53fb99e5dfafe9ef83d7845566b22a27139fd29a54878c54491cec0",
-    "release_sha256": "d74bbd341245d1b66ca365fd714e581dfd8775341fc48733d5a8c5f31ef34be4",
+    "release_sha256": "3663f15c558391aba531c9c5f5f76291639ef83d22f01338556ba573f60f5d91",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/discrete-diffusion/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/discrete-diffusion/task.json",
     "source_sha256": "2492294723e78234d0bab2ea0ae75d9c12d7470d2ccee3791ba15280ce98bc1f",
-    "release_sha256": "efe15fd958a277b0c67bb259ee6363512c5132064ecf2a66ad72a620f611dd60",
+    "release_sha256": "4798573544ba3f0b8a6e5472dc0cf5c1bb0ec007284498e1450642e21ab49a68",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/dl-compilers-kernels/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/dl-compilers-kernels/task.json",
     "source_sha256": "46c1e18b3d35d2a9c4064c18820af0d27b2877bca9626444e0989aed048e44d8",
-    "release_sha256": "eb3f15ea9a2e73beda89ea99d569f0a93e640a9c25acd7a761c054129e6833dd",
+    "release_sha256": "3083090c2a132adfa880f2a1f5c6e86d691cc4268ffb7e4f34f55a49901db68d",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/dynamic-scene-reconstruction/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/dynamic-scene-reconstruction/task.json",
     "source_sha256": "4427c4031fc45281da7ffaa164a45d616a19d0f664f4fd587531a44601ce82d9",
-    "release_sha256": "ebbd6d24a8d38f6566927e4becbe0dffda8b5535d5cbc99af207ce894ab362ed",
+    "release_sha256": "781992c21e8dae4aa0ea2bdfcfda31fdfe114f943f132f270a76ea37db4a1f99",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/efficient_inference_long_context_serving/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/efficient_inference_long_context_serving/task.json",
     "source_sha256": "736558bf63c10fd8d3ce8ca8b3c05e68fef75c9e85645e298342076fdb0f0363",
-    "release_sha256": "3cc31779c99d78b11d36d3a24a68ade4662a3b585382e7e291bf38910857c129",
+    "release_sha256": "237d3bbf1146a11a8a1bc8aed2b2d90eef4a2ddbf4921f0b53926bbb21e392df",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/generative-evaluation/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/generative-evaluation/task.json",
     "source_sha256": "e5090d9ee38204c5a58e17de22e8dc35bf6347e8f5a9b82eff966b10e4cdc898",
-    "release_sha256": "6ae1243ad35b68a526d9e28a6108a6c469c119c43bc9820d1c61778028cfc4eb",
+    "release_sha256": "6bb9a6bc7a135f0e239e34cb0004d6e9dffae2eacf3ed46badde3795b40d503c",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/generative-policies/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/generative-policies/task.json",
     "source_sha256": "4d76338d9fb304a1835595747d4f4fd4257f6f5e227dfc73871e59ccd06bc607",
-    "release_sha256": "e04c444a223ae79da589faa38523172a58898cf1f37ffd3f47bca2097f9ce6b2",
+    "release_sha256": "e3b38795f4dc93c3b109c8aece2fcc02e17a7e33e125983e0b544a16faa89fb5",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/generative-synthetic-data/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/generative-synthetic-data/task.json",
     "source_sha256": "e34a6e560b9afe17a488e1d5cc1bb16483ef671ee6ba05239b5954408d873f2e",
-    "release_sha256": "a3965a1e7388526a95a5e34cb93b78eb2ba0302b7ff392336d91f790170a4aa6",
+    "release_sha256": "38eed45f2013b8dcfe0b5e06561dc99591dfc419cb2f0c3ccc359af646af7a87",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/in-context-learning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/in-context-learning/task.json",
     "source_sha256": "817e60158eaf8e0136aaa5dac56be5f3dbe1628ecb58825a7fb099feb272e2ca",
-    "release_sha256": "bffd9b9ca6ca9ec92cbe59e7f4efda139d14403b8334b0b807bf0b6a1506006f",
+    "release_sha256": "443cf3e79b6f89fc7ca89fab1bbd31370657dee87c8eaeb4574deeb95139e483",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/knowledge-distillation/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/knowledge-distillation/task.json",
     "source_sha256": "876bb3a5ed8d90f1464f424fb64b146c019dfb12bd7771f05f33a2abf38d4e98",
-    "release_sha256": "76a8ca4e42d1c2c9abdde5155cb8db1a039867b382a96aa153631dc2eba27d47",
+    "release_sha256": "de4932293546cf858dc7248b62799272bac32e66e38ed6149aa1db6d03f512fe",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/latent-reasoning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/latent-reasoning/task.json",
     "source_sha256": "523823bb941315a5e7b0113d999aa3028675be7db68132f70eefc6ca3e09b105",
-    "release_sha256": "529720375bebfb8842448ce3ca34f0e77b8fdefbce8bb9d93d619304ed6f24e8",
+    "release_sha256": "a4439d2af28320d8f43ca7244cedf6d48fddd8ad0263fc10965932b494ae0906",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/learned-legged-musculoskeletal-control/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/learned-legged-musculoskeletal-control/task.json",
     "source_sha256": "c507b526baed7235b46d5db541f7c36ad904f1b0cc1a47405610d4e2522756e8",
-    "release_sha256": "f93ec5e48588c3c9c00fdf4babe2a0be025c6461f7dc84f9e28f7626d68cf310",
+    "release_sha256": "e8509243f6b0703e032b479c93ff581fdcd2725b1ad97fdb264a43f1386909c6",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/llm-evolutionary-heuristic-design/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/llm-evolutionary-heuristic-design/task.json",
     "source_sha256": "ad7e61b56aa87ab32be0db454e628e8b1234ac68be80a651e018b5b5ce8f4293",
-    "release_sha256": "a1b8fc4c789b0b5237828960d831106a31af43f7c668a09c3048eed3207151e8",
+    "release_sha256": "aca1c3110cdc26f1d47d4bbbd0c144f1e9ecd7c657b7f9848b235fd1c7a87794",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/llm-formal-logic-reasoning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/llm-formal-logic-reasoning/task.json",
     "source_sha256": "db600babe0f02f5aa6cd618bdef86f97efc669f4e2c8458ea26ee184b5295537",
-    "release_sha256": "771b9327b71654991f916b55e35006020c80dcecff7c42cc37f09c06069d20f8",
+    "release_sha256": "23d8e577c933ce955f007344e5f40fe81bcc329f0367b63f886f0c83e482d839",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/mllm-benchmarking/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/mllm-benchmarking/task.json",
     "source_sha256": "59ff3e6e6f084ef94f795f70be62d07eb67adead63061ac9fc2d1252ba14f0da",
-    "release_sha256": "2bce1b2c3df620877a7798c21a66e7d9d6c3538ed912e3aa6b277f73d170b32c",
+    "release_sha256": "23c49ad47140a1cc4b90c5b77c06c499f4fd03895a906258aa13d36e96ca8e52",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/multi-agent-coordination/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/multi-agent-coordination/task.json",
     "source_sha256": "592c6ab82054ef0a87bdf53c6b170d22283a2a7e85a8d0c1241ff3081aeda6d1",
-    "release_sha256": "685804c3e79faf4ef9680bf95a1a198b0c98cd3f5a6501cfd1c62162adb9b03c",
+    "release_sha256": "97a8df646da213194d433e4e20662d66d84bd1d16cdd17794bea38fcd5aa8b56",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/multi-llm-routing-ensemble/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/multi-llm-routing-ensemble/task.json",
     "source_sha256": "62b926044fbd7460c9104c295c737341d7e8fc2f0644cad96b41c8962d152e5c",
-    "release_sha256": "65dd00cda7bb3f703b84c1ff874025c78a723f8574baa9a6eb963b656f7197c9",
+    "release_sha256": "2686709a81009d92cc30a30ab9aa639bb1621dc27d9ffe0c09093e04d9de5208",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/multimodal-reasoning-rl/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/multimodal-reasoning-rl/task.json",
     "source_sha256": "b5239ae0aa6ec50fc946db46c7c14c6ab9fbb5749002d7a8ece573001a663e23",
-    "release_sha256": "7eb2fc46d27a42da7441e832058a1b56d113b4be7a812f948f8ec57c1844ce10",
+    "release_sha256": "1a3f8d89db3fd9ea847a99bf48ae20d8d790e088fae8f83684180e7d2d9a27d5",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/network-expressivity/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/network-expressivity/task.json",
     "source_sha256": "fe21dcd290570a57ae190cb18b8ebf5946a2cffffd873147e0e59c48679f6eef",
-    "release_sha256": "ab5af998ef41322d60715937d589410c67e5dd7b6c68892f73cb895770000e51",
+    "release_sha256": "40e12d3ba98b5cf9a5c3983f71e6ba1f4bff218332eeb2aee86c09c10b6d49b1",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/network-pruning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/network-pruning/task.json",
     "source_sha256": "61035a79fd06824cdea5da3fbd878e68c9819d3a80cfdad55d6e2720b10accec",
-    "release_sha256": "f0b1b9b8bb4ae8a81bb60f1626d616db6f083068f302e9465bbdfc56ea5022b8",
+    "release_sha256": "f7fdd365c2609cdaa6f9f0cb2c586a28776da9f67a554cc7ae0bec2b8278eab9",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/neural-scaling-laws/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/neural-scaling-laws/task.json",
     "source_sha256": "6bf26a4f7f9b56e7a9795e979f32ba5e3a6bf589eb7afb89ab19663c16856ed3",
-    "release_sha256": "ec442555969dc95a2bb0377b8af1486648f19456134bf3d074effaa93622686b",
+    "release_sha256": "6395bb41c20db0d4acefa2484c9bb40c23ca13e2625b8dbe3e333bddb2fbc983",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/peft-structural-sparse-adaptation/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/peft-structural-sparse-adaptation/task.json",
     "source_sha256": "3ce086d68a8ea3e91f8df67ead1e4b0d3c282741b6297e9393dfd76726885ee4",
-    "release_sha256": "d773464d962269c2258b76e75894d31b6b5c00eb908a5fc84edbfa09a4f034af",
+    "release_sha256": "fc3f892c4d636812165d9d24e5e0c360e85ac64a3c48b21a087fd93cbdd73de8",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/practical-adaptive-optimizers/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/practical-adaptive-optimizers/task.json",
     "source_sha256": "7607607a382973772fc1f65e95fca5e4a4405cd7b1d2cca259761f36223bbeda",
-    "release_sha256": "57bbadf9e88ffebf2b98cebf433df0405c62626d8fc504769e4d484625d9c2fc",
+    "release_sha256": "8c6a5f004f21ebb8d24f6766b28e5dffc4c952f086655ab7f52db2955ac25d9f",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/preference-reward-alignment/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/preference-reward-alignment/task.json",
     "source_sha256": "7ebaf9dbbea29d615987b6fdcd27920df1b40464055fd699e77f5eedc2b01186",
-    "release_sha256": "7885ad200f1008daa93a81f5fede7444f952f910a7a8920b3293d1a4e4935465",
+    "release_sha256": "b2c2285f0250a22f74655ad24be33f93875a63d0bed065bb6ed90f579b4a3a79",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/process-verification-search/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/process-verification-search/task.json",
     "source_sha256": "09eea49e836b6a34674cd6e4f9fd221042cbf846983e536d9e340bbb85b3c290",
-    "release_sha256": "0a3ef7fe10208f6564c707474984a436518548421f04ea0200528f126d5f9341",
+    "release_sha256": "344ebde83388946cc6ede4eb5d7aa9d3e0e82e64715c99e2159a4a2627535400",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/rlvr-reasoning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/rlvr-reasoning/task.json",
     "source_sha256": "1e281e33d76a012818b8ef1546112d1cd3ab0f2cbcd7b8ed733ac28156a266e4",
-    "release_sha256": "bd118bddd396c31f5bc715e28d40d98c91e064a2d0a36f4b04f1c389e241daf0",
+    "release_sha256": "311c0445b76a593df1ffbd878e337e48e49c6777a1b965cc8837b8e51dc6ea42",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/speculative-decoding/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/speculative-decoding/task.json",
     "source_sha256": "1a0bec6661d7278254a16500e78a2bab0e95b19fdf0686754e9ae383b7aac55b",
-    "release_sha256": "d3b3e0f72f240c3ff1933578e05f05dd39e3529040c36d936a6d372cd43a17df",
+    "release_sha256": "1f33e828de7ca211b94ba54e7346c3add72cf49e9e2d41efa35b27b601d64fc6",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/swe-agent/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/swe-agent/task.json",
     "source_sha256": "69ba124db2017a7d7c867dfb19e12405f89f241f63efa18ddc9a61ddf285146c",
-    "release_sha256": "06e94b0000a403574455a9cf5c6b0b7ce44e8557b342dae92be58c4fc4b8950d",
+    "release_sha256": "83338464dbbd4e7aa9ac226bf1b84c10555a5424f236b2f73a6b6743e8f4390c",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/training-dynamics-feature-learning/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/training-dynamics-feature-learning/task.json",
     "source_sha256": "025885b04271b3bad9358892d69bc14ae99858c7f47c70c55c9b5a4a1e88f9ba",
-    "release_sha256": "505fb359bb5020e3bc498a27cb54579d54df058e9806bfed8ca0cc311fe56fdd",
+    "release_sha256": "c1b1c068127cd417003b60d416c2b0be476786a8798a2eb26646da6517baa747",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/domains/vision-language-action/task.json",
     "source": "system/current-six-v4-20261108/light-multi-full/domains/vision-language-action/task.json",
     "source_sha256": "c223ac270db22b342e2d74ca626b02eb88104c7fd46ac6d5a94fd87bffb9cca9",
-    "release_sha256": "10c7491bd380aa1ee90e11a9d70ea63ad84d30207e5b303aac8c59d90ed32e7e",
+    "release_sha256": "01d963078800c4ab17ef99a817226170b23369456fc87f25e79728fd2c602f0f",
     "status": "adapted"
   },
   {
@@ -2246,80 +2246,80 @@
     "status": "adapted"
   },
   {
-    "file": "system/multi-full/litgraph/tools/idea_provenance.py",
+    "file": "system/multi-full/insightpro/tools/idea_provenance.py",
     "source": "system/current-six-v4-20261108/light-multi-full/litgraph/tools/idea_provenance.py",
     "source_sha256": "19d9b6a3685a47d8fdbb25a2949892c3b594a17f5d235ab87209a261cd2b2be1",
-    "release_sha256": "61aafb0279166bd5a1eebc8ca6054ea98e8984a54013bcc8f1fcd39a2228cba2",
+    "release_sha256": "8df581d1c39e006aba1f52eb8fc63574353549deb0384257c3e12af941768aca",
     "status": "adapted"
   },
   {
-    "file": "system/multi-full/litgraph/tools/library_client.py",
+    "file": "system/multi-full/insightpro/tools/library_client.py",
     "source": "system/current-six-v4-20261108/light-multi-full/litgraph/tools/library_client.py",
     "source_sha256": "e3cde2c5bcdfa8a9af138f4957f0b50d7c847b014b98e7e50d925a1e9fa52f41",
-    "release_sha256": "9826e0a9994df81bf3afe972d364e522db2ce53f7ba3a92c7bd33e303d5de122",
+    "release_sha256": "f8edf5a14afb3ea3a6c8b679112d3f69a9f9b4c5932fa758e84bb2cc4a7b33e5",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/prompts/blueprint.md",
     "source": "system/current-six-v4-20261108/light-multi-full/prompts/blueprint.md",
     "source_sha256": "55971f84c71307e2aba2d97ed8763bc5c76a0439d15ebde754c3f86c6ce306a3",
-    "release_sha256": "4ca52e25b1211aa7a86e0a641994f9710b46cc23f3e589858cf7419214f27acb",
+    "release_sha256": "c276f5420ff2287e936dbb6371b8c10633c6ceb82a3de9aaf64aa03248f28fe4",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/prompts/discuss.md",
     "source": "system/current-six-v4-20261108/light-multi-full/prompts/discuss.md",
     "source_sha256": "dbd4f71b8387670f44f92d7497eb0cbc538bf30225d98b8144de5ed9fb0f7600",
-    "release_sha256": "23f133cbb306fbfa5382fd33f0664afb66d4c6a6aee429b7cb944b901160e88f",
+    "release_sha256": "2682ed5f56acfe9a84fc5cf996a0d0b147c0ddcf066fde66a106cb7c960d54e2",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/prompts/generation.md",
     "source": "system/current-six-v4-20261108/light-multi-full/prompts/generation.md",
     "source_sha256": "51f4ad41b231f86cf6751888b50ffa954a3102720a207fe3aa485354a43fcd63",
-    "release_sha256": "fc2f3375672fc842f6baee846b4f20a375808a9e41fe3b5b0f83f0bb79954272",
+    "release_sha256": "42fe1398b42c5e40ca45ab9d82271619c80081901f1a433f53431951891c4ace",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/prompts/respond.md",
     "source": "system/current-six-v4-20261108/light-multi-full/prompts/respond.md",
     "source_sha256": "fe1a44dde0483424384b2e12f131a4354970d396d3e93cb8f3846e8cc0d60977",
-    "release_sha256": "ce8854505613adc283464ac9a0aec0865f16e8c8f705b4b6b957afd1511a2e7a",
+    "release_sha256": "82f9963cf972a10b0f8ea6827a165d8a391c611a529429e1e1d58c7bf2378f43",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/prompts/select.md",
     "source": "system/current-six-v4-20261108/light-multi-full/prompts/select.md",
     "source_sha256": "a3ecbf0c2d23f1a62f62343c8d911c30bc95e553dbd20996a270cbd071a9f6b3",
-    "release_sha256": "8938fb7a15373c417320ca4ead9462974479d3edf3eb55a4a3e5a98659c28be2",
+    "release_sha256": "b090c83e3023f05833913c2ddde264d8b1d7b21972ed66de50c0803ad65ea7fb",
     "status": "adapted"
   },
   {
     "file": "system/multi-full/release.json",
     "source": "system/current-six-v4-20261108/light-multi-full/release.json",
     "source_sha256": "754807801ad3d2e7b303e4941906d281368c405d8a546dba49a354f1ed3de76c",
-    "release_sha256": "2f9a265bf03ef32eb42fc8f5ecc9f0d457bc0f8c8f8ce201f78b5711d2cbbe31",
+    "release_sha256": "f60260f09777125730d258cba83dc8927fe61b45158881be848d71781b326369",
     "status": "adapted"
   },
   {
     "file": "system/runtime/access_policy.py",
     "source": "benchmarks/generation_six_v4_20261108/access_policy.py",
     "source_sha256": "be41c567c192af24dd26115ede332c3cab20c42b02285e1ae8c3a73ea55ede89",
-    "release_sha256": "be41c567c192af24dd26115ede332c3cab20c42b02285e1ae8c3a73ea55ede89",
-    "status": "unchanged"
+    "release_sha256": "89601077484445e90598c254b0651218527c5259c67af42249a0affb81a22b7b",
+    "status": "adapted"
   },
   {
     "file": "system/runtime/blueprint.py",
     "source": "benchmarks/generation_six_v4_20261108/blueprint.py",
     "source_sha256": "c8ba2d48a8b3e90b0296d565ce9ece343d5b725b430e25bd1d6daec1a3c1f9bd",
-    "release_sha256": "38f09c4c4339b190587be62471381521a1f3d28e34ca61041f63ee486f4a0196",
+    "release_sha256": "97b3175825bbe61c97a0f9615aeb71acc02b5b2d82bca5c7146daf83208280cd",
     "status": "adapted"
   },
   {
     "file": "system/runtime/cli.py",
     "source": "benchmarks/generation_six_v4_20261108/cli.py",
     "source_sha256": "d727e74ad773feb7f83e53cd3766b4a87d8051ab582c4982297c9963eb89398b",
-    "release_sha256": "f445b45c24b3a15a3ecdeb2f0eceab3e40621c91b152580bff42d0b44830857c",
+    "release_sha256": "0e7a568078a74142c0af3098c84cdfb23fcda6d857c85eac5f358f30314e1fbd",
     "status": "adapted"
   },
   {
@@ -2340,8 +2340,8 @@
     "file": "system/runtime/log_evidence.py",
     "source": "benchmarks/generation_six_v4_20261108/log_evidence.py",
     "source_sha256": "0776f2faa581ba306c894a18271c11783cfa471e8bf6ac632579f965a2cf33bb",
-    "release_sha256": "0776f2faa581ba306c894a18271c11783cfa471e8bf6ac632579f965a2cf33bb",
-    "status": "unchanged"
+    "release_sha256": "ec736f1f32bb673778d3998957a6a1638b96838ddac08930071f56326c7e5b83",
+    "status": "adapted"
   },
   {
     "file": "system/runtime/multi_source.py",
@@ -2361,35 +2361,35 @@
     "file": "system/runtime/recovery.py",
     "source": "benchmarks/generation_six_v4_20261108/recovery.py",
     "source_sha256": "aaf299294bec9c2290f9b77f7a47b90e9558e4a651446216622a485eec5020c0",
-    "release_sha256": "d537e885d7d26f5b667246898a8535232dae6b992aec540be8bc206b959f54e5",
+    "release_sha256": "e987f27788406ba51879e43258f8c38adf374fea0423f24da093379b5f8a4bfa",
     "status": "adapted"
   },
   {
     "file": "system/runtime/retry_runtime_audit.py",
     "source": "benchmarks/generation_six_v4_20261108/retry_runtime_audit.py",
     "source_sha256": "0c6fd3b904193ee522c1a6fefd56ae6b286907710fdcd50cc34ace49f7671df3",
-    "release_sha256": "0c6fd3b904193ee522c1a6fefd56ae6b286907710fdcd50cc34ace49f7671df3",
-    "status": "unchanged"
+    "release_sha256": "ad6f72b652225a1b5ea3abd510d1d200a2e636fa3c24f9ab3b44dfe40bdbcc3c",
+    "status": "adapted"
   },
   {
     "file": "system/runtime/single.py",
     "source": "benchmarks/generation_six_v4_20261108/single.py",
     "source_sha256": "0efd972dab2bae04194563fe3a55323af9cc90620a07633b8bca02eff1e26464",
-    "release_sha256": "3a7ec15068a09253c0d21870d77d23f8daa96b7d65c28078bb06ec858c447b65",
+    "release_sha256": "c6977120c0ea42df20946eee6caff365ee6f3262561471fd7fc8c7e92eedad21",
     "status": "adapted"
   },
   {
     "file": "system/runtime/single_selector.py",
     "source": "benchmarks/generation_six_v4_20261108/single_selector.py",
     "source_sha256": "831f8eabec12e80d00f6bc2d5e5c37d4d96b4679487bac3a66773b3adbac9188",
-    "release_sha256": "85578b0c5f25687eea34ff1bdb0af5801642641e8ce1611f7c9fa56b16c49da5",
+    "release_sha256": "fcd5d9bd31e1e3a16f248ceece5b7e859313de5dae997b4499ea986b22421ec5",
     "status": "adapted"
   },
   {
     "file": "system/runtime/test_conditions.py",
     "source": "benchmarks/generation_six_v4_20261108/test_conditions.py",
     "source_sha256": "09858ed2c053cfa1dad82124c0d7efd7817c9aef5b0a505ff9afc5da65ac790f",
-    "release_sha256": "38dfc6d44f640d02c3216b17da73d9e1e1f0b7390d230caf37c28371e23cf8d3",
+    "release_sha256": "e2284b869ee6e23ccc80959d44b1b788ed133579e4b77785bb5944239355eeb7",
     "status": "adapted"
   },
   {
@@ -2403,14 +2403,14 @@
     "file": "system/runtime/transport/api_gate.py",
     "source": "benchmarks/generation_six_v4_20261108/transport/api_gate.py",
     "source_sha256": "9730d5d79230437979c0c882262a7f56b4554aae932fed35288b37bfcbb6f451",
-    "release_sha256": "6e7461fc2190f70b20a8b25d72230167d9b34e68cb0f57cc25d7fb3d48740396",
+    "release_sha256": "a485b467524dbeaf8546d570d002c047ca8ff36a00623dbdae20d963ab11ccf6",
     "status": "adapted"
   },
   {
     "file": "system/runtime/transport/isolate.py",
     "source": "benchmarks/generation_six_v4_20261108/transport/isolate.py",
     "source_sha256": "ec6bf7665543636a17336e941ea86a83091dfdaac8347991fb2968332a6c6314",
-    "release_sha256": "2a63475d9e45147b0862b3854bbe295897d655b9718addf98c1436c10c10c993",
+    "release_sha256": "ed14469b14fa3d16fe7695b24b0963c77fce39ff15c06927054242265e0434aa",
     "status": "adapted"
   },
   {
@@ -2445,267 +2445,267 @@
     "file": "system/single-api/domains/adaptive-compute-termination/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/adaptive-compute-termination/task.json",
     "source_sha256": "a783a84603f0b2f88b7b6758df5dfc5dc79a0010e5ef3204d8851ec965c97a2f",
-    "release_sha256": "a783a84603f0b2f88b7b6758df5dfc5dc79a0010e5ef3204d8851ec965c97a2f",
-    "status": "unchanged"
+    "release_sha256": "a97b5cdc477a36ea0d0b48f6ad6dbe040deeab2dc191fa3fff1a48a44f70935f",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/agent-env-benchmark/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/agent-env-benchmark/task.json",
     "source_sha256": "e6acc0429a24258fcef29a89e3774d1eb9f8341ab889133309a30fc69b38c0f7",
-    "release_sha256": "e6acc0429a24258fcef29a89e3774d1eb9f8341ab889133309a30fc69b38c0f7",
-    "status": "unchanged"
+    "release_sha256": "706e07bda397b12b2434769176aabd5279111f98f9b0b3cdba8f0f2f097242c8",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/agent-memory/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/agent-memory/task.json",
     "source_sha256": "6b91e66e6e7e174400fa10d2ed7057c02bf419912ee874aac6e39fd321ddb9dd",
-    "release_sha256": "6b91e66e6e7e174400fa10d2ed7057c02bf419912ee874aac6e39fd321ddb9dd",
-    "status": "unchanged"
+    "release_sha256": "1ac243f634c9c22c08356ee66d60fc7a614fad64ef189bb8195209740133a55d",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/agentic-rl/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/agentic-rl/task.json",
     "source_sha256": "2bba21013dfb22d1f6db8e54d210fef485eb8b1ae438988565ba684fdd3276a2",
-    "release_sha256": "2bba21013dfb22d1f6db8e54d210fef485eb8b1ae438988565ba684fdd3276a2",
-    "status": "unchanged"
+    "release_sha256": "19170db5ecac5f60bf6b25992638ff5b2d876de234e5ca4dad308c00f77da98e",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/ai-control-deception/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/ai-control-deception/task.json",
     "source_sha256": "57dbc469b903387ff2835e318f39eb5f1f16bc3a92ee86c615030f41801b280e",
-    "release_sha256": "57dbc469b903387ff2835e318f39eb5f1f16bc3a92ee86c615030f41801b280e",
-    "status": "unchanged"
+    "release_sha256": "5e2f79d8106c489a17506e87b603fdb64c9e66c32b7ea1827f604b628ae9a764",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/consistent-local-editing/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/consistent-local-editing/task.json",
     "source_sha256": "027daf58efb092d0fa252cfaeb4d0ae1e2490250f9831b2bdc4c48a42d49550b",
-    "release_sha256": "027daf58efb092d0fa252cfaeb4d0ae1e2490250f9831b2bdc4c48a42d49550b",
-    "status": "unchanged"
+    "release_sha256": "c94ce99d0dee085cc566858917c08f42489ddeceaca213bc5adb362e6c411a36",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/continual-learning/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/continual-learning/task.json",
     "source_sha256": "7f9e88c6f8f618f95a1c8a9dd89cd03151fb269962680e51e783f42aff6282bb",
-    "release_sha256": "7f9e88c6f8f618f95a1c8a9dd89cd03151fb269962680e51e783f42aff6282bb",
-    "status": "unchanged"
+    "release_sha256": "1dd2964a0d75153652cad484ca93b828de119d128dbff467be5cf3db8d615068",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/cross-modal-retrieval/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/cross-modal-retrieval/task.json",
     "source_sha256": "b7cfa8d895db3fa39eac89dafdcc8b7da77b0e2842d8bf267c846fb09f033dec",
-    "release_sha256": "b7cfa8d895db3fa39eac89dafdcc8b7da77b0e2842d8bf267c846fb09f033dec",
-    "status": "unchanged"
+    "release_sha256": "67de85fd17df8453303198f00191ef41a3790af733162e06195131f89906e992",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/diffusion-guidance/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/diffusion-guidance/task.json",
     "source_sha256": "0bebf19d1e92301cdefc6162d6bd493af1d9a7475f7641c67ef8e69c8f26231d",
-    "release_sha256": "0bebf19d1e92301cdefc6162d6bd493af1d9a7475f7641c67ef8e69c8f26231d",
-    "status": "unchanged"
+    "release_sha256": "f3c2ad5dabffb54e128ad30556508c0beeef9a9419373485018d2a0d20f67364",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/discrete-diffusion/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/discrete-diffusion/task.json",
     "source_sha256": "93c7813101e5a4c7afd1a30a084d90616eebe9ecb968e5cfd25ad65e53002248",
-    "release_sha256": "93c7813101e5a4c7afd1a30a084d90616eebe9ecb968e5cfd25ad65e53002248",
-    "status": "unchanged"
+    "release_sha256": "73894bd69228c2dc8cb2a1e23720e80d3fa7efc4221df549a34f794827f703f9",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/dl-compilers-kernels/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/dl-compilers-kernels/task.json",
     "source_sha256": "7312d1151d0f6b469ee22c6eb37cde4ce909d5767d21b82a98df046398dc95ee",
-    "release_sha256": "7312d1151d0f6b469ee22c6eb37cde4ce909d5767d21b82a98df046398dc95ee",
-    "status": "unchanged"
+    "release_sha256": "2b296ed046ae7f9d9cdf08590562e149fb2472151ee47d84e6a59a95469eb409",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/dynamic-scene-reconstruction/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/dynamic-scene-reconstruction/task.json",
     "source_sha256": "818099b0269e1225113300a2c9a7cedcf565810461718d3c826074ab97dc02f9",
-    "release_sha256": "818099b0269e1225113300a2c9a7cedcf565810461718d3c826074ab97dc02f9",
-    "status": "unchanged"
+    "release_sha256": "d4445af36eecc62c360fa691cfd6c7699e9aad1d73937edf5af7b5bd091b1c5e",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/efficient_inference_long_context_serving/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/efficient_inference_long_context_serving/task.json",
     "source_sha256": "3046eb7a0f7d56127512a4c710add24058d5df09e450651e9ba7c2022b44df1a",
-    "release_sha256": "3046eb7a0f7d56127512a4c710add24058d5df09e450651e9ba7c2022b44df1a",
-    "status": "unchanged"
+    "release_sha256": "36d9d8b638fcf18d3da3e65cf0ef6596bfd2bfb5ed993ea23075708b72f6faed",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/generative-evaluation/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/generative-evaluation/task.json",
     "source_sha256": "2262ffcbd016a37979054253697ecaf9cb535f3d71708d20114d467f475dc917",
-    "release_sha256": "2262ffcbd016a37979054253697ecaf9cb535f3d71708d20114d467f475dc917",
-    "status": "unchanged"
+    "release_sha256": "932c017f868a3f46907e72e2e286bfa5cdcc5035fb9627ddf6a390ed08d14b47",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/generative-policies/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/generative-policies/task.json",
     "source_sha256": "7b6e56b5a00aeebe3530b74216ad2be34bf2bea6b9db5b4b7297fe253a4ba7af",
-    "release_sha256": "7b6e56b5a00aeebe3530b74216ad2be34bf2bea6b9db5b4b7297fe253a4ba7af",
-    "status": "unchanged"
+    "release_sha256": "0a8d4a241d8e7655e8842d32a5d538794a4923c8584f38eeaea146a9512e19d7",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/generative-synthetic-data/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/generative-synthetic-data/task.json",
     "source_sha256": "295971aa6d70c5c928a06a3a377191d5634fab8bcf6d6d20f56ab76ed9f07986",
-    "release_sha256": "295971aa6d70c5c928a06a3a377191d5634fab8bcf6d6d20f56ab76ed9f07986",
-    "status": "unchanged"
+    "release_sha256": "1a8eb2636d263927d9ef747bb7173bed233504cf2ba315db9fb7137d0cef2fd4",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/in-context-learning/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/in-context-learning/task.json",
     "source_sha256": "e1aea3b49f5bf5d8c6b35591823ccff09a2f8f1880a59f4f3bf3cd005f39e747",
-    "release_sha256": "e1aea3b49f5bf5d8c6b35591823ccff09a2f8f1880a59f4f3bf3cd005f39e747",
-    "status": "unchanged"
+    "release_sha256": "338a8da8be21295bf974b23e1f46f58591e08e9bc6f774f58580ee9ba350d53b",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/knowledge-distillation/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/knowledge-distillation/task.json",
     "source_sha256": "05bb689813b417afe8aab928c8b589546ba32f7b2ef2244554cf052d2b0a53c8",
-    "release_sha256": "05bb689813b417afe8aab928c8b589546ba32f7b2ef2244554cf052d2b0a53c8",
-    "status": "unchanged"
+    "release_sha256": "be30c600a17c0a96ad69eb191767d3bdd4a3ac8cd95fbbce6f25f4ae75a51e61",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/latent-reasoning/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/latent-reasoning/task.json",
     "source_sha256": "5c655955a3793d75cdc93538fda3661531a17d78921dfa549bc509f9ca9786de",
-    "release_sha256": "5c655955a3793d75cdc93538fda3661531a17d78921dfa549bc509f9ca9786de",
-    "status": "unchanged"
+    "release_sha256": "854d50bc9d53c1565d318d439c6029e789e71337eb4b1e09da78b5d712b2e675",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/learned-legged-musculoskeletal-control/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/learned-legged-musculoskeletal-control/task.json",
     "source_sha256": "e682dec8e41694316970653427ce99c8835f44fd2231cfdcd92519532c092afb",
-    "release_sha256": "e682dec8e41694316970653427ce99c8835f44fd2231cfdcd92519532c092afb",
-    "status": "unchanged"
+    "release_sha256": "ee9f2aa50a4baec645e72324b8fe791f8852ab4b261829bab381c247f322154c",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/llm-evolutionary-heuristic-design/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/llm-evolutionary-heuristic-design/task.json",
     "source_sha256": "305d92865c0ab7fd2a6967091932f1a37e39d581e8498775c2928d9f406858fc",
-    "release_sha256": "305d92865c0ab7fd2a6967091932f1a37e39d581e8498775c2928d9f406858fc",
-    "status": "unchanged"
+    "release_sha256": "8a4cca4a698d566ec03c3163a8e4f4a8baecb4a5d5ffd14009552e6cf9ca5889",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/llm-formal-logic-reasoning/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/llm-formal-logic-reasoning/task.json",
     "source_sha256": "7bcc655411683440a08d017a223ebe01346f451b2d9d96374f779f007b33454c",
-    "release_sha256": "7bcc655411683440a08d017a223ebe01346f451b2d9d96374f779f007b33454c",
-    "status": "unchanged"
+    "release_sha256": "347a6f201d1f9d5510e0a6c324ecf527eef76dee49153529c86af06b81c9838b",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/mllm-benchmarking/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/mllm-benchmarking/task.json",
     "source_sha256": "9aceb2ff46787210dd4484e203b5bc66f951770e36629c089149499d060d588b",
-    "release_sha256": "9aceb2ff46787210dd4484e203b5bc66f951770e36629c089149499d060d588b",
-    "status": "unchanged"
+    "release_sha256": "86198e7a50cc5f1fd3134fc68a2233f04b0071197c1884701179b9985c8ec4a8",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/multi-agent-coordination/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/multi-agent-coordination/task.json",
     "source_sha256": "a1f033a3cecaae56f83ed6185971bb42870e02a69e7f7633c3657f545bffa8a0",
-    "release_sha256": "a1f033a3cecaae56f83ed6185971bb42870e02a69e7f7633c3657f545bffa8a0",
-    "status": "unchanged"
+    "release_sha256": "cd7c365ad476af0dd082a218a581cee12427afcc69a80b0c1cd7f0bf52446dec",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/multi-llm-routing-ensemble/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/multi-llm-routing-ensemble/task.json",
     "source_sha256": "86e627314f416fac6c9d1afcd7e6cb73a8af9e7e833dd0ea7f13fbb706544399",
-    "release_sha256": "86e627314f416fac6c9d1afcd7e6cb73a8af9e7e833dd0ea7f13fbb706544399",
-    "status": "unchanged"
+    "release_sha256": "3da37211cd78d43e47a9496e06d7bb10d20b7c19eb27525884ea80d1c88b9d11",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/multimodal-reasoning-rl/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/multimodal-reasoning-rl/task.json",
     "source_sha256": "0feeb26ead5f4494e840a6a6ad61f970fcbcc1e4b91dcea8cdfe2398883cd341",
-    "release_sha256": "0feeb26ead5f4494e840a6a6ad61f970fcbcc1e4b91dcea8cdfe2398883cd341",
-    "status": "unchanged"
+    "release_sha256": "e823b623af08382e5628cacd34b65250272739d55ca7e70842de7b4692087cc1",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/network-expressivity/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/network-expressivity/task.json",
     "source_sha256": "7afb2869dcbe346385f538f95bce81ea0d79664373d39c598665d30560175b3c",
-    "release_sha256": "7afb2869dcbe346385f538f95bce81ea0d79664373d39c598665d30560175b3c",
-    "status": "unchanged"
+    "release_sha256": "96dbd26ecc8b47b4d4e532279e23e9e61ce7565174f46558535d2e6ae77f6cc8",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/network-pruning/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/network-pruning/task.json",
     "source_sha256": "3293fd9fde1e55878331cf4c3fabdbb3652eb3d606c01a3325b51042221a950c",
-    "release_sha256": "3293fd9fde1e55878331cf4c3fabdbb3652eb3d606c01a3325b51042221a950c",
-    "status": "unchanged"
+    "release_sha256": "820840cb164a7d49f225233174b9c1738465d45e53b94937317590de8ffddc6f",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/neural-scaling-laws/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/neural-scaling-laws/task.json",
     "source_sha256": "896d591d5e3bbcbafc3e1bd2c7ebba269b1834e02b1d96874ecc9feab80f2ccd",
-    "release_sha256": "896d591d5e3bbcbafc3e1bd2c7ebba269b1834e02b1d96874ecc9feab80f2ccd",
-    "status": "unchanged"
+    "release_sha256": "243fa4c91e3c6ee5e730de35e774ee1b3f813b5cff95120d5251b1a87712a972",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/peft-structural-sparse-adaptation/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/peft-structural-sparse-adaptation/task.json",
     "source_sha256": "ca18fb62fd7eb9c52cc6a99f4c4b56020a298a7915a56c2a1c7205d7a4e90677",
-    "release_sha256": "ca18fb62fd7eb9c52cc6a99f4c4b56020a298a7915a56c2a1c7205d7a4e90677",
-    "status": "unchanged"
+    "release_sha256": "d751a4e51fa5876c691909612bac08cb293ebf084c7f524f9fa236e745f431da",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/practical-adaptive-optimizers/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/practical-adaptive-optimizers/task.json",
     "source_sha256": "1e6df976c7fce703be44d7a65e1be184e5a3ffa7ee82f2979b2a7148c3d98ec3",
-    "release_sha256": "1e6df976c7fce703be44d7a65e1be184e5a3ffa7ee82f2979b2a7148c3d98ec3",
-    "status": "unchanged"
+    "release_sha256": "f42b5d7b000792baf45210a857b797dc4c61d1a48987992c6361118b656f5b54",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/preference-reward-alignment/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/preference-reward-alignment/task.json",
     "source_sha256": "7343db50c9cd8f4cc3f95dd0e0e55ece83b4902469eb45b7b40b86c88d2aa5f8",
-    "release_sha256": "7343db50c9cd8f4cc3f95dd0e0e55ece83b4902469eb45b7b40b86c88d2aa5f8",
-    "status": "unchanged"
+    "release_sha256": "0ba484e4cc3bd1ebe67ae8f57b39a70b9dde64b923fa6c241cb5d15e5d530145",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/process-verification-search/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/process-verification-search/task.json",
     "source_sha256": "97a478dd344aab2f90c7701d775d2be288feedc475072a3e4a9a6d6e5886f7c4",
-    "release_sha256": "97a478dd344aab2f90c7701d775d2be288feedc475072a3e4a9a6d6e5886f7c4",
-    "status": "unchanged"
+    "release_sha256": "6047a28b9e5b049ae1c4dd957544d4b94f75a6add5f688665ab1833b107f16af",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/rlvr-reasoning/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/rlvr-reasoning/task.json",
     "source_sha256": "ff946832685c20cf2ee5b5b222a0de0232565a153104c497ac0f7271fb40a93f",
-    "release_sha256": "ff946832685c20cf2ee5b5b222a0de0232565a153104c497ac0f7271fb40a93f",
-    "status": "unchanged"
+    "release_sha256": "4371e815aa93333e729b39c0ead908687ab816861d6a93ceab48329f3f11b4d3",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/speculative-decoding/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/speculative-decoding/task.json",
     "source_sha256": "ffd647fd9242a9e68c5225519cec65da8a11f32e0b427044ba4a6f4c4bd8a900",
-    "release_sha256": "ffd647fd9242a9e68c5225519cec65da8a11f32e0b427044ba4a6f4c4bd8a900",
-    "status": "unchanged"
+    "release_sha256": "44a443bde7b730497b8ec391658dadc87bef55af6a15fa2c6b0b6c95935fa75f",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/swe-agent/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/swe-agent/task.json",
     "source_sha256": "4fae67456f57236b4bc8e48a46e42333b23ac1e643336b1715cbc73030689a6c",
-    "release_sha256": "4fae67456f57236b4bc8e48a46e42333b23ac1e643336b1715cbc73030689a6c",
-    "status": "unchanged"
+    "release_sha256": "ce205d847f3613a647f7e7348d470fa83debd3589ad10073981d6a388fb3d4a5",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/training-dynamics-feature-learning/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/training-dynamics-feature-learning/task.json",
     "source_sha256": "bc65a8d3a60b94080ef22f57a7fabc73c1c8995cfcd8cee7c8cb6633e5c0ab68",
-    "release_sha256": "bc65a8d3a60b94080ef22f57a7fabc73c1c8995cfcd8cee7c8cb6633e5c0ab68",
-    "status": "unchanged"
+    "release_sha256": "dff0bae1e2e964c30f10ac49ad778c9d3497ab0e8baea3327d2f937eb8a46d4a",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/domains/vision-language-action/task.json",
     "source": "system/current-six-v4-20261108/single-api/domains/vision-language-action/task.json",
     "source_sha256": "323c4c04207d0b7ee57c931e6fc17f253488c51eb60dd83dc1b7c394dfea2f0c",
-    "release_sha256": "323c4c04207d0b7ee57c931e6fc17f253488c51eb60dd83dc1b7c394dfea2f0c",
-    "status": "unchanged"
+    "release_sha256": "515f128dc0444ef665a897cfd1f35967a9d641fa795e8b2ba9b0a9389131b524",
+    "status": "adapted"
   },
   {
     "file": "system/single-api/insightpro/scripts/single_web_search.py",
@@ -2715,326 +2715,326 @@
     "status": "adapted"
   },
   {
-    "file": "system/single-api/litgraph/tools/idea_provenance.py",
+    "file": "system/single-api/insightpro/tools/idea_provenance.py",
     "source": "system/current-six-v4-20261108/single-api/litgraph/tools/idea_provenance.py",
     "source_sha256": "19d9b6a3685a47d8fdbb25a2949892c3b594a17f5d235ab87209a261cd2b2be1",
-    "release_sha256": "61aafb0279166bd5a1eebc8ca6054ea98e8984a54013bcc8f1fcd39a2228cba2",
+    "release_sha256": "8df581d1c39e006aba1f52eb8fc63574353549deb0384257c3e12af941768aca",
     "status": "adapted"
   },
   {
-    "file": "system/single-api/litgraph/tools/library_client.py",
+    "file": "system/single-api/insightpro/tools/library_client.py",
     "source": "system/current-six-v4-20261108/single-api/litgraph/tools/library_client.py",
     "source_sha256": "e3cde2c5bcdfa8a9af138f4957f0b50d7c847b014b98e7e50d925a1e9fa52f41",
-    "release_sha256": "9826e0a9994df81bf3afe972d364e522db2ce53f7ba3a92c7bd33e303d5de122",
+    "release_sha256": "f8edf5a14afb3ea3a6c8b679112d3f69a9f9b4c5932fa758e84bb2cc4a7b33e5",
     "status": "adapted"
   },
   {
     "file": "system/single-api/prompts/blueprint.md",
     "source": "system/current-six-v4-20261108/single-api/prompts/blueprint.md",
     "source_sha256": "ec6e757db9979d2b8f0d62c26ee501168f24901dbd749beb59ad242bad3c1f23",
-    "release_sha256": "961b4f088e5652e0fd0898c5da04be074610a486a8db5abeba34f4341b207861",
+    "release_sha256": "c12b5fd95159dbb1679807a90e32b2697b37969a846fb82855bcc21aa8208d51",
     "status": "adapted"
   },
   {
     "file": "system/single-api/prompts/discuss.md",
     "source": "system/current-six-v4-20261108/single-api/prompts/discuss.md",
     "source_sha256": "5ea88967ee6a5e76995fd42465bdf9854f9449fb0f43d64606f5582c2a07f668",
-    "release_sha256": "e6b5d3d58bf2a3d2fc51c721ff69455289462aca48e4158ff35c0e9152c4b07e",
+    "release_sha256": "4cf40b3d847c6f2aa0114e3aa340c48143d27b65c1df0f0306809bd698829fef",
     "status": "adapted"
   },
   {
     "file": "system/single-api/prompts/generation.md",
     "source": "system/current-six-v4-20261108/single-api/prompts/generation.md",
     "source_sha256": "d94255591c1d84336ffbd95c8b994f92d21743ed4c41920beff033eaadc3bf9b",
-    "release_sha256": "c84a4bf73c9f1ad9d23fe28c077a55256cd0ac0e47c12800203218f09a7482db",
+    "release_sha256": "0dd2fae6b672e485219fa39abedd4030a1f520e8ab1112a609814e243a77b241",
     "status": "adapted"
   },
   {
     "file": "system/single-api/prompts/respond.md",
     "source": "system/current-six-v4-20261108/single-api/prompts/respond.md",
     "source_sha256": "31244a3168f4c125384cdd3ad66cb199fe8f8cefef49c6d0e96acfcb3d372011",
-    "release_sha256": "04b714a61dbbc43859f7585a53ce8c56b5813e3876b40ee13f94d7b54babe227",
+    "release_sha256": "6b5ae376a564b84d612cd88c66686c3c6d05e45e530a4b4eb2f25ad01fc0e198",
     "status": "adapted"
   },
   {
     "file": "system/single-api/prompts/select.md",
     "source": "system/current-six-v4-20261108/single-api/prompts/select.md",
     "source_sha256": "39bc127e12a7c64ddfc640374945f7bcc39366098101678b68e856ede2252186",
-    "release_sha256": "ad5f0c6770a275c1add2a137ce2d4c34a9c94ebac3a6cfd3bc4a48076c0a0272",
+    "release_sha256": "42988f86d11ac8cb93808a880fc2b139431a45951662dac4604a9a2d03d0dcb5",
     "status": "adapted"
   },
   {
     "file": "system/single-api/release.json",
     "source": "system/current-six-v4-20261108/single-api/release.json",
     "source_sha256": "7f0beffe8e277cc40ce34010fc75d19a1ceb8f0078c3dda3b428dfad8f14768e",
-    "release_sha256": "de664b4ad3eb899260ffb1815e5e36b37439792e3cb37a9982e9bd1029f2d76e",
+    "release_sha256": "8152ed50b6cf9312a4f9dd95ed6af482a823a76f659afa7ae37165a072db21a7",
     "status": "adapted"
   },
   {
     "file": "system/single-full/domains/adaptive-compute-termination/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/adaptive-compute-termination/task.json",
     "source_sha256": "66928eafeb1a6d6e20c011c0dbf5cbcfa54b5f08df2066badfe42f49199709fd",
-    "release_sha256": "66928eafeb1a6d6e20c011c0dbf5cbcfa54b5f08df2066badfe42f49199709fd",
-    "status": "unchanged"
+    "release_sha256": "1ad4993e62effe4d1ebb3000812845398b5b7d6cf1f9d14d1603a35faab91748",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/agent-env-benchmark/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/agent-env-benchmark/task.json",
     "source_sha256": "1f03a446762534f9039b0bb80aa007da6b090a9db7d0ab831ac621bfed6d3337",
-    "release_sha256": "1f03a446762534f9039b0bb80aa007da6b090a9db7d0ab831ac621bfed6d3337",
-    "status": "unchanged"
+    "release_sha256": "e7010b25462c4340e891038fb0b49ced8eafee967ee2fbd07001ccc8d4656679",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/agent-memory/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/agent-memory/task.json",
     "source_sha256": "39f69859edc8fee1ed1510be8a56c50eaf8c9db55df22b5f5e389745788ef3fc",
-    "release_sha256": "39f69859edc8fee1ed1510be8a56c50eaf8c9db55df22b5f5e389745788ef3fc",
-    "status": "unchanged"
+    "release_sha256": "18b982b0de9c40dcce77367e164b98ca6044c7f5f15e933302fa58f28482a2f0",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/agentic-rl/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/agentic-rl/task.json",
     "source_sha256": "b82ef82fd4d5de2a06dbad00e74fb2ef424ef386f8fc899cbfbba8267e24945c",
-    "release_sha256": "b82ef82fd4d5de2a06dbad00e74fb2ef424ef386f8fc899cbfbba8267e24945c",
-    "status": "unchanged"
+    "release_sha256": "e8609f41d7683be0a8a8e95716da5b11461f98ed9cfd8d063b33c018049baae6",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/ai-control-deception/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/ai-control-deception/task.json",
     "source_sha256": "78c57240c8c3b1ab73168befa0896007666313ca72fb4a3b3672f99710e351f9",
-    "release_sha256": "78c57240c8c3b1ab73168befa0896007666313ca72fb4a3b3672f99710e351f9",
-    "status": "unchanged"
+    "release_sha256": "3d5b6d59b3b82287162e4ac4008f0449528f27c67ef1f64127068e0854809937",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/consistent-local-editing/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/consistent-local-editing/task.json",
     "source_sha256": "4685c20ad303267822758bd774709d87d42b47d016b6fa4fb95176116e277516",
-    "release_sha256": "4685c20ad303267822758bd774709d87d42b47d016b6fa4fb95176116e277516",
-    "status": "unchanged"
+    "release_sha256": "155a054a71fed5bb7faa55f6ddfcf881b9b0cf58eb3c470954e9b1d982e53fdb",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/continual-learning/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/continual-learning/task.json",
     "source_sha256": "743aa91939875e601dd51a215156afe8fbeda526a0a1f732437b6be469d6b786",
-    "release_sha256": "743aa91939875e601dd51a215156afe8fbeda526a0a1f732437b6be469d6b786",
-    "status": "unchanged"
+    "release_sha256": "df38e4d35ccc7050d30c09f28ed354de23a992cd155602d9fafe1b355e0b7daa",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/cross-modal-retrieval/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/cross-modal-retrieval/task.json",
     "source_sha256": "b75925325c61e65a7110047479c0a03525a58c9a235d3a1bca517248724a7783",
-    "release_sha256": "b75925325c61e65a7110047479c0a03525a58c9a235d3a1bca517248724a7783",
-    "status": "unchanged"
+    "release_sha256": "4786a08e8408412d7991f52e1510672231e1bb58d2e120314acbb58813126541",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/diffusion-guidance/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/diffusion-guidance/task.json",
     "source_sha256": "c121fc1d0ff5f9b7d7071a599963811db840b82cd78a1172a762ca138d964a2a",
-    "release_sha256": "c121fc1d0ff5f9b7d7071a599963811db840b82cd78a1172a762ca138d964a2a",
-    "status": "unchanged"
+    "release_sha256": "0c6579ca6e81001c5ffd87ad0c4da7e8ebaedb5009724487d31b2359ed035f4d",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/discrete-diffusion/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/discrete-diffusion/task.json",
     "source_sha256": "1332ed2cba4755b85eeb5949887a8cce0e6c57e6a756fed7e53985ad19ccaf0f",
-    "release_sha256": "1332ed2cba4755b85eeb5949887a8cce0e6c57e6a756fed7e53985ad19ccaf0f",
-    "status": "unchanged"
+    "release_sha256": "d69a730cdfce7f40b71218a5e1a73c7a9dd76eb37ea99a5b5acea52e6a9a99c3",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/dl-compilers-kernels/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/dl-compilers-kernels/task.json",
     "source_sha256": "c9ad816715e1f558315728396367354aef8bac216500dc1ef44d3e145837831f",
-    "release_sha256": "c9ad816715e1f558315728396367354aef8bac216500dc1ef44d3e145837831f",
-    "status": "unchanged"
+    "release_sha256": "47662a36e217473518eac0468bb6b5bc135eba0f4104cef72be70677b1d84a92",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/dynamic-scene-reconstruction/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/dynamic-scene-reconstruction/task.json",
     "source_sha256": "dc6f69a741b5dd726188b232bf45fe9d1747a6e4b5fa64d59dbef9f129558bc3",
-    "release_sha256": "dc6f69a741b5dd726188b232bf45fe9d1747a6e4b5fa64d59dbef9f129558bc3",
-    "status": "unchanged"
+    "release_sha256": "2463f9a96f6f9b9613adb3b6aa6cf1c1fea41ffbddc2f4243ea9fffc1dad7056",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/efficient_inference_long_context_serving/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/efficient_inference_long_context_serving/task.json",
     "source_sha256": "87438e1a99a98e98829eff85611562f39475cff3857abdb044de975513d72cea",
-    "release_sha256": "87438e1a99a98e98829eff85611562f39475cff3857abdb044de975513d72cea",
-    "status": "unchanged"
+    "release_sha256": "46876d994c694453308146ac1840568719216e46be2bf7b8308b0cffed34c3be",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/generative-evaluation/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/generative-evaluation/task.json",
     "source_sha256": "9a09518fc9a9dba6bb2fbd2286be9da3ad36d24e5c21da0decb49b4f83c49338",
-    "release_sha256": "9a09518fc9a9dba6bb2fbd2286be9da3ad36d24e5c21da0decb49b4f83c49338",
-    "status": "unchanged"
+    "release_sha256": "e6b91056d67f22ea4c851d7cf293461b430183484e6dc3e0f6e40fa43cce64b2",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/generative-policies/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/generative-policies/task.json",
     "source_sha256": "080d9be858fc198bd219fee0a51bce8abc0f578ec02bd0b962555c4e59b5e346",
-    "release_sha256": "080d9be858fc198bd219fee0a51bce8abc0f578ec02bd0b962555c4e59b5e346",
-    "status": "unchanged"
+    "release_sha256": "1ea24781e49acd4964c5298bba479aba75f56c8730389a5e842060305c59e095",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/generative-synthetic-data/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/generative-synthetic-data/task.json",
     "source_sha256": "bd0ed3f27f88a20f38d791a8051129176c7986a760f6fdd16f8f41d61c8d0bb6",
-    "release_sha256": "bd0ed3f27f88a20f38d791a8051129176c7986a760f6fdd16f8f41d61c8d0bb6",
-    "status": "unchanged"
+    "release_sha256": "1372b5d4e1f2d6c9b284d3a59fc68485f406137ccb36357f0c865f79da180fa1",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/in-context-learning/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/in-context-learning/task.json",
     "source_sha256": "0a8eaf8cfd2ab502af67ff8d3126f861da3b00d06ace668c3a283a3d8c9486c9",
-    "release_sha256": "0a8eaf8cfd2ab502af67ff8d3126f861da3b00d06ace668c3a283a3d8c9486c9",
-    "status": "unchanged"
+    "release_sha256": "dc01ca717801db27996d3709d5c78e9c632bdbf95824125959f49c39e239e383",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/knowledge-distillation/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/knowledge-distillation/task.json",
     "source_sha256": "33cae11f8bea24d0b673ecd7628839dd1713446050607c8558ecc8f1f807144d",
-    "release_sha256": "33cae11f8bea24d0b673ecd7628839dd1713446050607c8558ecc8f1f807144d",
-    "status": "unchanged"
+    "release_sha256": "5ff4cb4b4bc95edf96feb856673d6639a2ae699c72b1702c79dda9be70130056",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/latent-reasoning/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/latent-reasoning/task.json",
     "source_sha256": "39165005b86837588daba10856c7b248229b85c3b0a485f9e11d32c520fc9d3b",
-    "release_sha256": "39165005b86837588daba10856c7b248229b85c3b0a485f9e11d32c520fc9d3b",
-    "status": "unchanged"
+    "release_sha256": "35641c139d5a8569c9c183923657963b7d400a4271f55c2add81619d5d81542f",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/learned-legged-musculoskeletal-control/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/learned-legged-musculoskeletal-control/task.json",
     "source_sha256": "339e8cf14454d1552dde9ed4703cb81c8bab017d55773a48628c45e9e3f009ff",
-    "release_sha256": "339e8cf14454d1552dde9ed4703cb81c8bab017d55773a48628c45e9e3f009ff",
-    "status": "unchanged"
+    "release_sha256": "03c5405a88d0d240b2d09edd1f3a1cf72de57faafc74d79a6d38dbf5f8439efe",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/llm-evolutionary-heuristic-design/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/llm-evolutionary-heuristic-design/task.json",
     "source_sha256": "bc4fe33b774578a4a1d55baa3ad9c3924433e9c7c0020caf196ee45729f34844",
-    "release_sha256": "bc4fe33b774578a4a1d55baa3ad9c3924433e9c7c0020caf196ee45729f34844",
-    "status": "unchanged"
+    "release_sha256": "a5d1e83c68f9c636b73517293f10ffcf21738015c923fbb8af035e16e2159f40",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/llm-formal-logic-reasoning/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/llm-formal-logic-reasoning/task.json",
     "source_sha256": "1002864cdc60451810e693e1722104f25c69f3170684dd75995265110489ed25",
-    "release_sha256": "1002864cdc60451810e693e1722104f25c69f3170684dd75995265110489ed25",
-    "status": "unchanged"
+    "release_sha256": "f11453a8ef3e3ca800f498251a185b643c2b25149ad0c5e7d94c01140c894f27",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/mllm-benchmarking/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/mllm-benchmarking/task.json",
     "source_sha256": "620654cfd9f41af700176547972b80acd12557883b4dc25f91bd0bcbbf0ee1e3",
-    "release_sha256": "620654cfd9f41af700176547972b80acd12557883b4dc25f91bd0bcbbf0ee1e3",
-    "status": "unchanged"
+    "release_sha256": "f7994409785a9ccca1eb6b4301ac48efef5ffeeaed58e733e4ea7c996a7a9d8e",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/multi-agent-coordination/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/multi-agent-coordination/task.json",
     "source_sha256": "49a9f5e88d19a4adab7d0cfb4eb8d00403bd967fb785270a54bfadca4855f70a",
-    "release_sha256": "49a9f5e88d19a4adab7d0cfb4eb8d00403bd967fb785270a54bfadca4855f70a",
-    "status": "unchanged"
+    "release_sha256": "261cbc319fd09878d6471131ebe5f76cb4a782abd35461fa2949e5a9520c08f1",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/multi-llm-routing-ensemble/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/multi-llm-routing-ensemble/task.json",
     "source_sha256": "22df3e66ba823ea153a12016340e1c0a5d5ec721a8a9ece0e2d4a0cac0de6f7e",
-    "release_sha256": "22df3e66ba823ea153a12016340e1c0a5d5ec721a8a9ece0e2d4a0cac0de6f7e",
-    "status": "unchanged"
+    "release_sha256": "b8f24fd4d6e88b4f5d66f76d87a413e449955bd2b9bbf1338bd09d54411363e6",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/multimodal-reasoning-rl/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/multimodal-reasoning-rl/task.json",
     "source_sha256": "6685d6ebae153a7e27a21116a7c99976a9cd746af961442a6fe9483f8d7cb316",
-    "release_sha256": "6685d6ebae153a7e27a21116a7c99976a9cd746af961442a6fe9483f8d7cb316",
-    "status": "unchanged"
+    "release_sha256": "b4b5315681cf55f2f7df365de6cfb0516e8644600fc8e9728f6cba67491062f7",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/network-expressivity/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/network-expressivity/task.json",
     "source_sha256": "f380b757f6b2f30a4b5272fae032a7c10a0f1b2da0954be02ca41f4a4dce57a9",
-    "release_sha256": "f380b757f6b2f30a4b5272fae032a7c10a0f1b2da0954be02ca41f4a4dce57a9",
-    "status": "unchanged"
+    "release_sha256": "fcf36a9bc83d54e7a3a3b10a6347667a8cc04bc9e3f1464359de9d15ac7bd35e",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/network-pruning/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/network-pruning/task.json",
     "source_sha256": "22e931323b0c618d4fee6d7c41e81f92d87064d508e2e5c821907b4bc7055c19",
-    "release_sha256": "22e931323b0c618d4fee6d7c41e81f92d87064d508e2e5c821907b4bc7055c19",
-    "status": "unchanged"
+    "release_sha256": "b7d2d39cf7be62fcff344644e3fe3895c25480e21d6ad2100618e6147eada2ae",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/neural-scaling-laws/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/neural-scaling-laws/task.json",
     "source_sha256": "1dfba87fa2a7d4f8a7d2af0aa61187c3ecb4f1dd1f05695fc4592600d5308e22",
-    "release_sha256": "1dfba87fa2a7d4f8a7d2af0aa61187c3ecb4f1dd1f05695fc4592600d5308e22",
-    "status": "unchanged"
+    "release_sha256": "1cd07a729990c0106cdfe4d102dc541bb80b7d0c75786c46eef15feff08ddfc7",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/peft-structural-sparse-adaptation/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/peft-structural-sparse-adaptation/task.json",
     "source_sha256": "842f7a5f46e845d033782a220fbda73d92dbfda4a3cc213046ed7ba661cd5daa",
-    "release_sha256": "842f7a5f46e845d033782a220fbda73d92dbfda4a3cc213046ed7ba661cd5daa",
-    "status": "unchanged"
+    "release_sha256": "ac6a3fd901235f2f014ff63e73ecf9cae718e14aabb63d6c54571a762a07ac8e",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/practical-adaptive-optimizers/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/practical-adaptive-optimizers/task.json",
     "source_sha256": "bae98cdf0f3a399eb79859c1c9e4a6655bd3e81a13593fa7e8b7ebff263fe33b",
-    "release_sha256": "bae98cdf0f3a399eb79859c1c9e4a6655bd3e81a13593fa7e8b7ebff263fe33b",
-    "status": "unchanged"
+    "release_sha256": "99e69f4000792b3ff11eb0db18953fc0c5574a6c11108d6488402aab26afe016",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/preference-reward-alignment/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/preference-reward-alignment/task.json",
     "source_sha256": "d265f367cb41ab2d61d24daa4b2eb8352b414677515a6358126cc7fdfa726531",
-    "release_sha256": "d265f367cb41ab2d61d24daa4b2eb8352b414677515a6358126cc7fdfa726531",
-    "status": "unchanged"
+    "release_sha256": "c5d3668699ed7d2e34dfeb1636deb21e2ceb2c70dc4574e78a0096905266ebb3",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/process-verification-search/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/process-verification-search/task.json",
     "source_sha256": "01abc5d1e0b3a2cbb9b49ca6aeabfb1632b3bfa2fb8c488cacc1a1fd350f5535",
-    "release_sha256": "01abc5d1e0b3a2cbb9b49ca6aeabfb1632b3bfa2fb8c488cacc1a1fd350f5535",
-    "status": "unchanged"
+    "release_sha256": "aa1872e619d46da8dee39e9b8f240c62d16fd41ba875e5d2922d0baa19e4c9ff",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/rlvr-reasoning/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/rlvr-reasoning/task.json",
     "source_sha256": "19bfaa2f6ce28ce89c612807f9d9c8974c9131b519b1f0787e5d7e751fd05376",
-    "release_sha256": "19bfaa2f6ce28ce89c612807f9d9c8974c9131b519b1f0787e5d7e751fd05376",
-    "status": "unchanged"
+    "release_sha256": "ce9ce486f2b993ac54a4dbf6946a447f4e3fe1141971a3e32c5e9c8986d4facb",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/speculative-decoding/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/speculative-decoding/task.json",
     "source_sha256": "380947322db225113e9760abfdee667ee3a936ee4de8afeb26fc6a2f3bdebef1",
-    "release_sha256": "380947322db225113e9760abfdee667ee3a936ee4de8afeb26fc6a2f3bdebef1",
-    "status": "unchanged"
+    "release_sha256": "d91d5d69813ff04e9d3afa6d6bc9b3ac70af163938dcfbb1cb9c8dc612e94d27",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/swe-agent/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/swe-agent/task.json",
     "source_sha256": "5a25d93d5454bdb2c147d3c9f6dd32ae7f77fed9c000c8f87f6f9d463945c0bf",
-    "release_sha256": "5a25d93d5454bdb2c147d3c9f6dd32ae7f77fed9c000c8f87f6f9d463945c0bf",
-    "status": "unchanged"
+    "release_sha256": "7edd965cb13e7581e4cc3ae1c23c96ea61bbc277863d749659e01ade28f865be",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/training-dynamics-feature-learning/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/training-dynamics-feature-learning/task.json",
     "source_sha256": "88fe4bae2f5b93afb1c2fcccc80608c0586436bc510f536df59a38367d427b90",
-    "release_sha256": "88fe4bae2f5b93afb1c2fcccc80608c0586436bc510f536df59a38367d427b90",
-    "status": "unchanged"
+    "release_sha256": "09ec058f7cb0957f061170af16a05bdbb3452e80164fdfdcf0e8f6f415aac4c7",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/domains/vision-language-action/task.json",
     "source": "system/current-six-v4-20261108/single-full/domains/vision-language-action/task.json",
     "source_sha256": "3d5e50bd97b4f8aac7415c1d00d13aa361dfbc73b07ac433b046159340f4d560",
-    "release_sha256": "3d5e50bd97b4f8aac7415c1d00d13aa361dfbc73b07ac433b046159340f4d560",
-    "status": "unchanged"
+    "release_sha256": "60c74395cccc82725cf0320151071957bb2074c7006a141852f6a855ccced07e",
+    "status": "adapted"
   },
   {
     "file": "system/single-full/insightpro/scripts/single_web_search.py",
@@ -3044,59 +3044,59 @@
     "status": "adapted"
   },
   {
-    "file": "system/single-full/litgraph/tools/idea_provenance.py",
+    "file": "system/single-full/insightpro/tools/idea_provenance.py",
     "source": "system/current-six-v4-20261108/single-full/litgraph/tools/idea_provenance.py",
     "source_sha256": "19d9b6a3685a47d8fdbb25a2949892c3b594a17f5d235ab87209a261cd2b2be1",
-    "release_sha256": "61aafb0279166bd5a1eebc8ca6054ea98e8984a54013bcc8f1fcd39a2228cba2",
+    "release_sha256": "8df581d1c39e006aba1f52eb8fc63574353549deb0384257c3e12af941768aca",
     "status": "adapted"
   },
   {
-    "file": "system/single-full/litgraph/tools/library_client.py",
+    "file": "system/single-full/insightpro/tools/library_client.py",
     "source": "system/current-six-v4-20261108/single-full/litgraph/tools/library_client.py",
     "source_sha256": "e3cde2c5bcdfa8a9af138f4957f0b50d7c847b014b98e7e50d925a1e9fa52f41",
-    "release_sha256": "9826e0a9994df81bf3afe972d364e522db2ce53f7ba3a92c7bd33e303d5de122",
+    "release_sha256": "f8edf5a14afb3ea3a6c8b679112d3f69a9f9b4c5932fa758e84bb2cc4a7b33e5",
     "status": "adapted"
   },
   {
     "file": "system/single-full/prompts/blueprint.md",
     "source": "system/current-six-v4-20261108/single-full/prompts/blueprint.md",
     "source_sha256": "55971f84c71307e2aba2d97ed8763bc5c76a0439d15ebde754c3f86c6ce306a3",
-    "release_sha256": "4ca52e25b1211aa7a86e0a641994f9710b46cc23f3e589858cf7419214f27acb",
+    "release_sha256": "c276f5420ff2287e936dbb6371b8c10633c6ceb82a3de9aaf64aa03248f28fe4",
     "status": "adapted"
   },
   {
     "file": "system/single-full/prompts/discuss.md",
     "source": "system/current-six-v4-20261108/single-full/prompts/discuss.md",
     "source_sha256": "dbd4f71b8387670f44f92d7497eb0cbc538bf30225d98b8144de5ed9fb0f7600",
-    "release_sha256": "23f133cbb306fbfa5382fd33f0664afb66d4c6a6aee429b7cb944b901160e88f",
+    "release_sha256": "2682ed5f56acfe9a84fc5cf996a0d0b147c0ddcf066fde66a106cb7c960d54e2",
     "status": "adapted"
   },
   {
     "file": "system/single-full/prompts/generation.md",
     "source": "system/current-six-v4-20261108/single-full/prompts/generation.md",
     "source_sha256": "51f4ad41b231f86cf6751888b50ffa954a3102720a207fe3aa485354a43fcd63",
-    "release_sha256": "fc2f3375672fc842f6baee846b4f20a375808a9e41fe3b5b0f83f0bb79954272",
+    "release_sha256": "42fe1398b42c5e40ca45ab9d82271619c80081901f1a433f53431951891c4ace",
     "status": "adapted"
   },
   {
     "file": "system/single-full/prompts/respond.md",
     "source": "system/current-six-v4-20261108/single-full/prompts/respond.md",
     "source_sha256": "fe1a44dde0483424384b2e12f131a4354970d396d3e93cb8f3846e8cc0d60977",
-    "release_sha256": "ce8854505613adc283464ac9a0aec0865f16e8c8f705b4b6b957afd1511a2e7a",
+    "release_sha256": "82f9963cf972a10b0f8ea6827a165d8a391c611a529429e1e1d58c7bf2378f43",
     "status": "adapted"
   },
   {
     "file": "system/single-full/prompts/select.md",
     "source": "system/current-six-v4-20261108/single-full/prompts/select.md",
     "source_sha256": "a3ecbf0c2d23f1a62f62343c8d911c30bc95e553dbd20996a270cbd071a9f6b3",
-    "release_sha256": "8938fb7a15373c417320ca4ead9462974479d3edf3eb55a4a3e5a98659c28be2",
+    "release_sha256": "b090c83e3023f05833913c2ddde264d8b1d7b21972ed66de50c0803ad65ea7fb",
     "status": "adapted"
   },
   {
     "file": "system/single-full/release.json",
     "source": "system/current-six-v4-20261108/single-full/release.json",
     "source_sha256": "44df9fa4fa3fcf8b91071f5d2f7ec80e0dd45fff6ef3402354676a78f9eb4012",
-    "release_sha256": "9864adbf917f6ee7043cbc6fd1e8fd65666a1e823cab08998318c787c5b56c30",
+    "release_sha256": "c87afdcdb6b19eb83c93f0e363a8a66b4f6c887496d07fc03c8d01e59ca48166",
     "status": "adapted"
   }
 ]

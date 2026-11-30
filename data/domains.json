@@ -14,7 +14,7 @@
       "核验当前原生领域与完整导出，材料数量不当作研究价值排名。"
     ],
     "decision": "保留全部 37 个 Recon 原生领域，按用户要求另加一个 Efficiency 综合领域。",
-    "library_api_configuration": "LITGRAPH_API_BASE_URL; historical service URL omitted from the public release",
+    "library_api_configuration": "INSIGHTPRO_API_BASE_URL; historical service URL omitted from the public release",
     "library_snapshot": {
       "entries": 105062,
       "by_kind": {
@@ -58,7 +58,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "agent-memory",
@@ -75,7 +75,7 @@
           "papers": 375,
           "source_cards": 367
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "9b4c3ea5a2c7e8eb0f4a781430ec7d29d133cd460bed5edf8007f1dc7aa4a27d"
     },
@@ -94,7 +94,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "agentic-rl",
@@ -111,7 +111,7 @@
           "papers": 303,
           "source_cards": 303
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "cd7506c1a7ed13f1d834e1f6aa3d042bc0295bf656f81cf8419380c463f80e49"
     },
@@ -130,7 +130,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "swe-agent",
@@ -147,7 +147,7 @@
           "papers": 168,
           "source_cards": 167
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "826afcd6dc232ca62bbd86e0a7ce80613817fd05c3f9a25c1332180fac9e7d16"
     },
@@ -166,7 +166,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "multi-agent-coordination",
@@ -183,7 +183,7 @@
           "papers": 388,
           "source_cards": 386
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "9ea60d958a533f0e48cc1e2e813637d42e78f7a260317d8f8fee007e9218215b"
     },
@@ -202,7 +202,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "agent-env-benchmark",
@@ -219,7 +219,7 @@
           "papers": 449,
           "source_cards": 447
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "b3a9a9e1f88f823c37a9b7e2eba194529af19a282c96fec4bbaa4a13f10a7e2c"
     },
@@ -238,7 +238,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "rlvr-reasoning",
@@ -255,7 +255,7 @@
           "papers": 555,
           "source_cards": 555
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "ca80a7302a02f49ba7cddf0a564d0837ccfa7b2186204c7f784dea03ee152639"
     },
@@ -274,7 +274,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "process-verification-search",
@@ -291,7 +291,7 @@
           "papers": 454,
           "source_cards": 453
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "5b01922d3c69b6a015dad54a03677bbc3fa6dff1fd7a6936ebe4aaf6d132bfa0"
     },
@@ -310,7 +310,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "adaptive-compute-termination",
@@ -327,7 +327,7 @@
           "papers": 609,
           "source_cards": 609
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "120524b769e42ed3f609f62ec6681530e5a0407fc77f917ced7b71e8e0feb144"
     },
@@ -346,7 +346,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "材料偏少，结论需额外核验",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "latent-reasoning",
@@ -363,7 +363,7 @@
           "papers": 90,
           "source_cards": 90
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "a4811e40a01228a76fe09fdbe4299bd8220a0854605a3e2ae8cc1801df2ea0aa"
     },
@@ -382,7 +382,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "llm-formal-logic-reasoning",
@@ -399,7 +399,7 @@
           "papers": 259,
           "source_cards": 259
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "f15dc69421a91cc6bc3cc25f8f5043b11f9981690641ec1500413615afb442a3"
     },
@@ -418,7 +418,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "in-context-learning",
@@ -435,7 +435,7 @@
           "papers": 509,
           "source_cards": 509
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "d7298ffcd7db1e8d0bbacd726ea043929a4d61cf2967e5a8e81d7c578b5cd93b"
     },
@@ -454,7 +454,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "continual-learning",
@@ -471,7 +471,7 @@
           "papers": 1837,
           "source_cards": 1837
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "3c4c2f2340888bde6b6bf6e85a184bd3a7a07e9bf5c0dd60bf17241afe341765"
     },
@@ -490,7 +490,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "knowledge-distillation",
@@ -507,7 +507,7 @@
           "papers": 1063,
           "source_cards": 1062
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "785ca39782799c04c3033da446e040ec59b63d3ea1e5ba6b8791cc4c1420ab01"
     },
@@ -526,7 +526,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "peft-structural-sparse-adaptation",
@@ -543,7 +543,7 @@
           "papers": 972,
           "source_cards": 971
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "5cd269e2bff973125b4e319ca8b95f2b9b6e837edeaab056a4cea92df9fdc137"
     },
@@ -562,7 +562,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "generative-synthetic-data",
@@ -579,7 +579,7 @@
           "papers": 663,
           "source_cards": 659
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "ba1a34dcb6a943ca3b243ebb749f389cf3b308f5d3878104c3bffbb4328970b6"
     },
@@ -598,7 +598,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "practical-adaptive-optimizers",
@@ -615,7 +615,7 @@
           "papers": 524,
           "source_cards": 524
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "d3c03a2a7d2beba56ba10ea275c09ad9ef6b7e179b6723f22b7bb2c889ab814a"
     },
@@ -634,7 +634,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "training-dynamics-feature-learning",
@@ -651,7 +651,7 @@
           "papers": 485,
           "source_cards": 485
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "c8bfb43a83bafa7acb2f9b2ba9c90cc1787eec7abfc3d82e704b606cce4dd1f1"
     },
@@ -670,7 +670,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "network-expressivity",
@@ -687,7 +687,7 @@
           "papers": 412,
           "source_cards": 412
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "9822597a045fbf109342057546fbde83edcc5faa2c60241cef1ede2a54068f78"
     },
@@ -706,7 +706,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "neural-scaling-laws",
@@ -723,7 +723,7 @@
           "papers": 203,
           "source_cards": 202
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "8cda00626b99d290456a10558ca80eb5f30790000436b78b9bd36217b39bd84e"
     },
@@ -742,7 +742,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "speculative-decoding",
@@ -759,7 +759,7 @@
           "papers": 261,
           "source_cards": 261
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "aa62a6420689904dda856230407f5d295d1aa88bfbafc04ee2cac95e65ffb59f"
     },
@@ -778,7 +778,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "材料偏少，结论需额外核验",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "multi-llm-routing-ensemble",
@@ -795,7 +795,7 @@
           "papers": 214,
           "source_cards": 214
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "83afc7c0d059bdf6934a04a973cbb1852561800fe9bc6f0a9fb91c61f4cbc62b"
     },
@@ -814,7 +814,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "network-pruning",
@@ -831,7 +831,7 @@
           "papers": 1002,
           "source_cards": 1002
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "737dd6cd27dc078002a73df693407cd1b2f23e224944cbb323420f99119251e7"
     },
@@ -850,7 +850,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "dl-compilers-kernels",
@@ -867,7 +867,7 @@
           "papers": 119,
           "source_cards": 119
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "5297575db5d639dcdebd91ae1ee7e1d361ce049ad8bf0305b7cc6248395fd0aa"
     },
@@ -886,7 +886,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "discrete-diffusion",
@@ -903,7 +903,7 @@
           "papers": 393,
           "source_cards": 393
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "2edbcbdb79c7ae775260214a53bdf73ab968d5cb6e1d10dc303994dba262d3f8"
     },
@@ -922,7 +922,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "diffusion-guidance",
@@ -939,7 +939,7 @@
           "papers": 194,
           "source_cards": 194
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "15b93cfce959920712736a9af99680bf575e776c05ed1900c1da76dc63c53488"
     },
@@ -958,7 +958,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "consistent-local-editing",
@@ -975,7 +975,7 @@
           "papers": 934,
           "source_cards": 934
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "a703abc45cead2c930966a706bafcf28b705f136376e407cae45cdc1bf9cfeff"
     },
@@ -994,7 +994,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "dynamic-scene-reconstruction",
@@ -1011,7 +1011,7 @@
           "papers": 556,
           "source_cards": 555
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "4621f76d80ea5dbe9338b680367927d2f4523c50d84791c6601008dd3b425c9e"
     },
@@ -1030,7 +1030,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "generative-evaluation",
@@ -1047,7 +1047,7 @@
           "papers": 299,
           "source_cards": 298
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "451862aa67e193683f44c3cc38a8ea14450572c842e224b26ea6822c18ae738e"
     },
@@ -1066,7 +1066,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "cross-modal-retrieval",
@@ -1083,7 +1083,7 @@
           "papers": 892,
           "source_cards": 889
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "9f3afa349389bffa3a71167dfb6be1483e9fd3d425ccb802c76b35d2b2800331"
     },
@@ -1102,7 +1102,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "mllm-benchmarking",
@@ -1119,7 +1119,7 @@
           "papers": 939,
           "source_cards": 939
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "72bc6be318e4516e90196c3edf5ce3c6f2f05c2be823cc91f6fbad537f0c6a18"
     },
@@ -1138,7 +1138,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "multimodal-reasoning-rl",
@@ -1155,7 +1155,7 @@
           "papers": 296,
           "source_cards": 295
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "333e1c4454b77c41c81216b1b85a8ca7bc18ab237e70d4e5ad6a04feece89595"
     },
@@ -1174,7 +1174,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "vision-language-action",
@@ -1191,7 +1191,7 @@
           "papers": 421,
           "source_cards": 420
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "e329c2928f3524722b89a049dd422c210e2ea730fc44f9c4ebbd126aed43c6ee"
     },
@@ -1210,7 +1210,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "learned-legged-musculoskeletal-control",
@@ -1227,7 +1227,7 @@
           "papers": 448,
           "source_cards": 448
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "7d5be2de9e98a314f96094bf454d565c906fcaa46d863c7c48d0ba06aac79b01"
     },
@@ -1246,7 +1246,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "generative-policies",
@@ -1263,7 +1263,7 @@
           "papers": 253,
           "source_cards": 253
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "11b0e8cf40315710c398bdf6721914f2e6e8ece4095dce7b2c844d75647eb14b"
     },
@@ -1282,7 +1282,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "完整导出，数量不代表新颖性",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "preference-reward-alignment",
@@ -1299,7 +1299,7 @@
           "papers": 1118,
           "source_cards": 1118
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "616f9f0f97e3092a61ce6d08b0aff0a81d6159251a745a84fde4d6d7ca0febb5"
     },
@@ -1318,7 +1318,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "材料较少，后续需补充检索；不视为低价值",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "ai-control-deception",
@@ -1335,7 +1335,7 @@
           "papers": 89,
           "source_cards": 89
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "2b1c57ecdbfbe03d4115e35f1a1a02dec07c835d92582634f44f950bab0689f3"
     },
@@ -1354,7 +1354,7 @@
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
       "coverage_note": "材料较少，后续需补充检索；不视为低价值",
-      "litgraph_support": {
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "llm-evolutionary-heuristic-design",
@@ -1371,7 +1371,7 @@
           "papers": 50,
           "source_cards": 50
         },
-        "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
       },
       "source_export_sha256": "9e342c889bdc4461ca4e406ccee55cf652fc676732fd13aaa0acda9ed79ebd5a"
     },
@@ -1388,8 +1388,8 @@
       "validation_focus": "在质量约束与匹配硬件、请求负载下，衡量首 token 延迟、逐 token 延迟、尾延迟、吞吐、峰值显存和单位请求成本；验证不同上下文长度与并发下的收益及退化",
       "selection_class": "user_requested_composite",
       "decision": "add",
-      "coverage_note": "由四个已核验的 LitGraph 原生领域组成；任务 ID 为本地综合任务 ID，不冒充单个原生领域。完整导出不代表新颖性。",
-      "litgraph_support": {
+      "coverage_note": "由四个已核验的 InsightPro 原生领域组成；任务 ID 为本地综合任务 ID，不冒充单个原生领域。完整导出不代表新颖性。",
+      "insightpro_support": {
         "subdomains": [
           {
             "id": "efficient-long-context-attention",

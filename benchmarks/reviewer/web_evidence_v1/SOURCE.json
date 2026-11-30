@@ -5,8 +5,8 @@
       "path": "collect_web.py",
       "source": "/home/liuhanzuo/insightpro-vllm-tp8-20261119/qwen_dual_judging_v1/web_evidence_v1/collect_web.py",
       "source_sha256": "77a6aee754c7596e391b7d6e931b99aa6db8c95ace802da522ff55207d41a12f",
-      "release_sha256": "ee77c2309756f9bbb8a5b1b02759d0c1331c4b9f7d1b1c3bb0c07dbcd5307c94",
-      "mode": "translated"
+      "release_sha256": "869b9a06dfe15054ad354ce76532e24a40f78c9dca2f0cc6f03dcfc7cee3b767",
+      "mode": "translated+renamed"
     },
     {
       "path": "gpt_cis_web.py",
@@ -26,29 +26,29 @@
       "path": "spec/SPEC.md",
       "source": "/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/SPEC.md",
       "source_sha256": "7deabb5975f92d653d88bafc165d20fccab2d46d58d4037769d1df6be08e985c",
-      "release_sha256": "68fae42bdb0910d13c1bdaff63a9100028e7ae0172350400a188c6d2a570b8f3",
-      "mode": "translated"
+      "release_sha256": "9e9d5b42944ef5ed46dcb5da6a7478ed95be07e7b39dfc0806772c04c665d0f6",
+      "mode": "translated+renamed"
     },
     {
       "path": "spec/1_CIS_planner_prompt.md",
       "source": "/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/1_CIS_planner_prompt.md",
       "source_sha256": "6057da7dc60e0b148b770d488f15d871a96b7e7dcd26dc31fada3b2d58fd54d8",
-      "release_sha256": "2fcf2ae2a7e21ffcac9b33c51e77884cc8d3629170ff440a83102edc23a31985",
-      "mode": "translated"
+      "release_sha256": "0a7ec0a70ff460e658e7fe3025f7d01af93114980a600f3db16edd9930f1cadf",
+      "mode": "translated+renamed"
     },
     {
       "path": "spec/2_CIS_selector_prompt.md",
       "source": "/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/2_CIS_selector_prompt.md",
       "source_sha256": "225435756b82a2d092995afbf48b9b787a848a32ea9e932a3579429e976b7cf2",
-      "release_sha256": "86e497316f342604f3c0cc41d77f955a99ec82c153657ddd9cfb8455e9087411",
-      "mode": "translated"
+      "release_sha256": "02de10c83212944eba840a6edfebbe34016179c789a74fa9330f000a28fa482a",
+      "mode": "translated+renamed"
     },
     {
       "path": "spec/3_CIS_reviewer_output_contract.md",
       "source": "/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/3_CIS_reviewer_output_contract.md",
       "source_sha256": "6af9b69d2b2265b7b0b9030574a6134d2d4d1977300cfeac1554ab92afd622b0",
-      "release_sha256": "005669c1c817e17c9e40467b8097063e75dd32fcf2b6ed16a7b7a27b3310cffc",
-      "mode": "translated"
+      "release_sha256": "efdd6b84b8cdb895b0b4642783840ea7f8baa218c754415ed971832883b1f8fd",
+      "mode": "translated+renamed"
     }
   ],
   "note": "mode \"translated\": text translated to English on 2026-11-29; source_sha256 is the original (Chinese) file that was run."

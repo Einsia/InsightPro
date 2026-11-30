@@ -32,7 +32,7 @@ python benchmarks/evaluate.py generation cis prepare --input cards.json --out ru
 python benchmarks/evaluate.py generation novelty prepare --input cards.json --out runs/novelty
 
 # If evidence still has to be acquired, first deploy a service that only accesses the local frozen corpus; if evidence already exists, see the alternative command below.
-export LITGRAPH_API_BASE_URL=http://127.0.0.1:8900
+export INSIGHTPRO_API_BASE_URL=http://127.0.0.1:8900
 python benchmarks/evaluate.py generation cis run --out runs/cis --astra-concurrency 8 --opus-concurrency 8
 python benchmarks/evaluate.py generation novelty run --out runs/novelty --workers 16
 

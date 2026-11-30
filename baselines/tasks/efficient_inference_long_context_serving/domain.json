@@ -11,8 +11,8 @@
   "validation_focus": "在质量约束与匹配硬件、请求负载下，衡量首 token 延迟、逐 token 延迟、尾延迟、吞吐、峰值显存和单位请求成本；验证不同上下文长度与并发下的收益及退化",
   "selection_class": "user_requested_composite",
   "decision": "add",
-  "coverage_note": "由四个已核验的 LitGraph 原生领域组成；任务 ID 为本地综合任务 ID，不冒充单个原生领域。完整导出不代表新颖性。",
-  "litgraph_support": {
+  "coverage_note": "由四个已核验的 InsightPro 原生领域组成；任务 ID 为本地综合任务 ID，不冒充单个原生领域。完整导出不代表新颖性。",
+  "insightpro_support": {
     "subdomains": [
       {
         "id": "efficient-long-context-attention",

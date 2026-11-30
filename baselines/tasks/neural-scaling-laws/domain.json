@@ -13,7 +13,7 @@
   "selection_class": "recon_native_reviewed",
   "decision": "retain",
   "coverage_note": "完整导出，数量不代表新颖性",
-  "litgraph_support": {
+  "insightpro_support": {
     "subdomains": [
       {
         "id": "neural-scaling-laws",
@@ -30,7 +30,7 @@
       "papers": 203,
       "source_cards": 202
     },
-    "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+    "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
   },
   "source_export_sha256": "8cda00626b99d290456a10558ca80eb5f30790000436b78b9bd36217b39bd84e"
 }

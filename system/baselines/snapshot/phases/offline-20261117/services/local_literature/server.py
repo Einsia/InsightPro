@@ -38,7 +38,7 @@ def serve(corpus_path, port=8766, audit_log=None):
                     elif parsed.path.startswith('/v1/papers/'):
                         result=corpus.read(parsed.path[len('/v1/papers/'):],get('scope','all_local_metadata'),'raw')
                     else:
-                        raise CorpusError('unsupported_endpoint','Only /health, /stats, /search, /read and /v1/papers/{id} exist. Compressed LitGraph entry endpoints are intentionally unavailable.')
+                        raise CorpusError('unsupported_endpoint','Only /health, /stats, /search, /read and /v1/papers/{id} exist. Compressed InsightPro entry endpoints are intentionally unavailable.')
             except CorpusError as exc:
                 status=404 if exc.code in ('paper_not_in_frozen_corpus','unsupported_endpoint') else 400
                 result={'ok':False,'corpus_id':corpus_id,'offline':True,'network_fallback':False,'error':{'code':exc.code,'message':exc.message,**exc.details}}

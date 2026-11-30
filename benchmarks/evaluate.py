@@ -136,7 +136,7 @@ def main(argv=None):
             out = Path(argument(args, '--out'))
             m = read(out / 'manifest.json')
             needs_acquisition = any(not (out / 'evidence' / i['id'] / 'receipt.json').exists() for i in m['items'])
-            if needs_acquisition and urlparse(os.environ.get('LITGRAPH_API_BASE_URL', '')).hostname not in ('127.0.0.1', 'localhost', '::1'):
+            if needs_acquisition and urlparse(os.environ.get('INSIGHTPRO_API_BASE_URL', '')).hostname not in ('127.0.0.1', 'localhost', '::1'):
                 raise ValueError('Use frozen evidence or a local offline literature service')
         elif not 1 <= int(argument(args, '--workers', '8')) <= 200:
             raise ValueError('Scoring workers must be within 200')

@@ -1,6 +1,6 @@
-"""Read-only litgraph API client used by InsightPro, including inside its sandbox.
+"""Read-only insightpro API client used by InsightPro, including inside its sandbox.
 
-Configuration: --base-url, a run's library_api.json, or LITGRAPH_API_BASE_URL.
+Configuration: --base-url, a run's library_api.json, or INSIGHTPRO_API_BASE_URL.
 No local-database fallback: a failed API request remains an explicit failure.
 """
 import argparse
@@ -28,7 +28,7 @@ def run_config():
 
 
 def configured_url():
-    return run_config().get('base_url') or os.environ.get('LITGRAPH_API_BASE_URL')
+    return run_config().get('base_url') or os.environ.get('INSIGHTPRO_API_BASE_URL')
 
 
 def normalize_base(value):
@@ -41,7 +41,7 @@ def normalize_base(value):
 
 def paper_id(value):
     if isinstance(value, bool) or not re.fullmatch(r'[0-9]{1,20}', str(value)):
-        raise LibraryAPIError('paper_id must be a numeric litgraph ID, not a W ID or entry ID')
+        raise LibraryAPIError('paper_id must be a numeric insightpro ID, not a W ID or entry ID')
     return int(value)
 
 
@@ -69,7 +69,7 @@ class LibraryClient:
     def request(self, path, params=None, body=None):
         # The only POST is the service's read-only batch lookup.
         if not path.startswith('/api/v1/') or '?' in path or '#' in path or '..' in path:
-            raise LibraryAPIError('Expected a litgraph /api/v1/ resource path')
+            raise LibraryAPIError('Expected a insightpro /api/v1/ resource path')
         if body is not None and path != '/api/v1/papers/batch':
             raise LibraryAPIError('Only the read-only paper batch endpoint accepts a body')
         url = self.base_url + path
@@ -78,7 +78,7 @@ class LibraryClient:
         payload = json.dumps(body).encode() if body is not None else None
         method = 'POST' if payload is not None else 'GET'
         req = Request(url, data=payload, headers={'Accept': 'application/json',
-                      'Content-Type': 'application/json', 'User-Agent': 'InsightPro-litgraph/1.0'})
+                      'Content-Type': 'application/json', 'User-Agent': 'InsightPro-library/1.0'})
         request_id = uuid.uuid4().hex
         for attempt in range(self.retries + 1):
             details = dict(request_id=request_id, attempt=attempt + 1, max_attempts=self.retries + 1)
@@ -100,13 +100,13 @@ class LibraryClient:
                     exc.close()
                 self._log(method, url, exc.code, raw, retrying=retrying, **details)
                 if not retrying:
-                    raise LibraryAPIError(f'litgraph HTTP {exc.code}: {url}') from exc
+                    raise LibraryAPIError(f'insightpro HTTP {exc.code}: {url}') from exc
             except (URLError, TimeoutError, OSError) as exc:
                 self._log(method, url, 'unavailable', retrying=attempt < self.retries, **details)
                 if attempt == self.retries:
-                    raise LibraryAPIError(f'litgraph unavailable: {url} ({type(exc).__name__})') from exc
+                    raise LibraryAPIError(f'insightpro unavailable: {url} ({type(exc).__name__})') from exc
             except (ValueError, UnicodeError) as exc:
-                raise LibraryAPIError(f'litgraph returned invalid JSON: {url}') from exc
+                raise LibraryAPIError(f'insightpro returned invalid JSON: {url}') from exc
             # Bursts from thirty scouts can outlast sub-second retries. Spread
             # read-only retries across ~16 seconds without changing the query,
             # switching databases or reducing model concurrency.
@@ -200,7 +200,7 @@ def main():
                 marker = Path(args.file).resolve().parent.parent / 'REQUIRE_ENTRY_USAGE'
             run_marker = Path(__file__).resolve().parent.parent / 'ideas/REQUIRE_ENTRY_USAGE'
             if marker.exists() or run_marker.exists() or any(
-                    card.get(key) for key in ('source_entry_ids', 'entry_usage', 'litgraph_queries')):
+                    card.get(key) for key in ('source_entry_ids', 'entry_usage', 'insightpro_queries')):
                 validate_entry_usage(card, client.entry)
             result = {'ok': True, 'data': card}
         elif args.command == 'domain-context':

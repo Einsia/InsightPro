@@ -13,7 +13,7 @@
   "selection_class": "recon_native_reviewed",
   "decision": "retain",
   "coverage_note": "完整导出，数量不代表新颖性",
-  "litgraph_support": {
+  "insightpro_support": {
     "subdomains": [
       {
         "id": "agent-memory",
@@ -30,7 +30,7 @@
       "papers": 375,
       "source_cards": 367
     },
-    "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+    "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
   },
   "source_export_sha256": "9b4c3ea5a2c7e8eb0f4a781430ec7d29d133cd460bed5edf8007f1dc7aa4a27d"
 }

@@ -22,9 +22,9 @@ Use only this round's cards and the retrieval channels allowed for this group; t
 Write /work/out/TOP5.json with the structure {"top5":[{"rank":1,"card":"idea-01","reason":"an explicit selection reason based on the card content"},...]}.
 Exactly five distinct original IDs, with rank strictly 1 to 5; rank=1 freezes Top1, and external evaluation will not reselect the card. Do not call sub-agents.
 '''
-    prompt += {'full':'This group has been given the complete domain material /work/full_domain_context.jsonl, and may use the LitGraph API and the public web.',
-               'api':'This group has no pre-injected complete material; query the LitGraph API as needed; the public web is optional.',
-               'web':'This group may use only the public web; LitGraph and other experiment groups\' materials are not provided and must not be accessed.'}[ACCESS]
+    prompt += {'full':'This group has been given the complete domain material /work/full_domain_context.jsonl, and may use the InsightPro API and the public web.',
+               'api':'This group has no pre-injected complete material; query the InsightPro API as needed; the public web is optional.',
+               'web':'This group may use only the public web; InsightPro and other experiment groups\' materials are not provided and must not be accessed.'}[ACCESS]
     output=run/'work/out/TOP5.json'
     receipt=invoke(run,'single-select',prompt,output,lambda x:validate_selection(x,pool))
     if receipt['session'] == read(root/'session.json')['session_id']: raise ValueError('Selector reused author session')

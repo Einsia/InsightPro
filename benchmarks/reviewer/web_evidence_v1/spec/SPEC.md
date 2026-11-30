@@ -14,7 +14,7 @@ User request: "you can score A+B with Astra, using our new web prompt".
 
 1. **Retriever**: replace `PLANNER` in `vendor/evaluate.py` with `1_CIS_planner_prompt.md`.
    - The validation function `validate_plan` adds checks for `web_queries`: 3–4 of them; source may only be arxiv or openalex; sort may only be relevance or date.
-2. **Runner-side search** (in `evidence()`, after the LitGraph search loop):
+2. **Runner-side search** (in `evidence()`, after the InsightPro search loop):
    - Run each web_query with search from `prompt_draft/web_search.py`, keeping the top 8 results of each.
      arXiv goes through the shared slot and OpenAlex through the host-side relay; the key never enters the sandbox, the same as during group B generation.
    - Each result records: `web:<arXiv ID or DOI>`, title, authors (first 6), first-public date, venue, link, and the abstract truncated to about 1,200 characters.

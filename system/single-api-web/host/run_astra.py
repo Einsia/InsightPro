@@ -7,7 +7,7 @@ User (via the "Astra idea-quality" session, relayed 11-27): "run one complete of
 usage: run_astra.py <offline|webdraft> <task_id>
 
   offline  : native_ours_astra_v1   = the namespace of the Opus 5.5 offline S11 batch (fresh262k run_ours.py, opus55): bwrap
-             --unshare-net, model + frozen LitGraph via host unix sockets, web_search.py -> frozen local corpus; current prompt
+             --unshare-net, model + frozen InsightPro via host unix sockets, web_search.py -> frozen local corpus; current prompt
              system/IdeaX/prompts/generation_api_top1.md (sha 3d563920...). Model gpt-6-astra instead of claude-opus-5-5.
   webdraft : native_ours_astra_web_v1 = same namespace + an HTTPS CONNECT proxy socket (web_proxy.py, egress logged in the native
              gate format, per-host spacing across runs); system copy IdeaX-s11-webdraft-20261127 with the draft prompt and the
@@ -29,7 +29,7 @@ import http_uds_proxy  # noqa: E402
 import web_proxy       # noqa: E402
 
 http_uds_proxy.API_PORT = 18740
-http_uds_proxy.KEYS['gpt_6_astra'] = (Path('/mnt/einsia/aws01-nvme/liuhanzuo/.config/litgraph/gpt-evaluation-user-20261119.json'), 'api_key')
+http_uds_proxy.KEYS['gpt_6_astra'] = (Path('/mnt/einsia/aws01-nvme/liuhanzuo/.config/insightpro/gpt-evaluation-user-20261119.json'), 'api_key')
 http_uds_proxy.HOSTED_MODEL['gpt_6_astra'] = 'gpt-6-astra'
 
 PY = '/opt/dlami/nvme/data/autoresearch/liuhanzuo/IdeaX/benchmarks/ar-baselines-full38-astra-20261116/phases/offline-20261117/environments/cycleresearcher/venv/bin/python'

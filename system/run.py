@@ -19,10 +19,10 @@ def main():
     env = os.environ.copy()
     env['INSIGHTPRO_CURRENT_SYSTEM'] = str(ROOT/'system'/sys.argv[1])
     env.setdefault('INSIGHTPRO_CODEX_RAW_BIN', shutil.which('codex') or 'codex')
-    env.setdefault('LITGRAPH_PY_PREFIX', sys.base_prefix)
+    env.setdefault('INSIGHTPRO_PY_PREFIX', sys.base_prefix)
     env.setdefault('INSIGHTPRO_SCRATCH', str(ROOT/'.scratch'))
     if env.get('INSIGHTPRO_GPT_PROFILE_FILE'):
-        env['LITGRAPH_CODEX_ENV_FILE'] = env['INSIGHTPRO_GPT_PROFILE_FILE']
+        env['INSIGHTPRO_CODEX_ENV_FILE'] = env['INSIGHTPRO_GPT_PROFILE_FILE']
     Path(env['INSIGHTPRO_SCRATCH']).mkdir(parents=True, exist_ok=True)
     args=sys.argv[2:]
     # Generation model (default gpt-6-astra / xhigh on the configured endpoint); see README "Generation models".

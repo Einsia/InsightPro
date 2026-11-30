@@ -1,3 +1,13 @@
+# LitGraph renamed to InsightPro — 2026-11-30
+
+The literature library was called LitGraph in earlier releases; it is now InsightPro
+everywhere: prompts, code, environment variables (`LITGRAPH_*` -> `INSIGHTPRO_*`, e.g.
+`INSIGHTPRO_API_BASE_URL`), data keys (`litgraph_domain_ids`, `litgraph_support`,
+`litgraph_api` -> `insightpro_*`), folders (`data/insightpro-context/`,
+`system/*/insightpro/tools/`) and the Hugging Face dataset (`Einsia/LitGraph` ->
+`Einsia/InsightPro`). Only the name changed. Kept: the live API hostname
+`litgraph-api.xiaoaojianghu.fun` and original source paths in `provenance/source_files.json`.
+
 # English translation — 2026-11-29
 
 The whole release is now in English. The generation prompts (`system/*/prompts/`),
@@ -12,7 +22,7 @@ the Chinese originals, which remain in the git history up to commit `c5351db`; t
 translated prompts have not been re-run, so they are a faithful English rendering, not
 the exact inputs behind the paper's scores.
 
-Kept in Chinese on purpose: the LitGraph domain material, the domain task texts and the
+Kept in Chinese on purpose: the InsightPro domain material, the domain task texts and the
 Reconstruction answers (data, as used in the experiments), and a few code literals that
 must match that Chinese data or Chinese model output (each marked with an English
 comment). Hash records follow the existing conventions: `system/*/release.json` pins the
@@ -42,7 +52,7 @@ and in the two `SOURCE.json` files, with `source_sha256` still recording the ori
   (or `INSIGHTPRO_GENERATION_MODEL` / `_EFFORT` / `_BASE_URL`); the default stays
   `gpt-6-astra` / xhigh, and each `run.json` records the values used.
 * Demo: <https://insightpro-demo.einsia.ai>; homepage: <https://lab.einsia.ai/insightpro>.
-* LitGraph API: the public read-only endpoint moved from the temporary tunnel
+* InsightPro API: the public read-only endpoint moved from the temporary tunnel
   `kevin-wake-stuffed-anti.trycloudflare.com` to the stable domain
   <https://litgraph-api.xiaoaojianghu.fun> (README, `.env.example`, the copy-paste prompt and
   the integrated reviewer protocol); responses are identical.
@@ -81,7 +91,7 @@ It does not overwrite or restart the original experiments.
   v10 workflow is not substituted for multi.
 * The two Full configurations share an 8.3 MB snapshot containing 7,641
   domain-specific insights/problems. Each verifies its original per-domain
-  hashes. This is not the complete LitGraph paper database. API configurations
+  hashes. This is not the complete InsightPro paper database. API configurations
   do not mount these snapshots.
 * The native runtime's host-specific directory lookup and dependency loading
   were replaced with repository-relative paths and explicit environment
@@ -138,7 +148,7 @@ in earlier mapping files and the source archive name.
 `docs/single_api_copyable_en.md` (originally `docs/single_api_copyable_zh.md`) derives from the
 Single API prompt and preserves its research requirements. It replaces workspace-specific
 client commands with direct HTTP instructions, supplies the current public
-LitGraph endpoint, and makes the domain and output location portable. Its source
+InsightPro endpoint, and makes the domain and output location portable. Its source
 and output hashes are recorded in `provenance/single_api_copyable_en.json`.
 The original experiment prompts and their release hashes are unchanged. The
-public endpoint requires no LitGraph credential but is a temporary tunnel URL.
+public endpoint requires no InsightPro credential but is a temporary tunnel URL.

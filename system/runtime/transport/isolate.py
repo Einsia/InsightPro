@@ -16,7 +16,7 @@ One round's directory (run) on the host:
   run/work/ideas/       -> /work/ideas      read-write: card pool, mail, verdicts
   run/work/out/         -> /work/out        read-write: outputs of naming and similar tasks
   run/homes/<agent>/    -> /home/agent      one per agent
-  ~/.claude/projects/-litgraph-<tag>-<agent>/ -> /home/agent/.claude/projects/-work
+  ~/.claude/projects/-insightpro-<tag>-<agent>/ -> /home/agent/.claude/projects/-work
                                             session jsonl lands on the host, so the frontend, agit and audits find it as usual
   run/gate/<agent>.sock -> /run/gate/egress.sock   (the api_gate.py socket; its log is run/gate/egress.log)
 
@@ -27,10 +27,10 @@ import glob, json, os, re, shutil, sqlite3, subprocess, sys, time
 from collections import defaultdict
 
 H = os.path.expanduser('~')
-ROOT = os.environ.get('LITGRAPH_ROOT', f'{H}/litgraph')
+ROOT = os.environ.get('INSIGHTPRO_ROOT', f'{H}/insightpro')
 HERE = os.path.dirname(os.path.abspath(__file__))
-AI_HOME = (os.path.join(os.path.dirname(os.environ['LITGRAPH_DATA_ROOT']), 'ai-home')
-           if os.environ.get('LITGRAPH_DATA_ROOT') else
+AI_HOME = (os.path.join(os.path.dirname(os.environ['INSIGHTPRO_DATA_ROOT']), 'ai-home')
+           if os.environ.get('INSIGHTPRO_DATA_ROOT') else
            os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), 'ai-home'))
 # The ai-home/bin wrapper scripts source env.sh and change HOME, which makes the bwrap sandbox write to read-only paths.
 # Locate the real binaries directly and bypass the wrapper scripts.
@@ -70,8 +70,8 @@ _CODEX_REAL = os.environ.get('INSIGHTPRO_CODEX_RAW_BIN') or _resolve_codex_real(
 CODEX_DIR = os.path.dirname(_CODEX_REAL)   # directory of the real codex binary; codex-code-mode-host lives next to it
 def _find_py_prefix():
     # An environment variable override takes precedence
-    if os.environ.get('LITGRAPH_PY_PREFIX'):
-        return os.environ['LITGRAPH_PY_PREFIX']
+    if os.environ.get('INSIGHTPRO_PY_PREFIX'):
+        return os.environ['INSIGHTPRO_PY_PREFIX']
     # Cluster side: /opt/aiext
     if os.path.isfile('/opt/aiext/bin/python3.12'):
         return '/opt/aiext'
@@ -88,7 +88,7 @@ PY_PREFIX = _find_py_prefix()       # python3.12 lives here; the system /usr/bin
 PORT = 18888                        # port the forwarding bridge listens on inside the namespace (each namespace has its own loopback)
 TOOLS = ['Bash', 'Read', 'Write', 'Edit', 'Grep', 'Glob']
 WEB_TOOLS = ['WebSearch', 'WebFetch']          # granted only in prediction rounds (the gate must also be started with --allow-web)
-API_ENV = os.path.join(os.environ.get('LITGRAPH_SECRETS_DIR', f'{H}/.config/litgraph'), 'api.env')
+API_ENV = os.path.join(os.environ.get('INSIGHTPRO_SECRETS_DIR', f'{H}/.config/insightpro'), 'api.env')
 DROP_TABLES = ('template_matches', 'versions', 'gdf', 'resolve', 'rounds', 'axes')
 # commands an auditor should eyeball: network access, credential access, direct API calls
 SUSPICIOUS = re.compile(r'\bcurl\b|\bwget\b|\bncat\b|\bnc\s|/dev/tcp|urllib|import requests|requests\.(?:get|post)|'
@@ -126,15 +126,15 @@ def api_env():
     return env
 
 
-SUB2API_ENV = os.path.join(os.environ.get('LITGRAPH_SECRETS_DIR', f'{H}/.config/litgraph'), 'sub2api.env')
+SUB2API_ENV = os.path.join(os.environ.get('INSIGHTPRO_SECRETS_DIR', f'{H}/.config/insightpro'), 'sub2api.env')
 
 
 def sub2api_env():
     """OpenAI-compatible relay (sub2api) used by codex: SUB2API_BASE_URL / SUB2API_API_KEY, optional CODEX_MODEL and SUB2API_PRICE_{IN,CACHED,OUT} ($ per million tokens)."""
     env = {}
-    if not os.environ.get('LITGRAPH_CODEX_ENV_FILE') and os.environ.get('OPENAI_API_KEY'):
+    if not os.environ.get('INSIGHTPRO_CODEX_ENV_FILE') and os.environ.get('OPENAI_API_KEY'):
         return {'SUB2API_BASE_URL': os.environ.get('OPENAI_BASE_URL', 'https://sbtunnel.xiaoaojianghu.fun/v1'), 'SUB2API_API_KEY': os.environ['OPENAI_API_KEY']}
-    path = os.environ.get('LITGRAPH_CODEX_ENV_FILE', SUB2API_ENV)
+    path = os.environ.get('INSIGHTPRO_CODEX_ENV_FILE', SUB2API_ENV)
     if os.path.exists(path):
         if path.endswith('.json'):
             # Load an explicitly selected existing profile directly: never copy
@@ -414,7 +414,7 @@ def prepare(run, db, markers, template_files=()):
     kept, dropped = [], {}
     for w, fp in con.execute('select work_id, fetched_path from works where fetched_path is not null').fetchall():
         # Frozen code can live apart from the existing full-text store.
-        material_root = os.environ.get('LITGRAPH_DATA_ROOT', ROOT)
+        material_root = os.environ.get('INSIGHTPRO_DATA_ROOT', ROOT)
         src = fp if fp.startswith('/') else f'{material_root}/{fp}'
         if os.path.basename(src) != f'{w}.txt' or not os.path.exists(src):
             dropped[w] = 'no matching full text found'
@@ -484,7 +484,7 @@ def preflight(run, markers, prompts=()):
 # ---------------------------------------------------------------- running claude in isolation
 
 def host_projects(tag, agent):
-    return f'{H}/.claude/projects/-litgraph-{tag}-{agent}'
+    return f'{H}/.claude/projects/-insightpro-{tag}-{agent}'
 
 
 def agent_env():
@@ -501,8 +501,8 @@ def agent_env():
            'NO_PROXY': '127.0.0.1,localhost', 'no_proxy': '127.0.0.1,localhost',
            'CLAUDE_CODE_DISABLE_AUTO_MEMORY': '1', 'DISABLE_AUTOUPDATER': '1', 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC': '1',
            'DISABLE_TELEMETRY': '1', 'DISABLE_ERROR_REPORTING': '1',
-           'LITGRAPH_IDEAS': '/work/ideas', 'LITGRAPH_MAIL': '/work/ideas/mail',
-           'LITGRAPH_DB': '/work/lit.db', 'LITGRAPH_TEMPLATES': '/work/templates'}
+           'INSIGHTPRO_IDEAS': '/work/ideas', 'INSIGHTPRO_MAIL': '/work/ideas/mail',
+           'INSIGHTPRO_DB': '/work/lit.db', 'INSIGHTPRO_TEMPLATES': '/work/templates'}
     env.update({k: v for k, v in api_env().items() if k.startswith('CLAUDE_CODE_')})
     return env
 
@@ -672,9 +672,9 @@ def run_codex(run, tag, agent, prompt, thread_id=None, resume=False, model=None,
     os.makedirs(f'{home}/.codex', exist_ok=True)
     model = model or 'gpt-6-astra'
     # A custom provider needs supports_standalone_web_search enabled for web_search="live" to take effect (observed with codex 0.160)
-    native_web = web and os.environ.get('LITGRAPH_CODEX_NATIVE_WEB') == '1'
-    strict_transport = os.environ.get('LITGRAPH_CODEX_REQUIRE_CLEAN_TRANSPORT', '0') == '1'
-    atomic_transport = os.environ.get('LITGRAPH_CODEX_ATOMIC_RESPONSES', '1' if strict_transport else '0') == '1'
+    native_web = web and os.environ.get('INSIGHTPRO_CODEX_NATIVE_WEB') == '1'
+    strict_transport = os.environ.get('INSIGHTPRO_CODEX_REQUIRE_CLEAN_TRANSPORT', '0') == '1'
+    atomic_transport = os.environ.get('INSIGHTPRO_CODEX_ATOMIC_RESPONSES', '1' if strict_transport else '0') == '1'
     transport_options = []
     if atomic_transport:
         from responses_atomic import CLIENT_IDLE_TIMEOUT_MS
@@ -719,7 +719,7 @@ def run_codex(run, tag, agent, prompt, thread_id=None, resume=False, model=None,
             stream.write(data.decode(errors='replace') if isinstance(data, bytes) else data or '')
     with open(evidence + '.transport.json', 'w') as stream:
         json.dump(dict(transport, returncode=returncode), stream, ensure_ascii=False)
-    if ok and os.environ.get('LITGRAPH_CODEX_REQUIRE_CLEAN_TRANSPORT') == '1' and not transport['clean']:
+    if ok and os.environ.get('INSIGHTPRO_CODEX_REQUIRE_CLEAN_TRANSPORT') == '1' and not transport['clean']:
         ok, err = False, 'CLI transport error/reconnect occurred; strict run requires a fresh attempt'
     pin, pcached, pout = codex_price()
     cached = usage.get('cached_input_tokens', 0)

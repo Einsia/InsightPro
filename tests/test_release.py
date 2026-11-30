@@ -29,9 +29,9 @@ class ReleaseTests(unittest.TestCase):
     def test_source_and_snapshot(self):self.command('scripts/check_release.py')
 
     def test_native_system_regressions(self):
-        env=dict(os.environ,LITGRAPH_API_BASE_URL='https://litgraph.invalid',
+        env=dict(os.environ,INSIGHTPRO_API_BASE_URL='https://insightpro.invalid',
                  INSIGHTPRO_CURRENT_SYSTEM=str(ROOT/'system/single-full'),
-                 INSIGHTPRO_CODEX_RAW_BIN='/usr/bin/true',LITGRAPH_PY_PREFIX=sys.base_prefix)
+                 INSIGHTPRO_CODEX_RAW_BIN='/usr/bin/true',INSIGHTPRO_PY_PREFIX=sys.base_prefix)
         self.command('-m','unittest','discover','-s','system/runtime','-p','test_*.py',env=env)
 
     def test_native_baseline_regressions(self):

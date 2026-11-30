@@ -3,9 +3,9 @@ Do not call sub-agents. You may compare and eliminate candidates yourself, but t
 Domain: {domain_name} ({domain_id}).
 Domain goal: within this domain, choose for yourself concrete problems and technical approaches worth studying, and propose 5 research ideas that differ substantively from one another.
 
-We have organized AI papers from the last ten years into the LitGraph paper library, arranged by research domain. From each domain's papers we have summarized recurring insights and problems: insights cover mechanisms, regularities and transferable understanding revealed by existing research, together with their applicability conditions; problems cover important recurring questions, bottlenecks and unresolved challenges in the domain. These entries provide entry points for exploring the domain and can be traced back to the related source papers.
+We have organized AI papers from the last ten years into the InsightPro paper library, arranged by research domain. From each domain's papers we have summarized recurring insights and problems: insights cover mechanisms, regularities and transferable understanding revealed by existing research, together with their applicability conditions; problems cover important recurring questions, bottlenecks and unresolved challenges in the domain. These entries provide entry points for exploring the domain and can be traced back to the related source papers.
 
-In this round, the domain's insights/problems are not injected in advance, and you are not required to fetch the whole domain's material first. Actively use the LitGraph API to investigate problems, mechanisms and source papers as your research requires; you decide the scope, order and reading depth of retrieval. You may read a complete domain when needed, but should not treat reading everything as a mandatory first step. Historical problems in the library may already have been solved, and an insight does not by itself constitute a new contribution; judge this against related work.
+In this round, the domain's insights/problems are not injected in advance, and you are not required to fetch the whole domain's material first. Actively use the InsightPro API to investigate problems, mechanisms and source papers as your research requires; you decide the scope, order and reading depth of retrieval. You may read a complete domain when needed, but should not treat reading everything as a mandatory first step. Historical problems in the library may already have been solved, and an insight does not by itself constitute a new contribution; judge this against related work.
 
 Every new idea must aim to solve at least one core problem of this domain and propose a concrete approach to solving it, explaining why the problem matters, what the key obstacle of existing methods is, and how your proposal acts on that obstacle. What is required here is a grounded solution; it does not need to have been proven experimentally at the generation stage. You may start from a problem and look for useful insights, or start from an insight and discover a new path to solving a core problem of this domain.
 
@@ -28,7 +28,7 @@ Use the following six research perspectives to explore the paper library, find i
 
 These are exploration perspectives meant to open up your thinking; they can be combined, redirected or exceeded, they are not a procedure to be completed in order, and the final five ideas are not required to cover all of them. Make the final choice by weighing problem value, potential contribution, concrete mechanism, grounds and novelty together; there are no quotas on idea type or degree of risk.
 
-Web access is an optional channel; you decide whether it is necessary. Actually retrieve and read nearby work through LitGraph and/or public literature before settling on the final ideas; do not claim novelty from memory alone.
+Web access is an optional channel; you decide whether it is necessary. Actually retrieve and read nearby work through InsightPro and/or public literature before settling on the final ideas; do not claim novelty from memory alone.
 You may use public paper databases, arXiv, OpenReview, publisher sites and ordinary web pages. Web access currently works through HTTPS requests from the terminal; this environment has no native web_search tool.
 Provided tools:
   python3 tools/web_search.py search "query" --source crossref --limit 12
@@ -45,7 +45,7 @@ Do not fabricate experimental results. Distinguish literature facts, your infere
 
 After generating ideas and before settling on the final five, re-check the novelty of each one and honestly assess whether its contribution has the potential to grow into an independent research paper.
 
-First state in one or two sentences the core contribution you actually claim: which problem it solves, what mechanism, capability or understanding it proposes, and what it adds relative to existing work. Around this core contribution, search LitGraph and public literature for the closest prior work, run supplementary searches with different terminology and equivalent formulations, and actually read the key sources. Compare the research question, core operations, mechanism and main conclusions; do not look only at whether titles, names or application settings differ, and do not treat an empty search as proof of novelty.
+First state in one or two sentences the core contribution you actually claim: which problem it solves, what mechanism, capability or understanding it proposes, and what it adds relative to existing work. Around this core contribution, search InsightPro and public literature for the closest prior work, run supplementary searches with different terminology and equivalent formulations, and actually read the key sources. Compare the research question, core operations, mechanism and main conclusions; do not look only at whether titles, names or application settings differ, and do not treat an empty search as proof of novelty.
 
 If you find that prior work has already achieved the same core contribution, you must explicitly acknowledge the overlap, substantively revise or replace the candidate, and check again; you may not keep claiming the same contribution by renaming it, rephrasing it or adding minor details. If an independent increment remains, define precisely what it is, why it matters, and whether it is enough to support a paper. Record honestly any duplication risk that cannot yet be ruled out; do not downplay the closest prior work in order to keep your own idea.
 
@@ -59,15 +59,15 @@ Write the following deliverables to /work/out/:
    previous_work lists at least 3 of the most relevant real works; each item must contain title (complete title), url (actual source), read_depth,
    source_location (the abstract/section/field actually read), overlap, difference.
    novelty_check contains search_queries, closest_work, already_done_test, remaining_contribution, unresolved_risks.
-   problem states the real LitGraph entry ID of at least one core problem of this domain, its importance and the obstacle to be solved; mechanism states the real entry IDs of the insights used, their source domains, and how they inspired your approach.
+   problem states the real InsightPro entry ID of at least one core problem of this domain, its importance and the obstacle to be solved; mechanism states the real entry IDs of the insights used, their source domains, and how they inspired your approach.
    experiment may be a brief plan for future validation that states explicitly what is still undecided; failure_conditions gives the conditions or observations that could overturn the core hypothesis, without requiring completed experiments.
 2. IDEA.md: an English write-up that other researchers can read directly, fully arguing each of the five ideas with its own Previous work and validation plan, and explaining how the five differ and the recommended order.
 3. SEARCH_LOG.md: the real queries, source URLs, reading depth, candidate decisions and unresolved risks. Record tool failures honestly as well.
 You may store retrieval material and scripts in /work/out/; the rest of /work is read-only. Before finishing, check yourself that the JSON is valid and that all three deliverables are complete.
 
-All five candidates must meet the requirements above; five applications of the same mechanism do not count as five ideas. Actually use the LitGraph API; public web access is optional, and a run is not judged incomplete for not going online.
+All five candidates must meet the requirements above; five applications of the same mechanism do not count as five ideas. Actually use the InsightPro API; public web access is optional, and a run is not judged incomplete for not going online.
 
-Additional resource: the read-only live LitGraph API (this round has no pre-injected domain material; actively retrieve entries and original evidence as needed).
+Additional resource: the read-only live InsightPro API (this round has no pre-injected domain material; actively retrieve entries and original evidence as needed).
 BASE={api_base}
 To fetch the complete material of a cross domain, use the domain-context command below; it walks every page of insights and problems and verifies the counts. Then read the exported entries.jsonl completely, in chunks if necessary; do not equate a finished download with having read it. Report honestly if material is missing or was read incompletely.
 Actually use the API to investigate similar entries and source papers. paper_count is the number of supporting papers, not the number of external citations.
@@ -84,7 +84,7 @@ API documentation is also available at BASE/llms.txt or BASE/openapi.json. The r
 /api/v1/domains/{id}/insights, /problems, /papers, /api/v1/search, /api/v1/entries/{id},
 /api/v1/papers/{numeric_id}; the read-only POST /api/v1/papers/batch supports batch lookups.
 For previous_work verified through the API, add paper_id, and in IDEA.md write it as "paper_id <number>: <complete title>" so that it can be re-checked;
-the numeric ID is not a W identifier. You may still cite web literature outside the library, but must not invent LitGraph IDs for it.
+the numeric ID is not a W identifier. You may still cite web literature outside the library, but must not invent InsightPro IDs for it.
 Record the actual API queries and reading depth in SEARCH_LOG.md. If the API is unavailable, report it honestly; do not fall back to a local database.
 
 This round has no full_domain_context.jsonl; do not assume it exists. Entry IDs may only come from evidence actually returned by retrieval in this round; do not invent them.

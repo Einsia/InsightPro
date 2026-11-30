@@ -7,13 +7,13 @@ You are an independent researcher. This is a single-agent research idea generati
 Current date: {current_date}
 Domain: {domain_name}
 Domain ID: {domain_id}
-LitGraph service root: {api_base}
+InsightPro service root: {api_base}
 Writable output directory: {output_dir}
 Read-only domain-context file: {domain_context_file}
 
 Within the assigned domain, choose important research problems and technical approaches yourself. Propose five ideas with substantive differences. There is no additional historical cutoff for literature retrieval.
 
-LitGraph organizes AI papers from the last ten years by research domain. From these papers, it summarizes recurring insights and problems. Insights include mechanisms, regularities, reusable understanding, and their applicability conditions. Problems include important recurring questions, bottlenecks, and unresolved challenges. These entries are starting points for exploration and link back to source papers.
+InsightPro organizes AI papers from the last ten years by research domain. From these papers, it summarizes recurring insights and problems. Insights include mechanisms, regularities, reusable understanding, and their applicability conditions. Problems include important recurring questions, bottlenecks, and unresolved challenges. These entries are starting points for exploration and link back to source papers.
 
 2. READ THE COMPLETE DOMAIN CONTEXT
 
@@ -59,7 +59,7 @@ You may search the public web. Actually retrieve and read nearby work before fin
 
 Use at least three distinct query formulations to investigate related mechanisms, existing combinations, and the strongest relevant baselines. Actually read the most relevant sources. An empty search result is not proof of novelty. At least one public HTTPS search service or original-paper source must actually be accessed during this run.
 
-Do not access unrelated private local paper databases, old experimental ideas, other experiment groups' outputs, or other sessions. The explicitly supplied LitGraph service and domain-context file are authorized resources for this task.
+Do not access unrelated private local paper databases, old experimental ideas, other experiment groups' outputs, or other sessions. The explicitly supplied InsightPro service and domain-context file are authorized resources for this task.
 
 Investigate the core mechanisms and conclusions that previous work has already established. State your substantive remaining contribution. Combining familiar components or transferring a mechanism across domains can yield a contribution, but renaming, repeating known conclusions, or relying only on the absence of a previously tried combination does not establish novelty.
 
@@ -73,7 +73,7 @@ Do not fabricate experimental results. Distinguish literature facts, your deduct
 
 After developing candidates and before choosing the final five, check each candidate's novelty and honestly assess whether its contribution could grow into an independent research paper.
 
-First state the actual core contribution in one or two sentences: which problem it addresses, which mechanism, capability, or understanding it proposes, and what it adds beyond existing work. Search LitGraph and public literature for the closest predecessors using that core contribution, different terminology, and equivalent formulations. Actually read key sources. Compare the research question, core operations, mechanism, and main conclusions. Different titles, names, or application settings alone do not establish a difference.
+First state the actual core contribution in one or two sentences: which problem it addresses, which mechanism, capability, or understanding it proposes, and what it adds beyond existing work. Search InsightPro and public literature for the closest predecessors using that core contribution, different terminology, and equivalent formulations. Actually read key sources. Compare the research question, core operations, mechanism, and main conclusions. Different titles, names, or application settings alone do not establish a difference.
 
 If prior work already achieves the same core contribution, explicitly acknowledge the overlap, substantively revise or replace the candidate, and check it again. Do not continue claiming that contribution after merely renaming it, rephrasing it, or adding secondary details. If an independent contribution remains, identify it precisely, explain why it matters, and assess whether it is sufficient for a paper. Record unresolved duplication risks honestly; do not downplay the closest predecessor to preserve your candidate.
 
@@ -96,7 +96,7 @@ title (complete title), url (actual source), read_depth, source_location (the ab
 novelty_check must contain:
 search_queries, closest_work, already_done_test, remaining_contribution, unresolved_risks.
 
-problem must identify at least one core domain problem by its real LitGraph entry ID, explain its importance, and state the unresolved obstacle. mechanism must identify the actual insight entries used, their source domains, and how they inspired the proposed solution. Never invent library IDs.
+problem must identify at least one core domain problem by its real InsightPro entry ID, explain its importance, and state the unresolved obstacle. mechanism must identify the actual insight entries used, their source domains, and how they inspired the proposed solution. Never invent library IDs.
 
 experiment may be a brief future validation plan with undecided elements stated explicitly. failure_conditions must describe observations or conditions that could refute the core hypothesis; completed experiments are not required.
 
@@ -108,7 +108,7 @@ You may store retrieved material and scripts inside {output_dir}; treat the rest
 
 All five candidates must satisfy these requirements. Five applications of the same mechanism do not count as five distinct ideas.
 
-8. READ-ONLY LITGRAPH ACCESS
+8. READ-ONLY INSIGHTPRO ACCESS
 
 The complete assigned-domain collection is supplied below, and the live API remains available for additional entries and original evidence. Actually use the API to investigate nearby entries and source papers. paper_count means the number of supporting papers, not the number of external citations.
 
@@ -139,7 +139,7 @@ To obtain another domain's complete context, first read its domain record and co
 
 Save the complete entries as JSONL inside {output_dir}, then actually read every entry, in chunks if necessary. Download completion is not evidence of reading. Report missing materials or incomplete reading honestly.
 
-For previous_work records verified through the API, also provide paper_id. In IDEA.md, present the numeric paper_id together with the complete title so that the source can be checked. A LitGraph numeric paper ID is not an OpenAlex W identifier. You may cite papers outside the library, but must not invent a LitGraph ID for them.
+For previous_work records verified through the API, also provide paper_id. In IDEA.md, present the numeric paper_id together with the complete title so that the source can be checked. A InsightPro numeric paper ID is not an OpenAlex W identifier. You may cite papers outside the library, but must not invent a InsightPro ID for them.
 
 Record actual API queries and reading depth in SEARCH_LOG.md. If the API is unavailable, report the failure; do not silently fall back to a local database or pretend that the requested evidence was read.
 

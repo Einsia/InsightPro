@@ -44,7 +44,7 @@ def audit(run):
     library_tool_errors = []
     config = run / 'work/library_api.json'
     library_base = json.loads(config.read_text()).get('base_url') if config.exists() else None
-    library_failure = (re.compile(r'litgraph (?:HTTP (?:429|5\d\d)|unavailable): '
+    library_failure = (re.compile(r'insightpro (?:HTTP (?:429|5\d\d)|unavailable): '
                                   + re.escape(library_base.rstrip('/')) + r'/[^\s"<>]+')
                        if library_base else None)
     sessions, active, completed, aborted, failed = 0, 0, 0, 0, 0

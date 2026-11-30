@@ -1,5 +1,5 @@
 """Model/provider binding for the Astra S11 ONLINE group (2026-11-27): copy of native_ours_qwen_v7 with the same
-namespace (--unshare-net, model + frozen LitGraph via host unix sockets) plus one more socket: an HTTPS CONNECT proxy
+namespace (--unshare-net, model + frozen InsightPro via host unix sockets) plus one more socket: an HTTPS CONNECT proxy
 (/run/gate/web.sock -> 127.0.0.1:3128) whose host side logs every tunnel to <run>/gate/egress.log in the native gate format,
 so the unchanged native validation (public HTTPS access, reading receipts) applies."""
 from contextlib import contextmanager
@@ -18,13 +18,13 @@ def install(E):
  # Qwen4-Max runs Ours with its native 1M window (run_ours.py sets these; GPT runs used 1.05M / 900k); others 262144 / 200000
  window=int(os.environ.get('OURS_CODEX_CONTEXT_WINDOW','262144'));compact=int(os.environ.get('OURS_CODEX_AUTO_COMPACT','200000'))
  I.CODEX_CONFIG='model_context_window = %d\nmodel_auto_compact_token_limit = %d\n'%(window,compact)+old_config
- os.environ.update(LITGRAPH_CODEX_NATIVE_WEB='0',LITGRAPH_CODEX_REQUIRE_CLEAN_TRANSPORT='1',LITGRAPH_CODEX_ATOMIC_RESPONSES='1')
+ os.environ.update(INSIGHTPRO_CODEX_NATIVE_WEB='0',INSIGHTPRO_CODEX_REQUIRE_CLEAN_TRANSPORT='1',INSIGHTPRO_CODEX_ATOMIC_RESPONSES='1')
  E.configure=lambda *a,**kw:None
  def environment():
   return {'HOME':'/home/agent','USER':'agent','LOGNAME':'agent','SHELL':'/usr/bin/bash','PATH':'/usr/bin:/bin','LANG':'C.UTF-8','LC_ALL':'C.UTF-8','TERM':'dumb',
           'NO_PROXY':'127.0.0.1,localhost','no_proxy':'127.0.0.1,localhost','HTTPS_PROXY':'http://127.0.0.1:3128','https_proxy':'http://127.0.0.1:3128','HTTP_PROXY':'http://127.0.0.1:3128','http_proxy':'http://127.0.0.1:3128','IDEAX_OPENALEX_BASE':'http://openalex.relay','IDEAX_EXPECTED_HOST_NETNS':os.readlink('/proc/self/ns/net'),
-          'IDEAX_FROZEN_RAW_CORPUS':'/corpus/corpus.sqlite','LITGRAPH_IDEAS':'/work/ideas',
-          'LITGRAPH_CODEX_NATIVE_WEB':'0','LITGRAPH_CODEX_REQUIRE_CLEAN_TRANSPORT':'1','LITGRAPH_CODEX_ATOMIC_RESPONSES':'1'}
+          'IDEAX_FROZEN_RAW_CORPUS':'/corpus/corpus.sqlite','INSIGHTPRO_IDEAS':'/work/ideas',
+          'INSIGHTPRO_CODEX_NATIVE_WEB':'0','INSIGHTPRO_CODEX_REQUIRE_CLEAN_TRANSPORT':'1','INSIGHTPRO_CODEX_ATOMIC_RESPONSES':'1'}
  I.agent_env=environment
  I.codex_price=lambda:(0.,0.,0.)
  @contextmanager

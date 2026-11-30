@@ -134,7 +134,7 @@ def build(snapshot, output, domains_path):
                 'work_earliest': work['earliest'], 'local_extraction_only': True, 'extraction_completeness_manually_verified': False,
                 'acquired_at': None, 'frozen_at': at}
         db.execute('UPDATE papers SET full_text=?,full_text_sha256=?,fulltext_provenance=? WHERE paper_id=?', (text,digest,dump(prov),ident))
-        aliases = [(path.stem.lower(),ident,'litgraph_work')]
+        aliases = [(path.stem.lower(),ident,'insightpro_work')]
         for kind,val in id_map[path.stem]:
             if kind in ('arxiv','doi','url'):
                 aliases.append((val.lower().rstrip('/'),ident,kind))

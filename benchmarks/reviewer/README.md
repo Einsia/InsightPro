@@ -7,7 +7,7 @@ Generation Novelty is scored independently per proposal (single-card input, with
 The C/I/S evidence for the paper scores comes from the offline raw-paper-library protocol offline-common-raw-evidence-v1
 ([`offline_evidence.py`](../../system/baselines/snapshot/phases/offline-20261117/scoring/offline_evidence.py)):
 it retrieves from a common frozen raw-paper library by the proposal's problem and mechanism, marks each paper as full text / abstract / metadata, and contains no condensed InsightPro insight/problem entries.
-The LitGraph entry evidence acquisition in this directory's `vendor/evaluate.py` is a portable entry point and was not used to produce the paper scores. The web-evidence version is in [`web_evidence_v1/`](web_evidence_v1/README.md).
+The InsightPro entry evidence acquisition in this directory's `vendor/evaluate.py` is a portable entry point and was not used to produce the paper scores. The web-evidence version is in [`web_evidence_v1/`](web_evidence_v1/README.md).
 
 Use `python benchmarks/evaluate.py generation cis prepare/check/run/report …`,
 or the original `pipeline.py` entry point. For the full four-dimension definitions and the merged dual-judge report, see the [Generation notes](../generation/README.md).

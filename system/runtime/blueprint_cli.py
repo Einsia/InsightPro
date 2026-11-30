@@ -45,7 +45,7 @@ def main():
                 if not valid:raise ValueError('Incomplete Blueprint '+item['id'])
                 dest=a.out/domain/'deliveries'/f"idea-{item['rank']:02}"
                 rows.append({'system':SYSTEM.name+'-blueprint','task_id':domain,'domain':task['name'],
-                    'domain_ids':task['litgraph_domain_ids'],'idea_id':item['id'],'selector_top1':item['selector_top1'],
+                    'domain_ids':task['insightpro_domain_ids'],'idea_id':item['id'],'selector_top1':item['selector_top1'],
                     'task_context':'Generate research ideas in '+task['name'],
                     'idea_text':(dest/'RESEARCH_BLUEPRINT.md').read_text(),
                     'provided_reference_texts':[]})

@@ -8,7 +8,7 @@ source=ROOT.parents[1]/'adapters/researchagent.py'
 tree=ast.parse(source.read_text());queries=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(x,ast.Name) and x.id=='QUERIES' for x in n.targets))
 c=Corpus(ROOT/'inputs/corpus/corpus.sqlite');rows=[]
 for d in domains:
-    ids=[v['id'] for v in d.get('litgraph_support',{}).get('subdomains',[])] or [d['id']]
+    ids=[v['id'] for v in d.get('insightpro_support',{}).get('subdomains',[])] or [d['id']]
     placeholders=','.join('?' for _ in ids)
     papers=c.db.execute('SELECT DISTINCT p.paper_id,length(p.abstract)>0,p.full_text IS NOT NULL,p.has_insights,p.same_source_fulltext FROM domain_papers d JOIN papers p USING(paper_id) WHERE d.domain_id IN ('+placeholders+')',ids).fetchall()
     count=len(papers);abstracts=sum(x[1] for x in papers);full=sum(x[2] for x in papers);cards=sum(x[3] for x in papers);strict=sum(x[4] for x in papers)

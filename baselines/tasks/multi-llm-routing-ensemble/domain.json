@@ -13,7 +13,7 @@
   "selection_class": "recon_native_reviewed",
   "decision": "retain",
   "coverage_note": "材料偏少，结论需额外核验",
-  "litgraph_support": {
+  "insightpro_support": {
     "subdomains": [
       {
         "id": "multi-llm-routing-ensemble",
@@ -30,7 +30,7 @@
       "papers": 214,
       "source_cards": 214
     },
-    "aggregation_note": "单个当前 LitGraph 原生领域；未人工合并，未截断正文。"
+    "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
   },
   "source_export_sha256": "83afc7c0d059bdf6934a04a973cbb1852561800fe9bc6f0a9fb91c61f4cbc62b"
 }

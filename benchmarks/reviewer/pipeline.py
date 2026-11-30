@@ -20,7 +20,7 @@ import sys
 import time
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent.parent/'system/single-full/litgraph/tools'), str(HERE.parent/'shared')]
+sys.path[:0] = [str(HERE.parent.parent/'system/single-full/insightpro/tools'), str(HERE.parent/'shared')]
 BENCH = HERE.parent
 VERSION = 'three-axis-v1-ni-priority'
 MODELS = {'astra': 'gpt-6-astra', 'opus': 'claude-opus-5-5'}
@@ -83,7 +83,7 @@ def prepare(out, source=None, from_evaluation=None):
             if key in seen: raise ValueError('Duplicate idea identity: ' + str(key))
             seen.add(key); ident = 'idea_' + e.digest(key)[:20]
             domain = row['task_id']; known = domain_map.get(domain, {})
-            domain_ids = row.get('domain_ids') or [d['id'] for d in known.get('litgraph_support', {}).get('subdomains', [])]
+            domain_ids = row.get('domain_ids') or [d['id'] for d in known.get('insightpro_support', {}).get('subdomains', [])]
             if not domain_ids: raise ValueError('Supply real domain_ids for domain ' + domain)
             if not isinstance(row['idea_text'], str) or not row['idea_text'].strip(): raise ValueError('Empty idea_text')
             packet = {k: row[k] for k in ('idea_text', 'task_context', 'knowledge_cutoff') if k in row}
@@ -111,7 +111,7 @@ def prepare(out, source=None, from_evaluation=None):
         weights={'N': .4, 'I': .4, 'S': .2}, models=MODELS, effort='xhigh', repetitions=1,
         expected_reviews=len(items)*2, expected_ideas=len(items), expected_domains=len({i['domain'] for i in items}),
         aggregation_policy=POLICY,
-        litgraph_base_url=os.environ.get('LITGRAPH_API_BASE_URL', ''),
+        insightpro_base_url=os.environ.get('INSIGHTPRO_API_BASE_URL', ''),
         evidence_policy='independent_astra_acquisition_then_same_frozen_packet_for_both_reviews',
         source_files=provenance, items=items, zero_outcomes=zeros, implementation=implementation(),
         prompts={p: sha(out / p) for p in ('reviewer_prompt.md', 'score_prompt.md', 'planner_prompt.md', 'selector_prompt.md')}))

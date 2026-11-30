@@ -23,7 +23,7 @@ Successful responses contain `ok: true`, `corpus_id`, `offline: true`, `network_
 
 Unknown identifiers and unavailable full text return structured errors with `ok: false` and never trigger network or synthetic evidence. CLI errors exit 2. An identifier matching multiple original rows returns `ambiguous_identifier` with exact IDs. Identifiers accept original paper IDs, `paper:ID`, existing mapped work IDs, arXiv IDs/versioned abs/pdf/html URLs, and recorded DOI/source-URL aliases. Unrecorded external pages remain unavailable.
 
-HTTP errors return 400 for invalid requests/unavailable required text and 404 for missing papers/endpoints. Compressed `entries`, candidate endpoints, `view=insights`, and legacy `/papers/batch` are unavailable. This is a raw evidence API, **not** an emulation of the old compressed LitGraph schema. The scoring collector must explicitly adapt to `/search` and `/read`.
+HTTP errors return 400 for invalid requests/unavailable required text and 404 for missing papers/endpoints. Compressed `entries`, candidate endpoints, `view=insights`, and legacy `/papers/batch` are unavailable. This is a raw evidence API, **not** an emulation of the old compressed InsightPro schema. The scoring collector must explicitly adapt to `/search` and `/read`.
 
 ## Scopes and representations
 

@@ -20,7 +20,7 @@ Reuse the existing previous work, reading summaries, source locations and novelt
 
 Keep the real source identifiers and the actual reading depth; summaries in the API and structured paper cards are not the full text. A new construction may be put forward as a grounded hypothesis; you are not required to find prior work that already did each new design. Grounds or arguments added during writing must be labelled, and ideation records missing from earlier stages must not be fabricated after the fact.
 
-## Available LitGraph API
+## Available InsightPro API
 
 Current service root: `{api_base}`. The service is public and read-only and needs no API key; if a newer `library_api.json.base_url` is provided at run time, use the address configured for this round.
 
@@ -35,11 +35,11 @@ All paths below are relative to the service root; prefer querying by IDs already
 | Confirm a few existing papers at once | `POST /api/v1/papers/batch`, JSON request body `{"ids":[59383,60062]}`; this POST only reads data, and the IDs should be replaced by those actually cited in this round |
 | Search by specific keywords when an entry ID is missing | `GET /api/v1/search?q=<URL-encoded keywords>&kind=insight&mode=all&limit=5`; use `kind=problem` for problems |
 
-If this round provides `tools/library_client.py`, you may use `show <entry_id>`, `paper <paper_id>`, `batch <paper_id> ...` or `search "keywords" --kind insight --limit 5`. On aws01, run the client with the configured `$LITGRAPH_PYTHON`, e.g. `"$LITGRAPH_PYTHON" tools/library_client.py show <entry_id>`; you may also call the endpoints above directly over HTTPS.
+If this round provides `tools/library_client.py`, you may use `show <entry_id>`, `paper <paper_id>`, `batch <paper_id> ...` or `search "keywords" --kind insight --limit 5`. On aws01, run the client with the configured `$INSIGHTPRO_PYTHON`, e.g. `"$INSIGHTPRO_PYTHON" tools/library_client.py show <entry_id>`; you may also call the endpoints above directly over HTTPS.
 
 Read `data` from a successful response; for batch lookups check `missing_ids`. Numeric paper IDs and problem/insight entry IDs are not interchangeable. Record only the queries actually added at this stage and their purpose. The domain-exploration workflow in the API documentation is meant for the ideation stage; at this writing stage, use the API according to the light-confirmation principle above, and do not issue extra queries just for the sake of calling the API. If the interface is temporarily unavailable, continue writing from the earlier material and note the affected items pending confirmation.
 
-The API is provided only to experiment groups that are allowed LitGraph in this round; web-only groups continue to use their original material and tools.
+The API is provided only to experiment groups that are allowed InsightPro in this round; web-only groups continue to use their original material and tools.
 
 ## Contents of the Research Blueprint
 
@@ -58,7 +58,7 @@ This section is the core of the blueprint. Based on the research record, write a
 5. **How does it lead to the concrete design?** Map the key insights item by item onto concrete operations, representations, objectives or decision rules in the method, and explain why these designs may remove the bottleneck. Where existing understanding does not uniquely determine a design, distinguish constraints supported by evidence from design choices proposed by the author.
 6. **What new claim follows?** State the capability or understanding expected to be added, the substantive increment over prior work, and which observations would support or refute this argument. Existing grounds supporting the exploration do not mean that the new proposal has been proven effective.
 
-The main line should let the reader see clearly: **core problem → obstacle revealed by prior work → borrowable insight → connection and adaptation hypotheses → concrete design → new predictions or contribution.** Several sources may jointly support one design, and one insight may inspire several steps; do not fabricate one-to-one correspondences to satisfy a fixed form. Experiment groups that are not given LitGraph material should use the problems, observations and literature grounds actually available to them, and must not invent entry IDs or borrow other groups' material.
+The main line should let the reader see clearly: **core problem → obstacle revealed by prior work → borrowable insight → connection and adaptation hypotheses → concrete design → new predictions or contribution.** Several sources may jointly support one design, and one insight may inspire several steps; do not fabricate one-to-one correspondences to satisfy a fixed form. Experiment groups that are not given InsightPro material should use the problems, observations and literature grounds actually available to them, and must not invent entry IDs or borrow other groups' material.
 
 ### 3. Problem definition
 
@@ -114,4 +114,4 @@ The Research Blueprint is written as coherent English prose, using tables, formu
 
 Before submitting, check: whether a reader can explain why this idea was proposed from these problems and insights; whether every core design has an explicit motivation, grounds or hypothesis to be tested; whether the core operations still have gaps that only the reader could invent; whether new designs have been mistakenly written as facts; whether the validation targets the real core claim; whether the citations support the corresponding descriptions; and whether the original card's mechanism and contribution are preserved. Unresolved key issues should be exposed explicitly, not covered up with fluent text.
 
-Knowledge channels for this group: the complete material of this domain is provided as full_domain_context.jsonl in the evidence directory; the LitGraph API and the public web may be used; keep to the complete-material condition.
+Knowledge channels for this group: the complete material of this domain is provided as full_domain_context.jsonl in the evidence directory; the InsightPro API and the public web may be used; keep to the complete-material condition.

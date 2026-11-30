@@ -121,7 +121,7 @@ def worker(root, ident):
             resolve(src['path'])
             if not all(isinstance(src.get(k),str) and src[k].strip() for k in ('reading_depth','used_for')):raise ValueError('Source reading depth and use required')
         if SECRET.search(json.dumps(value,ensure_ascii=False)):raise ValueError('Credential-like content rejected')
-    prompt=(SYSTEM/'prompts/blueprint.md').read_text().replace('{api_base}',os.environ['LITGRAPH_API_BASE_URL'])+'''
+    prompt=(SYSTEM/'prompts/blueprint.md').read_text().replace('{api_base}',os.environ['INSIGHTPRO_API_BASE_URL'])+'''
 
 Concrete inputs for this round: /work/original_idea.json is the selected original card and must not be modified; /work/research_record.json is an explicit evidence index extracted from the real outputs of earlier stages. The complete source directory is /work/evidence/index.json and the search log is /work/evidence/SEARCH_LOG.md; read these read-only files as needed, without rereading everything.
 No unsaved thinking process of the original author is available here; any argumentative bridge that was not recorded historically must be labelled as a writing-stage addition.

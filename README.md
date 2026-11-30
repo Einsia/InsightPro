@@ -1,15 +1,15 @@
 # InsightPro
 
-Paper: *InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research* · Homepage: <https://lab.einsia.ai/insightpro> · Dataset: [Einsia/LitGraph](https://huggingface.co/datasets/Einsia/LitGraph) · LitGraph API: <https://litgraph-api.xiaoaojianghu.fun> · Demo: <https://insightpro-demo.einsia.ai>
+Paper: *InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research* · Homepage: <https://lab.einsia.ai/insightpro> · Dataset: [Einsia/InsightPro](https://huggingface.co/datasets/Einsia/InsightPro) · InsightPro API: <https://litgraph-api.xiaoaojianghu.fun> · Demo: <https://insightpro-demo.einsia.ai>
 
-Research-idea generation on top of LitGraph, plus the evaluation code. This repository contains **Single Full / Single API, Multi Full / Multi API, IdeaScientist and CoI**: the prompts, the 38 domain tasks, the generation workflow, the Research Blueprint writing stage, and the three benchmarks **Generation, Reconstruction and IS**, each reported separately for the GPT and the Claude judge.
+Research-idea generation on top of InsightPro, plus the evaluation code. This repository contains **Single Full / Single API, Multi Full / Multi API, IdeaScientist and CoI**: the prompts, the 38 domain tasks, the generation workflow, the Research Blueprint writing stage, and the three benchmarks **Generation, Reconstruction and IS**, each reported separately for the GPT and the Claude judge.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `system/single-full/` | One independent researcher; full domain insights/problems + LitGraph API + web |
-| `system/single-api/` | One independent researcher; retrieves from LitGraph on its own, web optional, no domain material pre-loaded |
+| `system/single-full/` | One independent researcher; full domain insights/problems + InsightPro API + web |
+| `system/single-api/` | One independent researcher; retrieves from InsightPro on its own, web optional, no domain material pre-loaded |
 | `system/multi-full/` | Six Full authors with five candidates each; discussion → one revision round → independent Top5 selection |
 | `system/multi-api/` | The same collaboration workflow with API-access authors |
 | `system/runtime/` | Shared native execution, stage checks, retries, source verification and Blueprint writing |
@@ -27,13 +27,13 @@ Research-idea generation on top of LitGraph, plus the evaluation code. This repo
 
 In Multi, discussion and revision form a single round. Top1 is the selector's first choice recorded before any external judging; it is never re-picked from judge scores. Every system delivers five complete Idea Cards per domain; the Blueprint stage can be run afterwards.
 
-**Language.** The prompts and judge rubrics were written and run in Chinese; on 2026-11-29 they were translated into English in place (the Chinese originals are in the git history up to commit `c5351db`). The LitGraph domain material (insights and problems), the domain task texts and the Reconstruction answers are data and remain in Chinese, as used in the experiments.
+**Language.** The prompts and judge rubrics were written and run in Chinese; on 2026-11-29 they were translated into English in place (the Chinese originals are in the git history up to commit `c5351db`). The InsightPro domain material (insights and problems), the domain task texts and the Reconstruction answers are data and remain in Chinese, as used in the experiments.
 
 ## Copy-paste prompt
 
-The [Single API prompt](docs/single_api_copyable_en.md) already contains the public LitGraph address. Change the "domain" line and hand it to any agent that can make HTTP requests; no database download or repository script is needed. It retrieves domain material on demand and keeps the six research perspectives, the prior-work check and the requirement to deliver five complete ideas.
+The [Single API prompt](docs/single_api_copyable_en.md) already contains the public InsightPro address. Change the "domain" line and hand it to any agent that can make HTTP requests; no database download or repository script is needed. It retrieves domain material on demand and keeps the six research perspectives, the prior-work check and the requirement to deliver five complete ideas.
 
-Public read-only LitGraph API: <https://litgraph-api.xiaoaojianghu.fun> (service root, without `/api/v1`), no LitGraph API key required. The [API description](https://litgraph-api.xiaoaojianghu.fun/llms.txt) can be given to an agent directly, and the full specification is at [`/openapi.json`](https://litgraph-api.xiaoaojianghu.fun/openapi.json). List endpoints return at most 100 rows per page; follow `page.next_after` to page through. Model calls come from your own agent environment.
+Public read-only InsightPro API: <https://litgraph-api.xiaoaojianghu.fun> (service root, without `/api/v1`), no InsightPro API key required. The [API description](https://litgraph-api.xiaoaojianghu.fun/llms.txt) can be given to an agent directly, and the full specification is at [`/openapi.json`](https://litgraph-api.xiaoaojianghu.fun/openapi.json). List endpoints return at most 100 rows per page; follow `page.next_after` to page through. Model calls come from your own agent environment.
 
 The copy-paste version only adapts direct HTTP calls, the domain field and the output directory; the prompt used in the experiments is `system/single-api/prompts/generation.md`. The Full version with pre-loaded domain material is the [Full prompt](docs/single_full_copyable_en.txt); Full still needs the complete material of the chosen domain.
 
@@ -64,7 +64,7 @@ source .env
 set +a
 ```
 
-The Full domain snapshots ship with the code; reading linked papers and cross-domain material at run time still needs a working LitGraph API. API workspaces never receive the Full material. The complete LitGraph paper library, the Svalbard database, historical run logs and personal credentials are not in this repository.
+The Full domain snapshots ship with the code; reading linked papers and cross-domain material at run time still needs a working InsightPro API. API workspaces never receive the Full material. The complete InsightPro paper library, the Svalbard database, historical run logs and personal credentials are not in this repository.
 
 ## Generation models
 

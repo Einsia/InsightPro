@@ -147,7 +147,7 @@ def export(out, dest):
         for i,idea in enumerate(items,1):
             cards.append(dict(task_id=domain,domain=task['name'],idea_id=f'{domain}-{i:02d}',
                 system=m['version'],idea_text=json.dumps({k:v for k,v in idea.items() if k not in ('author','id')},ensure_ascii=False,indent=2),
-                domain_ids=task['litgraph_domain_ids'],
+                domain_ids=task['insightpro_domain_ids'],
                 selector_top1=(read(root/'selector_top1.json')['original_rank']==i) if m['kind']=='single' else i==1))
         sources[str(root/'evaluation_source.json')]=sha(root/'evaluation_source.json')
     freeze(dest,cards);freeze(dest.with_suffix('.provenance.json'),dict(sources=sources,benchmark=m['benchmark']))

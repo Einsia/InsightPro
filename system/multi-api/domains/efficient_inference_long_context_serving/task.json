@@ -6,14 +6,14 @@
   "agent": "multi",
   "information": "api",
   "prompt_version": "pre-tuning-novelty-self-review-v4",
-  "litgraph_domain_ids": [
+  "insightpro_domain_ids": [
     "efficient-long-context-attention",
     "neural-quantization",
     "efficient-model-compression",
     "llm-serving"
   ],
   "full_initial_context": false,
-  "litgraph_api": true,
+  "insightpro_api": true,
   "public_web_allowed": true,
   "generation_enabled": true,
   "status": "prepared"

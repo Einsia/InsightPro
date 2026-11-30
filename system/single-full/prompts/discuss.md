@@ -9,4 +9,4 @@ In this round, write only /work/out/debate/DISCUSSION.json as the deliverable, w
 {{"author":"{author}","peer_notes":[{{"peer":"author-02","card_ids":["c-006"],"assessment":"concrete comments citing the card_id and specific claims in the card; if there is a counterexample, state its conditions and reasoning","suggestion":"suggestion to retain/clarify/revise; do not force changes when unnecessary"}}]}}
 peer_notes must cover the other 5 authors, and each entry's card_ids may only belong to the corresponding peer. Do not start sub-agents. Stop once written and wait for all discussions to be collected.
 
-Knowledge channels for this group: the complete material of this domain is provided at /work/full_domain_context.jsonl; the LitGraph API and the public web may be used; keep to the complete-material condition.
+Knowledge channels for this group: the complete material of this domain is provided at /work/full_domain_context.jsonl; the InsightPro API and the public web may be used; keep to the complete-material condition.

@@ -53,7 +53,7 @@ def main():
             task=json.loads((ROOT/'system/single-api/domains'/d/'task.json').read_text())
             for c in cards:
                 rows.append({'system':a.method,'task_id':d,'idea_id':c['card_id'],'domain':task['name'],
-                     'domain_ids':task['litgraph_domain_ids'],'idea_text':c['idea_card_md'],
+                     'domain_ids':task['insightpro_domain_ids'],'idea_text':c['idea_card_md'],
                      'task_context':(out/'inputs'/d/'task-one.md').read_text(),
                      'provided_reference_texts':c.get('source_refs',[])})
                 original=json.loads(Path(c['native_artifact']).read_text())

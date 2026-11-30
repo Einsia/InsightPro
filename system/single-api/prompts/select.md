@@ -8,4 +8,4 @@ Write only /work/out/TOP5.json: {{"top5":[{{"rank":1,"card":"c-001","reason":"co
 5 distinct active card IDs, with rank strictly 1 to 5. rank=1 must be the single best idea that you select independently before any external scoring, hereafter called the selector Top1; make this choice directly, and explain in that item's reason why it is the best candidate.
 The external Astra and Opus judges will both evaluate this same Top1; the choice will not be changed later based on judge scores. Order the other four by your recommendation. Do not start sub-agents. Stop when done.
 
-Knowledge channels for this group: this round has no pre-injected complete domain material. Use the LitGraph API as needed; the public web is optional; reading the whole domain is not required, and other experiment groups' material must not be read.
+Knowledge channels for this group: this round has no pre-injected complete domain material. Use the InsightPro API as needed; the public web is optional; reading the whole domain is not required, and other experiment groups' material must not be read.

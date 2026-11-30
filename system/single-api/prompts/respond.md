@@ -12,4 +12,4 @@ retain must supply content identical to the original idea; revise must supply th
 Do not overwrite the original generation files in /work/out or the DISCUSSION.json you have already submitted; put outputs and new retrieval evidence only in /work/out/debate.
 Do not invent sources or experiments; you may use the existing retrieval tools on your own. Do not start sub-agents.
 
-Knowledge channels for this group: this round has no pre-injected complete domain material. Use the LitGraph API as needed; the public web is optional; reading the whole domain is not required, and other experiment groups' material must not be read.
+Knowledge channels for this group: this round has no pre-injected complete domain material. Use the InsightPro API as needed; the public web is optional; reading the whole domain is not required, and other experiment groups' material must not be read.

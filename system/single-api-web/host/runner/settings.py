@@ -20,5 +20,5 @@ def read(p):return json.loads(Path(p).read_text())
 def save(p,v):
  p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_name(p.name+'.'+uuid.uuid4().hex+'.tmp');tmp.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n');os.replace(tmp,p)
 def source_files(system):
- folders=['runtime','prompts']+(['tools'] if system==S11 else ['litgraph/tools','ideax/scripts'])
+ folders=['runtime','prompts']+(['tools'] if system==S11 else ['insightpro/tools','ideax/scripts'])
  return {str(p):sha(p) for folder in folders for p in (system/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix in ('.py','.md','.sh')}

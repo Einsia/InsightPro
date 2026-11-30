@@ -11,7 +11,7 @@ Rendering code: `founder_recon/prompts_v2.py`. Preview command: `python3 -m foun
 | Slot | Rule |
 | --- | --- |
 | `{today}` / `{cutoff}` | The day before the cutoff / the cutoff date (exclusive) |
-| `{domain_name}` / `{domain_id}` | The litgraph domain name and domain ID |
+| `{domain_name}` / `{domain_id}` | The insightpro domain name and domain ID |
 | `{k}` | The number of ideas the system natively delivers in one run: 10 for InsightPro-API, plain text, and the InsightPro ablation; 1 for IdeaScientist and CoI |
 | `{if_multi:…}` / `{if_single:…}` | One of the two is chosen depending on whether k is greater than 1. For k>1 the plural wording is used, plus "ranked by likelihood, substantively different from one another" |
 

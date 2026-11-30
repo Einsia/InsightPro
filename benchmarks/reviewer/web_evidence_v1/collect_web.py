@@ -1,7 +1,7 @@
 """web-evidence-v1 (2026-11-29): the offline raw-corpus CIS evidence step plus public-literature (arXiv/OpenAlex) candidates.
 
 Requested by the Astra idea-quality session for the user ("you can score A+B with Astra, using our new web prompt"), spec in
-/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/SPEC.md. That spec patches the LitGraph PLANNER /
+/home/liuhanzuo/paper-preview/idea-samples/opus_offline/judge_prompts/web_v1/SPEC.md. That spec patches the InsightPro PLANNER /
 SELECTOR in vendor/evaluate.py, but the Astra S11 CIS jobs actually use scoring/offline_evidence.py (protocol
 offline-common-raw-evidence-v1: frozen raw-paper corpus, queries {q, purpose}, paper_ids as strings). So this module keeps that
 protocol's library part unchanged and adds only the web part of the spec on top of it:
