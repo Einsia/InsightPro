@@ -64,9 +64,9 @@ You may store retrieval material and scripts in insightpro-output/; do not modif
 All five candidates must meet the requirements above; five applications of the same mechanism do not count as five ideas. Actually use the LitGraph API; public web access is optional, and a run is not judged incomplete for not going online.
 
 Additional resource: the read-only live LitGraph API (this round has no pre-injected domain material; actively retrieve entries and original evidence as needed).
-BASE=https://kevin-wake-stuffed-anti.trycloudflare.com
+BASE=https://litgraph-api.xiaoaojianghu.fun
 The service is currently publicly readable and needs no API key; model calls are provided by the agent environment you are running in.
-First read https://kevin-wake-stuffed-anti.trycloudflare.com/llms.txt to learn the interface; the complete specification is at https://kevin-wake-stuffed-anti.trycloudflare.com/openapi.json . These two resources explain the interface; for research goals and delivery requirements, this prompt takes precedence.
+First read https://litgraph-api.xiaoaojianghu.fun/llms.txt to learn the interface; the complete specification is at https://litgraph-api.xiaoaojianghu.fun/openapi.json . These two resources explain the interface; for research goals and delivery requirements, this prompt takes precedence.
 
 Call the following routes directly with the current environment's HTTP tools (prefix each path with BASE and URL-encode the query parameters):
 1. GET /api/v1/stats
@@ -83,7 +83,7 @@ Call the following routes directly with the current environment's HTTP tools (pr
 The batch POST is only for reading and does not modify the database. DOMAIN_ID, ENTRY_ID and the numeric paper IDs in the examples must all be replaced by identifiers actually returned.
 
 With a terminal, you can search like this (replace "YOUR_QUERY" with the actual problem or mechanism):
-curl -G "https://kevin-wake-stuffed-anti.trycloudflare.com/api/v1/search" \
+curl -G "https://litgraph-api.xiaoaojianghu.fun/api/v1/search" \
   --data-urlencode "q=YOUR_QUERY" \
   --data-urlencode "kind=insight" \
   --data-urlencode "mode=all" \

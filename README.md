@@ -1,6 +1,6 @@
 # InsightPro
 
-Paper: *InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research* · Homepage: <https://lab.einsia.ai/insightpro> · Dataset: [Einsia/LitGraph](https://huggingface.co/datasets/Einsia/LitGraph) · Demo: <https://litgraph-api.xiaoaojianghu.fun>
+Paper: *InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research* · Homepage: <https://lab.einsia.ai/insightpro> · Dataset: [Einsia/LitGraph](https://huggingface.co/datasets/Einsia/LitGraph) · LitGraph API: <https://litgraph-api.xiaoaojianghu.fun> · Demo: <https://litgraph-api.xiaoaojianghu.fun>
 
 Research-idea generation on top of LitGraph, plus the evaluation code. This repository contains **Single Full / Single API, Multi Full / Multi API, IdeaScientist and CoI**: the prompts, the 38 domain tasks, the generation workflow, the Research Blueprint writing stage, and the three benchmarks **Generation, Reconstruction and IS**, each reported separately for the GPT and the Claude judge.
 
@@ -33,7 +33,7 @@ In Multi, discussion and revision form a single round. Top1 is the selector's fi
 
 The [Single API prompt](docs/single_api_copyable_en.md) already contains the public LitGraph address. Change the "domain" line and hand it to any agent that can make HTTP requests; no database download or repository script is needed. It retrieves domain material on demand and keeps the six research perspectives, the prior-work check and the requirement to deliver five complete ideas.
 
-Public read-only LitGraph endpoint: <https://kevin-wake-stuffed-anti.trycloudflare.com>, no LitGraph API key required. The [API description](https://kevin-wake-stuffed-anti.trycloudflare.com/llms.txt) can be given to an agent directly. The endpoint was verified on 2026-11-12; it is a temporary tunnel domain and may change. Model calls come from your own agent environment.
+Public read-only LitGraph API: <https://litgraph-api.xiaoaojianghu.fun> (service root, without `/api/v1`), no LitGraph API key required. The [API description](https://litgraph-api.xiaoaojianghu.fun/llms.txt) can be given to an agent directly, and the full specification is at [`/openapi.json`](https://litgraph-api.xiaoaojianghu.fun/openapi.json). List endpoints return at most 100 rows per page; follow `page.next_after` to page through. Model calls come from your own agent environment.
 
 The copy-paste version only adapts direct HTTP calls, the domain field and the output directory; the prompt used in the experiments is `system/single-api/prompts/generation.md`. The Full version with pre-loaded domain material is the [Full prompt](docs/single_full_copyable_en.txt); Full still needs the complete material of the chosen domain.
 

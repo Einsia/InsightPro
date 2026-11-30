@@ -60,7 +60,7 @@ Do not deduct points for lacking experimental results, a budget, pseudocode or a
 
 ## Tool Notes
 
-The litgraph_api_base_url provided in this round takes priority; the currently verified service root address is https://kevin-wake-stuffed-anti.trycloudflare.com . Make read-only queries only; do not modify the database.
+The litgraph_api_base_url provided in this round takes priority; the currently verified service root address is https://litgraph-api.xiaoaojianghu.fun . Make read-only queries only; do not modify the database.
 
 |Purpose|Interface|
 |---|---|
