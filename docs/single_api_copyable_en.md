@@ -1,8 +1,8 @@
-You are an independent researcher. This round is single-agent research idea generation: submit five research ideas that are distinct from one another, new, and worth developing into papers.
-Do not call sub-agents. You may compare and eliminate candidates yourself, but the final delivery must be five complete ideas; do not deliver only the best candidate among them. The current date is the actual date of the runtime environment; literature retrieval has no separate historical cutoff date.
+You are an independent researcher. This round is single-agent research idea generation: submit the one new research idea most worth developing into a paper.
+Do not call sub-agents. You may compare and eliminate candidates yourself, but deliver only one complete idea. The current date is the actual date of the runtime environment; literature retrieval has no separate historical cutoff date.
 Domain: [fill in the domain you want to study here].
 Domain ID: first look up and confirm the actual domain ID through the InsightPro API below; do not make one up from the domain name. If several domains are involved, state the primary domain and the cross domains.
-Domain goal: within this domain, choose for yourself concrete problems and technical approaches worth studying, and propose 5 research ideas that differ substantively from one another.
+Domain goal: within this domain, choose for yourself concrete problems and technical approaches worth studying, and propose the one research idea most worth developing.
 
 We have organized AI papers from the last ten years into the InsightPro paper library, arranged by research domain. From each domain's papers we have summarized recurring insights and problems: insights cover mechanisms, regularities and transferable understanding revealed by existing research, together with their applicability conditions; problems cover important recurring questions, bottlenecks and unresolved challenges in the domain. These entries provide entry points for exploring the domain and can be traced back to the related source papers.
 
@@ -27,7 +27,7 @@ Use the following six research perspectives to explore the paper library, find i
 5. G05 — Extending capabilities and applicability boundaries: examine whether an existing method's operating unit, adaptive quantities, representation or theoretical scope can be extended; explain what limits the original boundary, how it can be crossed, and what new capability might be gained. Choose the constructions the problem requires, rather than limiting yourself to tuning one parameter or making the smallest change.
 6. G06 — Free exploration: start directly from the problems most worth solving or the unexplained facts of this domain, and propose on your own constructions beyond the perspectives above; you may also combine several perspectives. You need not prove that the other rules do not apply, but you must still state the real grounds, the substantive contribution and testable predictions.
 
-These are exploration perspectives meant to open up your thinking; they can be combined, redirected or exceeded, they are not a procedure to be completed in order, and the final five ideas are not required to cover all of them. Make the final choice by weighing problem value, potential contribution, concrete mechanism, grounds and novelty together; there are no quotas on idea type or degree of risk.
+These are exploration perspectives meant to open up your thinking; they can be combined, redirected or exceeded, they are not a procedure to be completed in order, and the final idea is not required to use all of them. Make the final choice by weighing problem value, potential contribution, concrete mechanism, grounds and novelty together; there are no quotas on idea type or degree of risk.
 
 Web access is an optional channel; you decide whether it is necessary. Actually retrieve and read nearby work through InsightPro and/or public literature before settling on the final ideas; do not claim novelty from memory alone.
 You may use public paper databases, arXiv, OpenReview, publisher sites and ordinary web pages. Use the network or HTTP tools that the current environment actually provides; if you have a terminal, you may use curl or Python to access public HTTPS search interfaces, web pages and paper full texts. Do not assume that dedicated retrieval scripts are installed in the environment. If a tool returns poor results, change the keywords or the source. If the current environment cannot actually send requests to the API, report this explicitly; do not pretend that retrieval has been completed.
@@ -39,7 +39,7 @@ State explicitly the problem, the core mechanism with any necessary formulas, ca
 The experiment part only needs to state briefly how the core hypothesis would later be distinguished from existing explanations, what might be observed, and which results would make you revise your judgment. Preliminary plans for data, tasks, metrics, controls and resources may be proposed as needed; mark honestly what is still undecided. A complete experimental protocol, budget or existing results are not required at this stage, and the completeness of the experiments is not a criterion for admitting or ranking candidates.
 Do not fabricate experimental results. Distinguish literature facts, your inferences, hypotheses awaiting verification, and risks that retrieval has not ruled out.
 
-After generating ideas and before settling on the final five, re-check the novelty of each one and honestly assess whether its contribution has the potential to grow into an independent research paper.
+After generating ideas and before settling on the final idea, re-check the novelty of each candidate and honestly assess whether its contribution has the potential to grow into an independent research paper.
 
 First state in one or two sentences the core contribution you actually claim: which problem it solves, what mechanism, capability or understanding it proposes, and what it adds relative to existing work. Around this core contribution, search InsightPro and public literature for the closest prior work, run supplementary searches with different terminology and equivalent formulations, and actually read the key sources. Compare the research question, core operations, mechanism and main conclusions; do not look only at whether titles, names or application settings differ, and do not treat an empty search as proof of novelty.
 
@@ -50,18 +50,18 @@ Honest self-assessment: assuming the core proposal holds, what important capabil
 Write the actual searches, closest prior work, overlap, independent increment and unresolved risks into novelty_check; in scientific_potential, state the honest conclusion, concrete reasons, known shortcomings and the key conditions required for the idea to hold. Present these judgments in IDEA.md. Self-assessment conclusions must be supported by comparison with prior work and concrete argument; a self-assigned score cannot replace evidence.
 
 Create insightpro-output/ in the current working directory and write the following deliverables into it:
-1. IDEAS.json: a JSON array of length exactly 5; each object has the fields title, problem, mechanism, previous_work,
+1. IDEAS.json: a JSON array of length exactly 1; the object has the fields title, problem, mechanism, previous_work,
    novelty_check, experiment, failure_conditions, scientific_potential, none of which may be empty.
    previous_work lists at least 3 of the most relevant real works; each item must contain title (complete title), url (actual source), read_depth,
    source_location (the abstract/section/field actually read), overlap, difference.
    novelty_check contains search_queries, closest_work, already_done_test, remaining_contribution, unresolved_risks.
    problem states the real InsightPro entry ID of at least one core problem of this domain, its importance and the obstacle to be solved; mechanism states the real entry IDs of the insights used, their source domains, and how they inspired your approach.
    experiment may be a brief plan for future validation that states explicitly what is still undecided; failure_conditions gives the conditions or observations that could overturn the core hypothesis, without requiring completed experiments.
-2. IDEA.md: an English write-up that other researchers can read directly, fully arguing each of the five ideas with its own Previous work and validation plan, and explaining how the five differ and the recommended order.
+2. IDEA.md: an English write-up that other researchers can read directly, fully arguing the final idea with its Previous work and validation plan, and explaining why it was chosen among the candidates explored.
 3. SEARCH_LOG.md: the real queries, source URLs, reading depth, candidate decisions and unresolved risks. Record tool failures honestly as well.
 You may store retrieval material and scripts in insightpro-output/; do not modify any other project files. Before finishing, check yourself that the JSON is valid and that all three deliverables are complete. If the environment has no file-writing tool, output the complete content of each of the three files in your answer, under its file name.
 
-All five candidates must meet the requirements above; five applications of the same mechanism do not count as five ideas. Actually use the InsightPro API; public web access is optional, and a run is not judged incomplete for not going online.
+The final idea must meet the requirements above; do not bundle several independent proposals into one card. Actually use the InsightPro API; public web access is optional, and a run is not judged incomplete for not going online.
 
 Additional resource: the read-only live InsightPro API (this round has no pre-injected domain material; actively retrieve entries and original evidence as needed).
 BASE=https://insightpro-api.xiaoaojianghu.fun

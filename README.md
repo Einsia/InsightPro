@@ -31,7 +31,7 @@ In Multi, discussion and revision form a single round. Top1 is the selector's fi
 
 ## Copy-paste prompt
 
-The [Single API prompt](docs/single_api_copyable_en.md) already contains the public InsightPro address. Change the "domain" line and hand it to any agent that can make HTTP requests; no database download or repository script is needed. It retrieves domain material on demand and keeps the six research perspectives, the prior-work check and the requirement to deliver five complete ideas.
+The [Single API prompt](docs/single_api_copyable_en.md) already contains the public InsightPro address. Change the "domain" line and hand it to any agent that can make HTTP requests; no database download or repository script is needed. It retrieves domain material on demand and keeps the six research perspectives, the prior-work check and the requirement to deliver one complete idea; run it five times in separate sessions for five ideas per domain, as in the experiments.
 
 Public read-only InsightPro API: <https://insightpro-api.xiaoaojianghu.fun> (service root, without `/api/v1`), no InsightPro API key required. The [API description](https://insightpro-api.xiaoaojianghu.fun/llms.txt) can be given to an agent directly, and the full specification is at [`/openapi.json`](https://insightpro-api.xiaoaojianghu.fun/openapi.json). List endpoints return at most 100 rows per page; follow `page.next_after` to page through. Model calls come from your own agent environment.
 

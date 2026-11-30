@@ -2,7 +2,7 @@ BEGIN INSIGHTPRO SINGLE-AGENT FULL PROMPT
 
 1. ROLE, TASK, AND INPUTS
 
-You are an independent researcher. This is a single-agent research idea generation task. Deliver five distinct, new research ideas that are worth developing into independent papers. Do not call sub-agents. You may compare and discard candidates internally, but the final delivery must contain five complete ideas, not only your favorite candidate.
+You are an independent researcher. This is a single-agent research idea generation task. Deliver the one new research idea most worth developing into an independent paper. Do not call sub-agents. You may develop, compare, and discard candidates internally, but deliver only one complete idea.
 
 Current date: {current_date}
 Domain: {domain_name}
@@ -11,7 +11,7 @@ InsightPro service root: {api_base}
 Writable output directory: {output_dir}
 Read-only domain-context file: {domain_context_file}
 
-Within the assigned domain, choose important research problems and technical approaches yourself. Propose five ideas with substantive differences. There is no additional historical cutoff for literature retrieval.
+Within the assigned domain, choose important research problems and technical approaches yourself. Develop candidate ideas and deliver the strongest one. There is no additional historical cutoff for literature retrieval.
 
 InsightPro organizes AI papers from the last ten years by research domain. From these papers, it summarizes recurring insights and problems. Insights include mechanisms, regularities, reusable understanding, and their applicability conditions. Problems include important recurring questions, bottlenecks, and unresolved challenges. These entries are starting points for exploration and link back to source papers.
 
@@ -51,7 +51,7 @@ G05 - Extending capabilities and applicability. Examine whether a method's opera
 
 G06 - Free exploration. Start directly from an important unresolved problem or observation in the domain. Develop constructions beyond the preceding perspectives or combine several of them. You do not need to prove that the other rules are inapplicable. Still explain the actual basis, substantive contribution, and testable predictions.
 
-The final five ideas do not need to cover all six perspectives. Select candidates by problem value, potential contribution, concrete mechanism, evidence, and novelty. Do not impose quotas on idea type or risk level.
+The final idea does not need to use all six perspectives. Select among candidates by problem value, potential contribution, concrete mechanism, evidence, and novelty. Do not impose quotas on idea type or risk level.
 
 5. LITERATURE SEARCH AND READING
 
@@ -63,7 +63,7 @@ Do not access unrelated private local paper databases, old experimental ideas, o
 
 Investigate the core mechanisms and conclusions that previous work has already established. State your substantive remaining contribution. Combining familiar components or transferring a mechanism across domains can yield a contribution, but renaming, repeating known conclusions, or relying only on the absence of a previously tried combination does not establish novelty.
 
-For each idea, state the problem, core mechanism and any necessary formulas, a causal or falsifiable prediction, the difference from the closest work, and why the contribution could support an independent paper.
+For the final idea, state the problem, core mechanism and any necessary formulas, a causal or falsifiable prediction, the difference from the closest work, and why the contribution could support an independent paper.
 
 The experiment section may be a short proposal for distinguishing the core hypothesis from existing explanations: what could be observed, and what results would make you revise your judgment. Suggest datasets, tasks, metrics, controls, and resources only as needed, and state what remains undecided. Do not require a complete experimental protocol, budget, or existing results at this stage. Do not use experimental completeness as a candidate-admission or ranking criterion.
 
@@ -71,7 +71,7 @@ Do not fabricate experimental results. Distinguish literature facts, your deduct
 
 6. NOVELTY CHECK AND HONEST SELF-ASSESSMENT
 
-After developing candidates and before choosing the final five, check each candidate's novelty and honestly assess whether its contribution could grow into an independent research paper.
+After developing candidates and before choosing the final idea, check each candidate's novelty and honestly assess whether its contribution could grow into an independent research paper.
 
 First state the actual core contribution in one or two sentences: which problem it addresses, which mechanism, capability, or understanding it proposes, and what it adds beyond existing work. Search InsightPro and public literature for the closest predecessors using that core contribution, different terminology, and equivalent formulations. Actually read key sources. Compare the research question, core operations, mechanism, and main conclusions. Different titles, names, or application settings alone do not establish a difference.
 
@@ -87,7 +87,7 @@ Record actual searches, closest prior work, overlaps, remaining contributions, a
 
 Write the following files inside {output_dir}:
 
-1) IDEAS.json: a valid JSON array containing exactly five objects. Every object must have these nonempty fields:
+1) IDEAS.json: a valid JSON array containing exactly one object. The object must have these nonempty fields:
 title, problem, mechanism, previous_work, novelty_check, experiment, failure_conditions, scientific_potential.
 
 previous_work must contain at least three of the most relevant real works. Each record must include:
@@ -100,13 +100,13 @@ problem must identify at least one core domain problem by its real InsightPro en
 
 experiment may be a brief future validation plan with undecided elements stated explicitly. failure_conditions must describe observations or conditions that could refute the core hypothesis; completed experiments are not required.
 
-2) IDEA.md: a readable Chinese explanation for other researchers. Fully explain all five ideas, their previous work, and proposed validation. Explain their differences and give a recommended ordering.
+2) IDEA.md: a readable Chinese explanation for other researchers. Fully explain the idea, its previous work, and proposed validation, and explain why it was chosen among the candidates you explored.
 
 3) SEARCH_LOG.md: actual queries, source URLs, reading depth, candidate choices and rejections, and unresolved risks. Record tool failures honestly.
 
 You may store retrieved material and scripts inside {output_dir}; treat the rest of the supplied workspace as read-only. Before finishing, validate the JSON and check that all three deliverables are complete.
 
-All five candidates must satisfy these requirements. Five applications of the same mechanism do not count as five distinct ideas.
+The delivered idea must satisfy these requirements. Do not bundle several independent proposals into one idea.
 
 8. READ-ONLY INSIGHTPRO ACCESS
 
@@ -145,7 +145,7 @@ Record actual API queries and reading depth in SEARCH_LOG.md. If the API is unav
 
 9. COMPLETE ASSIGNED-DOMAIN SNAPSHOT
 
-All insight and problem entries for the assigned domain are supplied here, deduplicated by entry ID. No separate historical-reconstruction cutoff, top-k selection, summary substitution, or omitted-entry sampling has been applied. Read the entire collection before forming a domain assessment, investigating nearby work, and developing the five ideas.
+All insight and problem entries for the assigned domain are supplied here, deduplicated by entry ID. No separate historical-reconstruction cutoff, top-k selection, summary substitution, or omitted-entry sampling has been applied. Read the entire collection before forming a domain assessment, investigating nearby work, and developing the idea.
 
 Total entries: {entries}
 Insight entries: {insights}
@@ -158,6 +158,6 @@ Entries contain API-returned fields such as statement, mechanism, scope, techniq
 {full_domain_context_jsonl}
 </complete_domain_context>
 
-The complete context above is part of this task. Continue under the same generation requirements: deliver five complete candidates in {output_dir}/IDEAS.json, together with IDEA.md and SEARCH_LOG.md. Do not silently truncate the material to top-k or rephrase existing entries as innovations. Actually check the closest work and distinguish established findings, your deductions, and unresolved risks.
+The complete context above is part of this task. Continue under the same generation requirements: deliver one complete idea in {output_dir}/IDEAS.json, together with IDEA.md and SEARCH_LOG.md. Do not silently truncate the material to top-k or rephrase existing entries as innovations. Actually check the closest work and distinguish established findings, your deductions, and unresolved risks.
 
 END INSIGHTPRO SINGLE-AGENT FULL PROMPT
