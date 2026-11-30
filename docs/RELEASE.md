@@ -41,7 +41,7 @@ and in the two `SOURCE.json` files, with `source_sha256` still recording the ori
 * The generation model is configurable: `system/run.py --model / --effort / --base-url`
   (or `INSIGHTPRO_GENERATION_MODEL` / `_EFFORT` / `_BASE_URL`); the default stays
   `gpt-6-astra` / xhigh, and each `run.json` records the values used.
-* Demo: <https://litgraph-api.xiaoaojianghu.fun>; homepage: <https://lab.einsia.ai/insightpro>.
+* Demo: <https://insightpro-demo.einsia.ai>; homepage: <https://lab.einsia.ai/insightpro>.
 * LitGraph API: the public read-only endpoint moved from the temporary tunnel
   `kevin-wake-stuffed-anti.trycloudflare.com` to the stable domain
   <https://litgraph-api.xiaoaojianghu.fun> (README, `.env.example`, the copy-paste prompt and

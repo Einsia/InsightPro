@@ -1,6 +1,6 @@
 # InsightPro
 
-Paper: *InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research* · Homepage: <https://lab.einsia.ai/insightpro> · Dataset: [Einsia/LitGraph](https://huggingface.co/datasets/Einsia/LitGraph) · LitGraph API: <https://litgraph-api.xiaoaojianghu.fun> · Demo: <https://litgraph-api.xiaoaojianghu.fun>
+Paper: *InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research* · Homepage: <https://lab.einsia.ai/insightpro> · Dataset: [Einsia/LitGraph](https://huggingface.co/datasets/Einsia/LitGraph) · LitGraph API: <https://litgraph-api.xiaoaojianghu.fun> · Demo: <https://insightpro-demo.einsia.ai>
 
 Research-idea generation on top of LitGraph, plus the evaluation code. This repository contains **Single Full / Single API, Multi Full / Multi API, IdeaScientist and CoI**: the prompts, the 38 domain tasks, the generation workflow, the Research Blueprint writing stage, and the three benchmarks **Generation, Reconstruction and IS**, each reported separately for the GPT and the Claude judge.
 
@@ -39,7 +39,7 @@ The copy-paste version only adapts direct HTTP calls, the domain field and the o
 
 ## Demo
 
-<https://litgraph-api.xiaoaojianghu.fun>
+<https://insightpro-demo.einsia.ai>
 
 ## Offline AR baselines
 
