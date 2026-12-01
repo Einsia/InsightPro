@@ -1,6 +1,6 @@
 # Helper scripts for the copy-paste prompt
 
-The research prompt on the [InsightPro demo](https://insightpro-demo.xiaoaojianghu.fun/) runs in your own agent
+The research prompt on the [InsightPro demo](https://insightpro-demo.einsia.ai/) runs in your own agent
 (Codex, Claude Code, ...) in your current folder. It first downloads these two scripts into `tools/`:
 
 ```bash

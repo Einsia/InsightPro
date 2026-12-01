@@ -1,6 +1,6 @@
 """Read-only client for the public InsightPro API (local copy for the copy-paste prompt).
 
-Service: --base-url, INSIGHTPRO_API_BASE_URL, or the public instance https://insightpro-api.xiaoaojianghu.fun.
+Service: --base-url, INSIGHTPRO_API_BASE_URL, or the public instance https://insightpro-api.einsia.ai.
 No API key is needed. No local-database fallback: a failed API request remains an explicit failure.
 
 Usage: python3 tools/library_client.py stats | domains --q "keywords" | domain <id> [--resource insights|problems|papers]
@@ -26,7 +26,7 @@ class LibraryAPIError(RuntimeError):
     pass
 
 
-PUBLIC_API = 'https://insightpro-api.xiaoaojianghu.fun'
+PUBLIC_API = 'https://insightpro-api.einsia.ai'
 
 
 def run_config():

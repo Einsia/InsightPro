@@ -1,3 +1,11 @@
+# Public domains — 2026-12-01
+
+The public read-only InsightPro API and the demo moved to their final domains,
+<https://insightpro-api.einsia.ai> and <https://insightpro-demo.einsia.ai> (a dedicated host; same code, data
+and responses as before). Updated: README, `.env.example`, the copy-paste prompt, the integrated reviewer
+protocol, and `tools/` (the helper client now defaults to the new API). Earlier entries below keep the
+addresses that were current at the time.
+
 # Single: five isolated one-idea sessions per domain — 2026-11-30
 
 Single now runs the same way for every generation model: each domain starts five

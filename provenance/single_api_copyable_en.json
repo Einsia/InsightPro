@@ -2,7 +2,7 @@
   "source_commit": "804ba2151472f28051f33c00f7b4c57478dd30e5",
   "source": "system/single-api/prompts/generation.md",
   "source_sha256": "d94255591c1d84336ffbd95c8b994f92d21743ed4c41920beff033eaadc3bf9b",
-  "output_sha256": "d6e0fb5d5d9db7ca894a4c839535522b39ddd1bf947a4ab0b959c343dec301bf",
+  "output_sha256": "5abf416c78f2dd2402a82a5544255c6db4c749ee7d6ac1dc9521f60fae12a131",
   "adaptations": [
     "public endpoint prefilled",
     "domain placeholder with ID discovery",
@@ -12,7 +12,8 @@
     "translated into English together with the source prompt (2026-11-29)",
     "stable public InsightPro domain insightpro-api.xiaoaojianghu.fun (2026-11-30)",
     "LitGraph renamed to InsightPro (2026-11-30)",
-    "one complete idea per session; five sessions per domain, as in the experiments (2026-11-30)"
+    "one complete idea per session; five sessions per domain, as in the experiments (2026-11-30)",
+    "public InsightPro domain insightpro-api.einsia.ai (2026-12-01)"
   ],
   "scientific_instructions": "retained from Single API; no forced full-domain preload",
   "output": "docs/single_api_copyable_en.md",
