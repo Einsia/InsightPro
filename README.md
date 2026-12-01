@@ -37,6 +37,8 @@ Public read-only InsightPro API: <https://insightpro-api.xiaoaojianghu.fun> (ser
 
 The copy-paste version only adapts direct HTTP calls, the domain field and the output directory; the prompt used in the experiments is `system/single-api/prompts/generation.md`. The Full version with pre-loaded domain material is the [Full prompt](docs/single_full_copyable_en.txt); Full still needs the complete material of the chosen domain.
 
+The demo's web-search prompt downloads two helper scripts from [`tools/`](tools/) (public sources and the public InsightPro API only; no key needed).
+
 ## Demo
 
 <https://insightpro-demo.einsia.ai>
