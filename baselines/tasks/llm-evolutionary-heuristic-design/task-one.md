@@ -1,5 +1,5 @@
-研究领域：LLM 引导的启发式与程序进化。
-研究范围：利用语言模型和执行反馈进行算法、程序与启发式的演化搜索。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：需以可执行候选及适应度搜索为核心；仓库问题修复归 swe-agent，固定算子实现优化归 dl-compilers-kernels。
-可考虑的验证维度：未见实例、等适应度评估预算、简单采样和经典搜索基线及生成程序可靠性。
+Research domain: LLM-guided evolution of heuristics and programs.
+Research scope: evolutionary search over algorithms, programs and heuristics using language models and execution feedback.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: Executable candidates and fitness search must be at the core; fixing repository issues belongs to swe-agent, and optimizing fixed kernel implementations to dl-compilers-kernels.
+Validation dimensions to consider: unseen instances, equal fitness-evaluation budgets, simple-sampling and classic search baselines, and the reliability of generated programs.

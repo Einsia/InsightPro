@@ -1,6 +1,6 @@
 {
   "id": "multimodal-reasoning-rl",
-  "name": "多模态推理的强化学习后训练",
+  "name": "Reinforcement-learning post-training for multimodal reasoning",
   "ideas": 5,
   "condition": "current-six-v4-single-full",
   "agent": "single",

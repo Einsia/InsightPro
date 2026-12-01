@@ -6,155 +6,155 @@
   "domains": [
     {
       "id": "agent-memory",
-      "name": "智能体记忆与经验积累"
+      "name": "Agent memory and experience accumulation"
     },
     {
       "id": "agentic-rl",
-      "name": "多轮智能体强化学习与长程决策"
+      "name": "Multi-turn agentic reinforcement learning and long-horizon decision making"
     },
     {
       "id": "swe-agent",
-      "name": "软件工程智能体"
+      "name": "Software engineering agents"
     },
     {
       "id": "multi-agent-coordination",
-      "name": "LLM 多智能体协作与失败归因"
+      "name": "LLM multi-agent collaboration and failure attribution"
     },
     {
       "id": "agent-env-benchmark",
-      "name": "大模型智能体的真实环境评测"
+      "name": "Realistic-environment evaluation of LLM agents"
     },
     {
       "id": "rlvr-reasoning",
-      "name": "可验证奖励强化学习（LLM 推理 RL）"
+      "name": "Reinforcement learning with verifiable rewards (RL for LLM reasoning)"
     },
     {
       "id": "process-verification-search",
-      "name": "过程验证与测试时搜索"
+      "name": "Process verification and test-time search"
     },
     {
       "id": "adaptive-compute-termination",
-      "name": "输入自适应的计算终止与动态推理"
+      "name": "Input-adaptive computation termination and dynamic inference"
     },
     {
       "id": "latent-reasoning",
-      "name": "隐空间连续推理"
+      "name": "Continuous reasoning in latent space"
     },
     {
       "id": "llm-formal-logic-reasoning",
-      "name": "语言模型的形式逻辑演绎推理"
+      "name": "Formal logical deductive reasoning in language models"
     },
     {
       "id": "in-context-learning",
-      "name": "上下文学习"
+      "name": "In-context learning"
     },
     {
       "id": "continual-learning",
-      "name": "持续学习与灾难性遗忘"
+      "name": "Continual learning and catastrophic forgetting"
     },
     {
       "id": "knowledge-distillation",
-      "name": "知识蒸馏与紧凑学生模型构建"
+      "name": "Knowledge distillation and compact student model construction"
     },
     {
       "id": "peft-structural-sparse-adaptation",
-      "name": "参数高效微调的结构化参数化与稀疏更新"
+      "name": "Structured parameterization and sparse updates in parameter-efficient fine-tuning"
     },
     {
       "id": "generative-synthetic-data",
-      "name": "生成模型合成训练数据与标注"
+      "name": "Synthetic training data and annotations from generative models"
     },
     {
       "id": "practical-adaptive-optimizers",
-      "name": "实用自适应优化器与学习率、批大小自动设置"
+      "name": "Practical adaptive optimizers and automatic setting of learning rates and batch sizes"
     },
     {
       "id": "training-dynamics-feature-learning",
-      "name": "神经网络训练动力学与特征学习"
+      "name": "Neural network training dynamics and feature learning"
     },
     {
       "id": "network-expressivity",
-      "name": "神经网络与Transformer的表达能力 / 循环（权重共享深度）Transformer"
+      "name": "Expressive power of neural networks and Transformers / looped (weight-shared depth) Transformers"
     },
     {
       "id": "neural-scaling-laws",
-      "name": "神经缩放律"
+      "name": "Neural scaling laws"
     },
     {
       "id": "speculative-decoding",
-      "name": "投机解码与 LLM 解码加速"
+      "name": "Speculative decoding and LLM decoding acceleration"
     },
     {
       "id": "multi-llm-routing-ensemble",
-      "name": "多模型路由、级联与集成"
+      "name": "Multi-model routing, cascading and ensembling"
     },
     {
       "id": "network-pruning",
-      "name": "网络剪枝与稀疏化"
+      "name": "Network pruning and sparsification"
     },
     {
       "id": "dl-compilers-kernels",
-      "name": "深度学习编译、高性能算子与快速卷积算法"
+      "name": "Deep learning compilation, high-performance kernels and fast convolution algorithms"
     },
     {
       "id": "discrete-diffusion",
-      "name": "离散扩散与离散流（含扩散语言模型）"
+      "name": "Discrete diffusion and discrete flows (including diffusion language models)"
     },
     {
       "id": "diffusion-guidance",
-      "name": "扩散模型的条件引导"
+      "name": "Conditional guidance for diffusion models"
     },
     {
       "id": "consistent-local-editing",
-      "name": "局部一致编辑：二维图像与已重建三维场景"
+      "name": "Consistent local editing: 2D images and reconstructed 3D scenes"
     },
     {
       "id": "dynamic-scene-reconstruction",
-      "name": "动态场景神经重建"
+      "name": "Neural reconstruction of dynamic scenes"
     },
     {
       "id": "generative-evaluation",
-      "name": "生成模型评价与创造力度量"
+      "name": "Evaluation of generative models and creativity measurement"
     },
     {
       "id": "cross-modal-retrieval",
-      "name": "跨模态检索（图文与文本-视频）"
+      "name": "Cross-modal retrieval (image-text and text-video)"
     },
     {
       "id": "mllm-benchmarking",
-      "name": "多模态大模型能力评测基准与方法学"
+      "name": "Benchmarks and methodology for evaluating multimodal large models"
     },
     {
       "id": "multimodal-reasoning-rl",
-      "name": "多模态推理的强化学习后训练"
+      "name": "Reinforcement-learning post-training for multimodal reasoning"
     },
     {
       "id": "vision-language-action",
-      "name": "视觉-语言-动作模型（VLA）"
+      "name": "Vision-language-action models (VLA)"
     },
     {
       "id": "learned-legged-musculoskeletal-control",
-      "name": "学习式足式与肌骨系统运动控制"
+      "name": "Learned locomotion control for legged and musculoskeletal systems"
     },
     {
       "id": "generative-policies",
-      "name": "以序列和生成模型做决策"
+      "name": "Decision making with sequence and generative models"
     },
     {
       "id": "preference-reward-alignment",
-      "name": "生成模型的偏好与奖励对齐（语言模型 RLHF/DPO 与扩散模型微调）"
+      "name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)"
     },
     {
       "id": "ai-control-deception",
-      "name": "AI 控制与欺骗性失准监控"
+      "name": "AI control and monitoring of deceptive misalignment"
     },
     {
       "id": "llm-evolutionary-heuristic-design",
-      "name": "LLM 引导的启发式与程序进化"
+      "name": "LLM-guided evolution of heuristics and programs"
     },
     {
       "id": "efficient_inference_long_context_serving",
-      "name": "LLM Efficiency：高效推理、长上下文与模型 serving"
+      "name": "LLM efficiency: efficient inference, long context and model serving"
     }
   ],
   "benchmark": "reviewer-three-axis-v1",

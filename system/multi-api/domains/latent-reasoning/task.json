@@ -1,6 +1,6 @@
 {
   "id": "latent-reasoning",
-  "name": "隐空间连续推理",
+  "name": "Continuous reasoning in latent space",
   "ideas": 5,
   "condition": "current-six-v4-multi-api",
   "agent": "multi",

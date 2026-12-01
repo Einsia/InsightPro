@@ -1,6 +1,6 @@
 {
   "id": "in-context-learning",
-  "name": "上下文学习",
+  "name": "In-context learning",
   "ideas": 5,
   "condition": "current-six-v4-multi-full",
   "agent": "multi",

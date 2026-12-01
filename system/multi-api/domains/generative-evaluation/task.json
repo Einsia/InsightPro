@@ -1,6 +1,6 @@
 {
   "id": "generative-evaluation",
-  "name": "生成模型评价与创造力度量",
+  "name": "Evaluation of generative models and creativity measurement",
   "ideas": 5,
   "condition": "current-six-v4-multi-api",
   "agent": "multi",

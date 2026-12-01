@@ -1,6 +1,6 @@
 {
   "id": "cross-modal-retrieval",
-  "name": "跨模态检索（图文与文本-视频）",
+  "name": "Cross-modal retrieval (image-text and text-video)",
   "ideas": 5,
   "condition": "current-six-v4-multi-api",
   "agent": "multi",

@@ -21,7 +21,7 @@ With k=1, the rendered result is byte-for-byte identical to the single-idea text
 
 - The literature-library retrieval of IdeaScientist, CoI, and plain text recognizes only English terms.
 - Switching to a Chinese task would make none of the existing runs reusable.
-- InsightPro's native material stays in Chinese: the system prompt (from InsightPro's llms.txt) and the domain entries (the library itself is in Chinese). Its retrieval supports both Chinese and English, and Claude can also handle "Chinese material + English task". This is the same rule as IdeaScientist and CoI using their own English framework prompts: the task is the same, and native material is in its native language.
+- InsightPro's native material stays in Chinese: the system prompt (from InsightPro's llms.txt) and the domain entries (the library itself is in Chinese). Its retrieval supports both Chinese and English, and Claude can also handle "Chinese material + English task". This is the same rule as IdeaScientist and CoI using their own English framework prompts: the task is the same, and native material is in its native language. (Since 2026-12-01 the repository's copies of this material are in English by default; the Chinese originals used in these runs are under `zh/`.)
 
 **Known trade-off**: the template keeps v1's wording "not … an added benchmark", while 12 of the 69 targets have a benchmark-type founder paper. The sentence applies equally to all systems, so it does not affect comparisons between systems, but it may lower the absolute hit rate on benchmark-type targets. The leaderboard separately reports results with these targets removed.
 

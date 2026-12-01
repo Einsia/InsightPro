@@ -1,5 +1,5 @@
-研究领域：投机解码与 LLM 解码加速。
-研究范围：自回归生成中的草稿、验证与并行解码加速。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：聚焦解码算法与分布保持；决定是否继续思考归 adaptive-compute-termination，内核实现归 dl-compilers-kernels。
-可考虑的验证维度：分布或质量保持、端到端延迟、负载与批量变化及草稿额外成本。
+Research domain: Speculative decoding and LLM decoding acceleration.
+Research scope: drafting, verification and parallel decoding to accelerate autoregressive generation.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: Focus on decoding algorithms and preserving the distribution; deciding whether to keep thinking belongs to adaptive-compute-termination, and kernel implementation to dl-compilers-kernels.
+Validation dimensions to consider: preservation of the distribution or quality, end-to-end latency, changes in load and batch size, and the extra cost of drafting.

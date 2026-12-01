@@ -1,5 +1,5 @@
-研究领域：软件工程智能体。
-研究范围：真实代码仓库中的问题定位、修改、测试与任务完成。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：聚焦软件仓库任务；通用算法适应度搜索归 llm-evolutionary-heuristic-design，内核编译优化归 dl-compilers-kernels。
-可考虑的验证维度：独立测试、回归缺陷、真实任务完成率及执行成本。
+Research domain: Software engineering agents.
+Research scope: locating issues, making changes, testing and completing tasks in real code repositories.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: Focus on tasks in software repositories; general algorithm fitness search belongs to llm-evolutionary-heuristic-design, and kernel compilation optimization to dl-compilers-kernels.
+Validation dimensions to consider: independent tests, regression defects, real task completion rates and execution cost.

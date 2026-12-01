@@ -1,6 +1,6 @@
 {
   "id": "practical-adaptive-optimizers",
-  "name": "实用自适应优化器与学习率、批大小自动设置",
+  "name": "Practical adaptive optimizers and automatic setting of learning rates and batch sizes",
   "ideas": 5,
   "condition": "current-six-v4-single-api",
   "agent": "single",

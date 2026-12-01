@@ -1,5 +1,5 @@
-研究领域：LLM Efficiency：高效推理、长上下文与模型 serving。
-研究范围：LLM 推理的端到端效率，重点包括 KV cache、长上下文高效注意力、量化与压缩、批处理与 serving 调度及其相互作用。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：核心贡献应是质量约束下的端到端资源收益或跨层机制。单独改进投机解码归 speculative-decoding，多模型选择归 multi-llm-routing-ensemble，单独剪枝归 network-pruning，单算子实现归 dl-compilers-kernels；与这些机制结合时，需要说明系统交互带来的独立研究问题，避免重复生成同一 idea。
-可考虑的验证维度：在质量约束与匹配硬件、请求负载下，衡量首 token 延迟、逐 token 延迟、尾延迟、吞吐、峰值显存和单位请求成本；验证不同上下文长度与并发下的收益及退化。
+Research domain: LLM efficiency: efficient inference, long context and model serving.
+Research scope: end-to-end efficiency of LLM inference, focusing on the KV cache, efficient long-context attention, quantization and compression, batching and serving scheduling, and their interactions.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: The core contribution should be an end-to-end resource gain under quality constraints, or a cross-layer mechanism. Improving speculative decoding alone belongs to speculative-decoding, multi-model selection to multi-llm-routing-ensemble, pruning alone to network-pruning, and single-kernel implementation to dl-compilers-kernels; when combining with these mechanisms, explain the independent research question that the system interaction raises, and avoid generating the same idea again.
+Validation dimensions to consider: under quality constraints and matched hardware and request loads, measure time to first token, per-token latency, tail latency, throughput, peak memory and cost per request; verify the gains and degradation across context lengths and concurrency levels.

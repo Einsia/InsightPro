@@ -1,6 +1,6 @@
 {
   "id": "agentic-rl",
-  "name": "多轮智能体强化学习与长程决策",
+  "name": "Multi-turn agentic reinforcement learning and long-horizon decision making",
   "ideas": 5,
   "condition": "current-six-v4-single-full",
   "agent": "single",

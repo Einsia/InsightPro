@@ -27,7 +27,7 @@ Research-idea generation on top of InsightPro, plus the evaluation code. This re
 
 In Multi, discussion and revision form a single round. Top1 is the selector's first choice recorded before any external judging; it is never re-picked from judge scores. Every system delivers five complete Idea Cards per domain; the Blueprint stage can be run afterwards.
 
-**Language.** The prompts and judge rubrics were written and run in Chinese; on 2026-11-29 they were translated into English in place (the Chinese originals are in the git history up to commit `c5351db`). The InsightPro domain material (insights and problems), the domain task texts and the Reconstruction answers are data and remain in Chinese, as used in the experiments.
+**Language.** Everything in this repository is in English by default. The experiments were run in Chinese: the prompts and judge rubrics were translated into English in place on 2026-11-29 (Chinese originals in the git history up to commit `c5351db`), and on 2026-12-01 the data followed: the InsightPro domain material (`data/insightpro-context/`, from the English edition of the [InsightPro dataset](https://huggingface.co/datasets/Einsia/InsightPro)), the domain records and task texts, and the Reconstruction tasks and answers. The Chinese files exactly as used in the experiments are kept under [`zh/`](zh/) at the same relative paths; `python3 zh/use_chinese.py` puts them back in place to reproduce a Chinese run, and `git restore .` returns to English.
 
 ## Copy-paste prompt
 

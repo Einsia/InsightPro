@@ -1,6 +1,6 @@
 {
   "id": "agent-memory",
-  "name": "智能体记忆与经验积累",
+  "name": "Agent memory and experience accumulation",
   "ideas": 5,
   "condition": "current-six-v4-multi-api",
   "agent": "multi",

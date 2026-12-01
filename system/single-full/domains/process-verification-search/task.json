@@ -1,6 +1,6 @@
 {
   "id": "process-verification-search",
-  "name": "过程验证与测试时搜索",
+  "name": "Process verification and test-time search",
   "ideas": 5,
   "condition": "current-six-v4-single-full",
   "agent": "single",

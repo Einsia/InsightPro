@@ -37,10 +37,11 @@ the Chinese originals, which remain in the git history up to commit `c5351db`; t
 translated prompts have not been re-run, so they are a faithful English rendering, not
 the exact inputs behind the paper's scores.
 
-Kept in Chinese on purpose: the InsightPro domain material, the domain task texts and the
+Kept in Chinese at that point: the InsightPro domain material, the domain task texts and the
 Reconstruction answers (data, as used in the experiments), and a few code literals that
 must match that Chinese data or Chinese model output (each marked with an English
-comment). Hash records follow the existing conventions: `system/*/release.json` pins the
+comment). The data was switched to English on 2026-12-01 (next section); the code
+literals stay, because they match Chinese inputs and outputs of the recorded runs. Hash records follow the existing conventions: `system/*/release.json` pins the
 translated prompts, `provenance/source_files.json` marks translated files `adapted`, and
 translated snapshot rows are marked `translated` in `system/baselines/source_manifest.json`
 and in the two `SOURCE.json` files, with `source_sha256` still recording the original.
@@ -136,6 +137,31 @@ present in the release is marked `omitted`; helpers reduced to reusable
 functions are marked `adapted`. `provenance/release_files.json` records the
 published artifact hashes. The release excludes Web, Mixed and no-tools
 generation conditions from its supported system list.
+
+## English data by default — 2026-12-01
+
+The data used by the experiments is now in English by default, completing the
+translation of 2026-11-29:
+
+- `data/insightpro-context/<domain>/full_context.jsonl` (the Full condition's injected
+  domain material, 7,641 records in 38 domains) comes from the English edition of the
+  InsightPro dataset ([Einsia/InsightPro](https://huggingface.co/datasets/Einsia/InsightPro),
+  release 2026-11-12; the Chinese edition is the dataset's tag `insightpro-20261112-zh`).
+  Record IDs, kinds, paper lists, counts and order are unchanged; only the text fields
+  (`unit_name`, `statement`, `mechanism`, `scope`, technique names) are English.
+- `data/domains.json`, `baselines/tasks/<domain>/{domain.json,task-one.md}`,
+  `system/*/domains/<domain>/task.json` and `system/*/release.json` use the dataset's
+  English domain names and English task texts.
+- `benchmarks/founder/data/tasks.jsonl` names the domains in English, and
+  `targets.jsonl` takes its ground truth (thesis, problem, insight, mechanism, technique)
+  from the English paper cards; the family excerpts were translated.
+
+The Chinese files exactly as used in the experiments are kept under `zh/` at the same
+relative paths (`zh/README.md`); `python3 zh/use_chinese.py` puts them back in place to
+reproduce a Chinese run and `git restore .` returns to English. `system/*-full/release.json`
+pins the English context hashes (the copies under `zh/` pin the original ones), and
+`provenance/release_files.json` lists both versions. The paper's scores were produced
+with the Chinese data.
 
 ## Project rename — 2026-11-27
 

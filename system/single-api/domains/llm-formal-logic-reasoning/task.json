@@ -1,6 +1,6 @@
 {
   "id": "llm-formal-logic-reasoning",
-  "name": "语言模型的形式逻辑演绎推理",
+  "name": "Formal logical deductive reasoning in language models",
   "ideas": 5,
   "condition": "current-six-v4-single-api",
   "agent": "single",

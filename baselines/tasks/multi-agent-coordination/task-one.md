@@ -1,5 +1,5 @@
-研究领域：LLM 多智能体协作与失败归因。
-研究范围：多个语言模型智能体的任务分工、通信、协调与失败归因。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：需要研究多主体交互机制；单次查询选择一个模型归 multi-llm-routing-ensemble，单体记忆归 agent-memory。
-可考虑的验证维度：总计算预算匹配的单体基线、通信消融、协作收益与错误传播。
+Research domain: LLM multi-agent collaboration and failure attribution.
+Research scope: task division, communication, coordination and failure attribution among multiple language-model agents.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: Mechanisms of multi-agent interaction must be studied; choosing one model per query belongs to multi-llm-routing-ensemble, and single-agent memory to agent-memory.
+Validation dimensions to consider: single-agent baselines matched on total compute budget, communication ablations, collaboration gains and error propagation.

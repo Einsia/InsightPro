@@ -1,0 +1,177 @@
+{
+  "version": "current-six-v4-multi-api",
+  "kind": "multi",
+  "prompt_version": "pre-tuning-novelty-self-review-v4",
+  "template_sha256": "0dd2fae6b672e485219fa39abedd4030a1f520e8ab1112a609814e243a77b241",
+  "domains": [
+    {
+      "id": "agent-memory",
+      "name": "智能体记忆与经验积累"
+    },
+    {
+      "id": "agentic-rl",
+      "name": "多轮智能体强化学习与长程决策"
+    },
+    {
+      "id": "swe-agent",
+      "name": "软件工程智能体"
+    },
+    {
+      "id": "multi-agent-coordination",
+      "name": "LLM 多智能体协作与失败归因"
+    },
+    {
+      "id": "agent-env-benchmark",
+      "name": "大模型智能体的真实环境评测"
+    },
+    {
+      "id": "rlvr-reasoning",
+      "name": "可验证奖励强化学习（LLM 推理 RL）"
+    },
+    {
+      "id": "process-verification-search",
+      "name": "过程验证与测试时搜索"
+    },
+    {
+      "id": "adaptive-compute-termination",
+      "name": "输入自适应的计算终止与动态推理"
+    },
+    {
+      "id": "latent-reasoning",
+      "name": "隐空间连续推理"
+    },
+    {
+      "id": "llm-formal-logic-reasoning",
+      "name": "语言模型的形式逻辑演绎推理"
+    },
+    {
+      "id": "in-context-learning",
+      "name": "上下文学习"
+    },
+    {
+      "id": "continual-learning",
+      "name": "持续学习与灾难性遗忘"
+    },
+    {
+      "id": "knowledge-distillation",
+      "name": "知识蒸馏与紧凑学生模型构建"
+    },
+    {
+      "id": "peft-structural-sparse-adaptation",
+      "name": "参数高效微调的结构化参数化与稀疏更新"
+    },
+    {
+      "id": "generative-synthetic-data",
+      "name": "生成模型合成训练数据与标注"
+    },
+    {
+      "id": "practical-adaptive-optimizers",
+      "name": "实用自适应优化器与学习率、批大小自动设置"
+    },
+    {
+      "id": "training-dynamics-feature-learning",
+      "name": "神经网络训练动力学与特征学习"
+    },
+    {
+      "id": "network-expressivity",
+      "name": "神经网络与Transformer的表达能力 / 循环（权重共享深度）Transformer"
+    },
+    {
+      "id": "neural-scaling-laws",
+      "name": "神经缩放律"
+    },
+    {
+      "id": "speculative-decoding",
+      "name": "投机解码与 LLM 解码加速"
+    },
+    {
+      "id": "multi-llm-routing-ensemble",
+      "name": "多模型路由、级联与集成"
+    },
+    {
+      "id": "network-pruning",
+      "name": "网络剪枝与稀疏化"
+    },
+    {
+      "id": "dl-compilers-kernels",
+      "name": "深度学习编译、高性能算子与快速卷积算法"
+    },
+    {
+      "id": "discrete-diffusion",
+      "name": "离散扩散与离散流（含扩散语言模型）"
+    },
+    {
+      "id": "diffusion-guidance",
+      "name": "扩散模型的条件引导"
+    },
+    {
+      "id": "consistent-local-editing",
+      "name": "局部一致编辑：二维图像与已重建三维场景"
+    },
+    {
+      "id": "dynamic-scene-reconstruction",
+      "name": "动态场景神经重建"
+    },
+    {
+      "id": "generative-evaluation",
+      "name": "生成模型评价与创造力度量"
+    },
+    {
+      "id": "cross-modal-retrieval",
+      "name": "跨模态检索（图文与文本-视频）"
+    },
+    {
+      "id": "mllm-benchmarking",
+      "name": "多模态大模型能力评测基准与方法学"
+    },
+    {
+      "id": "multimodal-reasoning-rl",
+      "name": "多模态推理的强化学习后训练"
+    },
+    {
+      "id": "vision-language-action",
+      "name": "视觉-语言-动作模型（VLA）"
+    },
+    {
+      "id": "learned-legged-musculoskeletal-control",
+      "name": "学习式足式与肌骨系统运动控制"
+    },
+    {
+      "id": "generative-policies",
+      "name": "以序列和生成模型做决策"
+    },
+    {
+      "id": "preference-reward-alignment",
+      "name": "生成模型的偏好与奖励对齐（语言模型 RLHF/DPO 与扩散模型微调）"
+    },
+    {
+      "id": "ai-control-deception",
+      "name": "AI 控制与欺骗性失准监控"
+    },
+    {
+      "id": "llm-evolutionary-heuristic-design",
+      "name": "LLM 引导的启发式与程序进化"
+    },
+    {
+      "id": "efficient_inference_long_context_serving",
+      "name": "LLM Efficiency：高效推理、长上下文与模型 serving"
+    }
+  ],
+  "benchmark": "reviewer-three-axis-v1",
+  "launched_runs": 0,
+  "prepared_only": true,
+  "authors_per_domain": 6,
+  "discussion_rounds": 1,
+  "ideas_per_domain": 5,
+  "access": "api",
+  "blueprint_scope": "InsightPro-only; frozen core idea and condition-specific evidence",
+  "prompt_files": {
+    "discuss.md": "4cf40b3d847c6f2aa0114e3aa340c48143d27b65c1df0f0306809bd698829fef",
+    "blueprint.md": "c12b5fd95159dbb1679807a90e32b2697b37969a846fb82855bcc21aa8208d51",
+    "generation.md": "0dd2fae6b672e485219fa39abedd4030a1f520e8ab1112a609814e243a77b241",
+    "respond.md": "6b5ae376a564b84d612cd88c66686c3c6d05e45e530a4b4eb2f25ad01fc0e198",
+    "select.md": "42988f86d11ac8cb93808a880fc2b139431a45951662dac4604a9a2d03d0dcb5"
+  },
+  "packaging_revision": "portable-20261112",
+  "prompt_language": "en (translated in place 2026-11-29; Chinese originals in git history up to c5351db)"
+}

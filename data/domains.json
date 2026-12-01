@@ -9,11 +9,11 @@
     "candidate_source_sha256": "6feb0e16d1fb745b1fe369364be32606f884760828b1c6f1230d4a1dfc02b466",
     "candidate_source": "Founder/Recon task domain list (37 domains), plus Efficiency",
     "criteria": [
-      "保留独立研究对象和验证方式，不设强制数量上限。",
-      "按核心贡献区分相邻方向，允许真实交叉。",
-      "核验当前原生领域与完整导出，材料数量不当作研究价值排名。"
+      "Retain distinct research subjects and verification methods without imposing a mandatory upper limit on their number.",
+      "Distinguish adjacent directions by their core contributions while allowing genuine overlap.",
+      "Verify current native domains and complete exports; do not use material counts to rank research value."
     ],
-    "decision": "保留全部 37 个 Recon 原生领域，按用户要求另加一个 Efficiency 综合领域。",
+    "decision": "Retain all 37 native Recon domains and add an integrated Efficiency domain as requested by the user.",
     "library_api_configuration": "INSIGHTPRO_API_BASE_URL; historical service URL omitted from the public release",
     "library_snapshot": {
       "entries": 105062,
@@ -28,8 +28,8 @@
       "snapshot_modified_at": 1793066838
     },
     "catalog_count": 856,
-    "scope": "只借用 Recon 领域集合，不沿用历史日期截断、任务答案、排名或生成结果。",
-    "entry_review": "检查候选条目样本并制定领域边界；未宣称逐条人工读完或核验全部原论文。",
+    "scope": "Use only the Recon domain set, without carrying over historical date cutoffs, task answers, rankings, or generation results.",
+    "entry_review": "Inspect samples of candidate entries and define domain boundaries; no claim is made of having manually read every entry or verified all original papers.",
     "efficiency_addition": {
       "added_at": "2026-11-05T05:57:22.929107+00:00",
       "task_id": "efficient_inference_long_context_serving",
@@ -45,24 +45,24 @@
   "domains": [
     {
       "id": "agent-memory",
-      "name": "智能体记忆与经验积累",
-      "native_name": "智能体记忆与经验积累",
-      "category": "智能体",
-      "prompt": "研究领域：智能体记忆与经验积累。\n研究范围：跨任务记忆的形成、更新、检索与经验复用。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献应是记忆表示或生命周期；多轮策略训练归 agentic-rl，团队通信归 multi-agent-coordination。\n可考虑的验证维度：长期任务成功率、陈旧信息干扰、迁移收益与记忆成本。",
+      "name": "Agent memory and experience accumulation",
+      "native_name": "Agent memory and experience accumulation",
+      "category": "Agents",
+      "prompt": "Research domain: Agent memory and experience accumulation.\nResearch scope: forming, updating, retrieving and reusing memory and experience across tasks.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution should be the memory representation or its lifecycle; training multi-turn policies belongs to agentic-rl, and team communication to multi-agent-coordination.\nValidation dimensions to consider: long-horizon task success, interference from stale information, transfer gains and memory cost.",
       "generation_focus": [
-        "跨任务记忆的形成、更新、检索与经验复用"
+        "Formation, updating, retrieval, and experience reuse in cross-task memory"
       ],
-      "why_for_generation": "持续工作的智能体需要处理过时知识与经验迁移，问题具有独立的状态管理机制。",
-      "scope_boundary": "核心贡献应是记忆表示或生命周期；多轮策略训练归 agentic-rl，团队通信归 multi-agent-coordination。",
-      "validation_focus": "长期任务成功率、陈旧信息干扰、迁移收益与记忆成本",
+      "why_for_generation": "Continuously operating agents must handle outdated knowledge and experience transfer, a problem with distinct state management mechanisms.",
+      "scope_boundary": "The core contribution should be the memory representation or its lifecycle; training multi-turn policies belongs to agentic-rl, and team communication to multi-agent-coordination.",
+      "validation_focus": "long-horizon task success, interference from stale information, transfer gains and memory cost",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "agent-memory",
-            "name": "智能体记忆与经验积累",
+            "name": "Agent memory and experience accumulation",
             "problems": 72,
             "insights": 85,
             "papers": 375,
@@ -75,30 +75,30 @@
           "papers": 375,
           "source_cards": 367
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "9b4c3ea5a2c7e8eb0f4a781430ec7d29d133cd460bed5edf8007f1dc7aa4a27d"
     },
     {
       "id": "agentic-rl",
-      "name": "多轮智能体强化学习与长程决策",
-      "native_name": "多轮智能体强化学习与长程决策",
-      "category": "智能体",
-      "prompt": "研究领域：多轮智能体强化学习与长程决策。\n研究范围：多轮工具交互中的强化学习、信用分配与长程决策。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心对象是交互策略的学习；静态文本可验证奖励归 rlvr-reasoning，部署阶段纯搜索归 process-verification-search。\n可考虑的验证维度：交互预算匹配的成功率、奖励归因、训练稳定性与新环境泛化。",
+      "name": "Multi-turn agentic reinforcement learning and long-horizon decision making",
+      "native_name": "Multi-turn agentic reinforcement learning and long-horizon decision making",
+      "category": "Agents",
+      "prompt": "Research domain: Multi-turn agentic reinforcement learning and long-horizon decision making.\nResearch scope: reinforcement learning, credit assignment and long-horizon decision making in multi-turn tool interaction.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core object is learning the interaction policy; verifiable rewards on static text belong to rlvr-reasoning, and pure search at deployment time to process-verification-search.\nValidation dimensions to consider: success rate at matched interaction budgets, reward attribution, training stability and generalization to new environments.",
       "generation_focus": [
-        "多轮工具交互中的强化学习、信用分配与长程决策"
+        "Reinforcement learning, credit assignment, and long-horizon decision-making in multi-turn tool interactions"
       ],
-      "why_for_generation": "动作会改变后续观察和奖励，不能直接化约为单轮答案评分。",
-      "scope_boundary": "核心对象是交互策略的学习；静态文本可验证奖励归 rlvr-reasoning，部署阶段纯搜索归 process-verification-search。",
-      "validation_focus": "交互预算匹配的成功率、奖励归因、训练稳定性与新环境泛化",
+      "why_for_generation": "Actions change subsequent observations and rewards and cannot be directly reduced to single-turn answer scoring.",
+      "scope_boundary": "The core object is learning the interaction policy; verifiable rewards on static text belong to rlvr-reasoning, and pure search at deployment time to process-verification-search.",
+      "validation_focus": "success rate at matched interaction budgets, reward attribution, training stability and generalization to new environments",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "agentic-rl",
-            "name": "多轮智能体强化学习与长程决策",
+            "name": "Multi-turn agentic reinforcement learning and long-horizon decision making",
             "problems": 58,
             "insights": 53,
             "papers": 303,
@@ -111,30 +111,30 @@
           "papers": 303,
           "source_cards": 303
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "cd7506c1a7ed13f1d834e1f6aa3d042bc0295bf656f81cf8419380c463f80e49"
     },
     {
       "id": "swe-agent",
-      "name": "软件工程智能体",
-      "native_name": "软件工程智能体",
-      "category": "智能体",
-      "prompt": "研究领域：软件工程智能体。\n研究范围：真实代码仓库中的问题定位、修改、测试与任务完成。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦软件仓库任务；通用算法适应度搜索归 llm-evolutionary-heuristic-design，内核编译优化归 dl-compilers-kernels。\n可考虑的验证维度：独立测试、回归缺陷、真实任务完成率及执行成本。",
+      "name": "Software engineering agents",
+      "native_name": "Software engineering agents",
+      "category": "Agents",
+      "prompt": "Research domain: Software engineering agents.\nResearch scope: locating issues, making changes, testing and completing tasks in real code repositories.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on tasks in software repositories; general algorithm fitness search belongs to llm-evolutionary-heuristic-design, and kernel compilation optimization to dl-compilers-kernels.\nValidation dimensions to consider: independent tests, regression defects, real task completion rates and execution cost.",
       "generation_focus": [
-        "真实代码仓库中的问题定位、修改、测试与任务完成"
+        "Issue localization, modification, testing, and task completion in real code repositories"
       ],
-      "why_for_generation": "仓库依赖和回归约束提供明确且有实际价值的执行验证。",
-      "scope_boundary": "聚焦软件仓库任务；通用算法适应度搜索归 llm-evolutionary-heuristic-design，内核编译优化归 dl-compilers-kernels。",
-      "validation_focus": "独立测试、回归缺陷、真实任务完成率及执行成本",
+      "why_for_generation": "Repository dependencies and regression constraints provide explicit and practically valuable execution-based verification.",
+      "scope_boundary": "Focus on tasks in software repositories; general algorithm fitness search belongs to llm-evolutionary-heuristic-design, and kernel compilation optimization to dl-compilers-kernels.",
+      "validation_focus": "independent tests, regression defects, real task completion rates and execution cost",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "swe-agent",
-            "name": "软件工程智能体",
+            "name": "Software engineering agents",
             "problems": 67,
             "insights": 41,
             "papers": 168,
@@ -147,30 +147,30 @@
           "papers": 168,
           "source_cards": 167
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "826afcd6dc232ca62bbd86e0a7ce80613817fd05c3f9a25c1332180fac9e7d16"
     },
     {
       "id": "multi-agent-coordination",
-      "name": "LLM 多智能体协作与失败归因",
-      "native_name": "LLM 多智能体协作与失败归因",
-      "category": "智能体",
-      "prompt": "研究领域：LLM 多智能体协作与失败归因。\n研究范围：多个语言模型智能体的任务分工、通信、协调与失败归因。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：需要研究多主体交互机制；单次查询选择一个模型归 multi-llm-routing-ensemble，单体记忆归 agent-memory。\n可考虑的验证维度：总计算预算匹配的单体基线、通信消融、协作收益与错误传播。",
+      "name": "LLM multi-agent collaboration and failure attribution",
+      "native_name": "LLM multi-agent collaboration and failure attribution",
+      "category": "Agents",
+      "prompt": "Research domain: LLM multi-agent collaboration and failure attribution.\nResearch scope: task division, communication, coordination and failure attribution among multiple language-model agents.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Mechanisms of multi-agent interaction must be studied; choosing one model per query belongs to multi-llm-routing-ensemble, and single-agent memory to agent-memory.\nValidation dimensions to consider: single-agent baselines matched on total compute budget, communication ablations, collaboration gains and error propagation.",
       "generation_focus": [
-        "多个语言模型智能体的任务分工、通信、协调与失败归因"
+        "Task allocation, communication, coordination, and failure attribution among multiple language model agents"
       ],
-      "why_for_generation": "团队收益与通信开销、相关错误和责任分配相互制约，具有独立研究对象。",
-      "scope_boundary": "需要研究多主体交互机制；单次查询选择一个模型归 multi-llm-routing-ensemble，单体记忆归 agent-memory。",
-      "validation_focus": "总计算预算匹配的单体基线、通信消融、协作收益与错误传播",
+      "why_for_generation": "Team gains interact with communication overhead, correlated errors, and responsibility allocation, constituting a distinct research subject.",
+      "scope_boundary": "Mechanisms of multi-agent interaction must be studied; choosing one model per query belongs to multi-llm-routing-ensemble, and single-agent memory to agent-memory.",
+      "validation_focus": "single-agent baselines matched on total compute budget, communication ablations, collaboration gains and error propagation",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "multi-agent-coordination",
-            "name": "LLM 多智能体协作与失败归因",
+            "name": "LLM multi-agent collaboration and failure attribution",
             "problems": 108,
             "insights": 114,
             "papers": 388,
@@ -183,30 +183,30 @@
           "papers": 388,
           "source_cards": 386
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "9ea60d958a533f0e48cc1e2e813637d42e78f7a260317d8f8fee007e9218215b"
     },
     {
       "id": "agent-env-benchmark",
-      "name": "大模型智能体的真实环境评测",
-      "native_name": "大模型智能体的真实环境评测",
-      "category": "智能体",
-      "prompt": "研究领域：大模型智能体的真实环境评测。\n研究范围：真实动态环境中智能体能力的测量、任务有效性与结果核验。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：贡献应是测量或验证方法及其有效性；直接提升某类任务策略不自动构成评测方法创新。\n可考虑的验证维度：可复现状态核验、构念有效性、抗捷径性、人工判断一致性与跨环境效度。",
+      "name": "Realistic-environment evaluation of LLM agents",
+      "native_name": "Realistic-environment evaluation of LLM agents",
+      "category": "Agents",
+      "prompt": "Research domain: Realistic-environment evaluation of LLM agents.\nResearch scope: measuring agent capabilities in real, dynamic environments, task validity and outcome verification.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The contribution should be a measurement or verification method and its validity; directly improving the policy for some type of task does not by itself count as an innovation in evaluation methods.\nValidation dimensions to consider: reproducible state verification, construct validity, resistance to shortcuts, agreement with human judgment and validity across environments.",
       "generation_focus": [
-        "真实动态环境中智能体能力的测量、任务有效性与结果核验"
+        "Measurement of agent capabilities, task validity, and outcome verification in real dynamic environments"
       ],
-      "why_for_generation": "任务完成、轨迹合法性和组件贡献常被混淆，可靠测量是可复用的方法学问题。",
-      "scope_boundary": "贡献应是测量或验证方法及其有效性；直接提升某类任务策略不自动构成评测方法创新。",
-      "validation_focus": "可复现状态核验、构念有效性、抗捷径性、人工判断一致性与跨环境效度",
+      "why_for_generation": "Task completion, trajectory validity, and component contributions are often conflated; reliable measurement is a reusable methodological problem.",
+      "scope_boundary": "The contribution should be a measurement or verification method and its validity; directly improving the policy for some type of task does not by itself count as an innovation in evaluation methods.",
+      "validation_focus": "reproducible state verification, construct validity, resistance to shortcuts, agreement with human judgment and validity across environments",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "agent-env-benchmark",
-            "name": "大模型智能体的真实环境评测",
+            "name": "Realistic-environment evaluation of LLM agents",
             "problems": 142,
             "insights": 172,
             "papers": 449,
@@ -219,30 +219,30 @@
           "papers": 449,
           "source_cards": 447
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "b3a9a9e1f88f823c37a9b7e2eba194529af19a282c96fec4bbaa4a13f10a7e2c"
     },
     {
       "id": "rlvr-reasoning",
-      "name": "可验证奖励强化学习（LLM 推理 RL）",
-      "native_name": "可验证奖励强化学习（LLM 推理 RL）",
-      "category": "推理",
-      "prompt": "研究领域：可验证奖励强化学习（LLM 推理 RL）。\n研究范围：可验证奖励驱动的语言模型推理训练。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦有客观判据的文本推理后训练；偏好奖励归 preference-reward-alignment，视觉证据奖励归 multimodal-reasoning-rl。\n可考虑的验证维度：独立验证器、训练与采样预算匹配、未见任务泛化和奖励投机诊断。",
+      "name": "Reinforcement learning with verifiable rewards (RL for LLM reasoning)",
+      "native_name": "Reinforcement learning with verifiable rewards (RL for LLM reasoning)",
+      "category": "Reasoning",
+      "prompt": "Research domain: Reinforcement learning with verifiable rewards (RL for LLM reasoning).\nResearch scope: training language-model reasoning with verifiable rewards.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on post-training for text reasoning with objective criteria; preference rewards belong to preference-reward-alignment, and visual-evidence rewards to multimodal-reasoning-rl.\nValidation dimensions to consider: independent verifiers, matched training and sampling budgets, generalization to unseen tasks and diagnosis of reward hacking.",
       "generation_focus": [
-        "可验证奖励驱动的语言模型推理训练"
+        "Language model reasoning training driven by verifiable rewards"
       ],
-      "why_for_generation": "验证器质量、探索多样性和分布外推理提供可证伪的训练机制问题。",
-      "scope_boundary": "聚焦有客观判据的文本推理后训练；偏好奖励归 preference-reward-alignment，视觉证据奖励归 multimodal-reasoning-rl。",
-      "validation_focus": "独立验证器、训练与采样预算匹配、未见任务泛化和奖励投机诊断",
+      "why_for_generation": "Verifier quality, exploration diversity, and out-of-distribution reasoning yield falsifiable questions about training mechanisms.",
+      "scope_boundary": "Focus on post-training for text reasoning with objective criteria; preference rewards belong to preference-reward-alignment, and visual-evidence rewards to multimodal-reasoning-rl.",
+      "validation_focus": "independent verifiers, matched training and sampling budgets, generalization to unseen tasks and diagnosis of reward hacking",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "rlvr-reasoning",
-            "name": "可验证奖励强化学习（LLM 推理 RL）",
+            "name": "Reinforcement learning with verifiable rewards (RL for LLM reasoning)",
             "problems": 96,
             "insights": 124,
             "papers": 555,
@@ -255,30 +255,30 @@
           "papers": 555,
           "source_cards": 555
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "ca80a7302a02f49ba7cddf0a564d0837ccfa7b2186204c7f784dea03ee152639"
     },
     {
       "id": "process-verification-search",
-      "name": "过程验证与测试时搜索",
-      "native_name": "过程验证与测试时搜索",
-      "category": "推理",
-      "prompt": "研究领域：过程验证与测试时搜索。\n研究范围：中间推理步骤的验证、候选路径搜索与错误回退。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献是过程评价或搜索算子；只决定算多久归 adaptive-compute-termination，改变隐状态表示归 latent-reasoning。\n可考虑的验证维度：搜索预算匹配、步骤错误定位、验证器失效条件与最终答案准确率。",
+      "name": "Process verification and test-time search",
+      "native_name": "Process verification and test-time search",
+      "category": "Reasoning",
+      "prompt": "Research domain: Process verification and test-time search.\nResearch scope: verifying intermediate reasoning steps, searching over candidate paths and backtracking from errors.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution is a process evaluation or search operator; only deciding how long to compute belongs to adaptive-compute-termination, and changing the latent-state representation to latent-reasoning.\nValidation dimensions to consider: matched search budgets, locating step errors, failure conditions of the verifier and final-answer accuracy.",
       "generation_focus": [
-        "中间推理步骤的验证、候选路径搜索与错误回退"
+        "Verification of intermediate reasoning steps, candidate path search, and backtracking on errors"
       ],
-      "why_for_generation": "过程信号是否真正改善最终答案可以通过固定预算和错误定位实验验证。",
-      "scope_boundary": "核心贡献是过程评价或搜索算子；只决定算多久归 adaptive-compute-termination，改变隐状态表示归 latent-reasoning。",
-      "validation_focus": "搜索预算匹配、步骤错误定位、验证器失效条件与最终答案准确率",
+      "why_for_generation": "Whether process signals actually improve final answers can be verified through fixed-budget and error localization experiments.",
+      "scope_boundary": "The core contribution is a process evaluation or search operator; only deciding how long to compute belongs to adaptive-compute-termination, and changing the latent-state representation to latent-reasoning.",
+      "validation_focus": "matched search budgets, locating step errors, failure conditions of the verifier and final-answer accuracy",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "process-verification-search",
-            "name": "过程验证与测试时搜索",
+            "name": "Process verification and test-time search",
             "problems": 49,
             "insights": 35,
             "papers": 454,
@@ -291,30 +291,30 @@
           "papers": 454,
           "source_cards": 453
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "5b01922d3c69b6a015dad54a03677bbc3fa6dff1fd7a6936ebe4aaf6d132bfa0"
     },
     {
       "id": "adaptive-compute-termination",
-      "name": "输入自适应的计算终止与动态推理",
-      "native_name": "输入自适应的计算终止与动态推理",
-      "category": "推理",
-      "prompt": "研究领域：输入自适应的计算终止与动态推理。\n研究范围：按输入分配推理计算、动态深度与停止决策。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦何时继续或停止及计算分配；多模型选择归 multi-llm-routing-ensemble，搜索机制归 process-verification-search。\n可考虑的验证维度：完整质量—成本曲线、难度分布变化、决策开销及边际计算收益。",
+      "name": "Input-adaptive computation termination and dynamic inference",
+      "native_name": "Input-adaptive computation termination and dynamic inference",
+      "category": "Reasoning",
+      "prompt": "Research domain: Input-adaptive computation termination and dynamic inference.\nResearch scope: allocating inference compute per input, dynamic depth and stopping decisions.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on when to continue or stop and on compute allocation; multi-model selection belongs to multi-llm-routing-ensemble, and search mechanisms to process-verification-search.\nValidation dimensions to consider: full quality–cost curves, shifts in the difficulty distribution, decision overhead and marginal compute gains.",
       "generation_focus": [
-        "按输入分配推理计算、动态深度与停止决策"
+        "Input-dependent allocation of reasoning computation, dynamic depth, and stopping decisions"
       ],
-      "why_for_generation": "避免简单任务浪费和困难任务过早停止，有清楚的质量与成本权衡。",
-      "scope_boundary": "聚焦何时继续或停止及计算分配；多模型选择归 multi-llm-routing-ensemble，搜索机制归 process-verification-search。",
-      "validation_focus": "完整质量—成本曲线、难度分布变化、决策开销及边际计算收益",
+      "why_for_generation": "Avoiding wasted computation on simple tasks and premature stopping on difficult tasks presents a clear quality-cost tradeoff.",
+      "scope_boundary": "Focus on when to continue or stop and on compute allocation; multi-model selection belongs to multi-llm-routing-ensemble, and search mechanisms to process-verification-search.",
+      "validation_focus": "full quality–cost curves, shifts in the difficulty distribution, decision overhead and marginal compute gains",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "adaptive-compute-termination",
-            "name": "输入自适应的计算终止与动态推理",
+            "name": "Input-adaptive computation termination and dynamic inference",
             "problems": 92,
             "insights": 71,
             "papers": 609,
@@ -327,30 +327,30 @@
           "papers": 609,
           "source_cards": 609
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "120524b769e42ed3f609f62ec6681530e5a0407fc77f917ced7b71e8e0feb144"
     },
     {
       "id": "latent-reasoning",
-      "name": "隐空间连续推理",
-      "native_name": "隐空间连续推理",
-      "category": "推理",
-      "prompt": "研究领域：隐空间连续推理。\n研究范围：连续隐状态中的多步推理及显式与隐式推理转换。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献是推理状态的表示与转换；固定表示的搜索或停止策略分别归其他推理领域。\n可考虑的验证维度：任务准确率、实际算力与延迟、隐步骤因果干预和长度外推。",
+      "name": "Continuous reasoning in latent space",
+      "native_name": "Continuous reasoning in latent space",
+      "category": "Reasoning",
+      "prompt": "Research domain: Continuous reasoning in latent space.\nResearch scope: multi-step reasoning in continuous latent states and conversion between explicit and implicit reasoning.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution is the representation and conversion of reasoning states; search or stopping strategies over a fixed representation belong to the other reasoning domains.\nValidation dimensions to consider: task accuracy, actual compute and latency, causal interventions on latent steps, and length extrapolation.",
       "generation_focus": [
-        "连续隐状态中的多步推理及显式与隐式推理转换"
+        "Multi-step reasoning in continuous hidden states and transitions between explicit and implicit reasoning"
       ],
-      "why_for_generation": "推理表示本身是否需要语言化是独立问题，不能仅用输出词元减少证明成功。",
-      "scope_boundary": "核心贡献是推理状态的表示与转换；固定表示的搜索或停止策略分别归其他推理领域。",
-      "validation_focus": "任务准确率、实际算力与延迟、隐步骤因果干预和长度外推",
+      "why_for_generation": "Whether reasoning representations themselves need to be verbalized is a distinct question; reducing output tokens alone cannot demonstrate success.",
+      "scope_boundary": "The core contribution is the representation and conversion of reasoning states; search or stopping strategies over a fixed representation belong to the other reasoning domains.",
+      "validation_focus": "task accuracy, actual compute and latency, causal interventions on latent steps, and length extrapolation",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "材料偏少，结论需额外核验",
+      "coverage_note": "Limited material; conclusions require additional verification",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "latent-reasoning",
-            "name": "隐空间连续推理",
+            "name": "Continuous reasoning in latent space",
             "problems": 17,
             "insights": 14,
             "papers": 90,
@@ -363,30 +363,30 @@
           "papers": 90,
           "source_cards": 90
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "a4811e40a01228a76fe09fdbe4299bd8220a0854605a3e2ae8cc1801df2ea0aa"
     },
     {
       "id": "llm-formal-logic-reasoning",
-      "name": "语言模型的形式逻辑演绎推理",
-      "native_name": "语言模型的形式逻辑演绎推理",
-      "category": "推理",
-      "prompt": "研究领域：语言模型的形式逻辑演绎推理。\n研究范围：语言模型基于明确前提和规则的演绎推理与证明构造。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦前提接地、逻辑有效性及忠实证明；不要扩大成所有数学推理或一般奖励训练。\n可考虑的验证维度：机器可检验有效性、前提扰动、组合外推与捷径排除。",
+      "name": "Formal logical deductive reasoning in language models",
+      "native_name": "Formal logical deductive reasoning in language models",
+      "category": "Reasoning",
+      "prompt": "Research domain: Formal logical deductive reasoning in language models.\nResearch scope: deductive reasoning and proof construction by language models from explicit premises and rules.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on grounding in premises, logical validity and faithful proofs; do not broaden to all mathematical reasoning or general reward training.\nValidation dimensions to consider: machine-checkable validity, premise perturbations, compositional extrapolation and ruling out shortcuts.",
       "generation_focus": [
-        "语言模型基于明确前提和规则的演绎推理与证明构造"
+        "Deductive reasoning and proof construction by language models based on explicit premises and rules"
       ],
-      "why_for_generation": "能以规则和证明完整性核验推理，补充只看自然语言答案的测量。",
-      "scope_boundary": "聚焦前提接地、逻辑有效性及忠实证明；不要扩大成所有数学推理或一般奖励训练。",
-      "validation_focus": "机器可检验有效性、前提扰动、组合外推与捷径排除",
+      "why_for_generation": "Reasoning can be verified through rules and proof completeness, complementing measurements based solely on natural language answers.",
+      "scope_boundary": "Focus on grounding in premises, logical validity and faithful proofs; do not broaden to all mathematical reasoning or general reward training.",
+      "validation_focus": "machine-checkable validity, premise perturbations, compositional extrapolation and ruling out shortcuts",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "llm-formal-logic-reasoning",
-            "name": "语言模型的形式逻辑演绎推理",
+            "name": "Formal logical deductive reasoning in language models",
             "problems": 42,
             "insights": 69,
             "papers": 259,
@@ -399,30 +399,30 @@
           "papers": 259,
           "source_cards": 259
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "f15dc69421a91cc6bc3cc25f8f5043b11f9981690641ec1500413615afb442a3"
     },
     {
       "id": "in-context-learning",
-      "name": "上下文学习",
-      "native_name": "上下文学习",
-      "category": "学习与适配",
-      "prompt": "研究领域：上下文学习。\n研究范围：通过上下文示例完成任务学习、泛化与信息组合。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心机制发生在当前上下文内；跨任务持久记忆归 agent-memory，参数持续更新归 continual-learning。\n可考虑的验证维度：固定上下文预算、示例顺序和相关性干预、分布外查询与先验控制。",
+      "name": "In-context learning",
+      "native_name": "In-context learning",
+      "category": "Learning and adaptation",
+      "prompt": "Research domain: In-context learning.\nResearch scope: task learning, generalization and combining information through in-context examples.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core mechanism happens within the current context; persistent memory across tasks belongs to agent-memory, and continual parameter updates to continual-learning.\nValidation dimensions to consider: fixed context budgets, interventions on example order and relevance, out-of-distribution queries and control of priors.",
       "generation_focus": [
-        "通过上下文示例完成任务学习、泛化与信息组合"
+        "Task learning, generalization, and information composition through in-context examples"
       ],
-      "why_for_generation": "不更新模型参数时如何从示例获取可迁移规则，具有独立的学习机制。",
-      "scope_boundary": "核心机制发生在当前上下文内；跨任务持久记忆归 agent-memory，参数持续更新归 continual-learning。",
-      "validation_focus": "固定上下文预算、示例顺序和相关性干预、分布外查询与先验控制",
+      "why_for_generation": "Acquiring transferable rules from examples without updating model parameters involves a distinct learning mechanism.",
+      "scope_boundary": "The core mechanism happens within the current context; persistent memory across tasks belongs to agent-memory, and continual parameter updates to continual-learning.",
+      "validation_focus": "fixed context budgets, interventions on example order and relevance, out-of-distribution queries and control of priors",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "in-context-learning",
-            "name": "上下文学习",
+            "name": "In-context learning",
             "problems": 112,
             "insights": 108,
             "papers": 509,
@@ -435,30 +435,30 @@
           "papers": 509,
           "source_cards": 509
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "d7298ffcd7db1e8d0bbacd726ea043929a4d61cf2967e5a8e81d7c578b5cd93b"
     },
     {
       "id": "continual-learning",
-      "name": "持续学习与灾难性遗忘",
-      "native_name": "持续学习与灾难性遗忘",
-      "category": "学习与适配",
-      "prompt": "研究领域：持续学习与灾难性遗忘。\n研究范围：连续数据或任务下的知识更新、遗忘与能力保持。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦随时间更新参数所产生的稳定性与适应性；不将纯外部记忆维护作为唯一贡献。\n可考虑的验证维度：时间顺序合法的数据划分、前后向迁移、遗忘、存储和更新预算。",
+      "name": "Continual learning and catastrophic forgetting",
+      "native_name": "Continual learning and catastrophic forgetting",
+      "category": "Learning and adaptation",
+      "prompt": "Research domain: Continual learning and catastrophic forgetting.\nResearch scope: updating knowledge, forgetting and retaining capabilities under sequential data or tasks.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on the stability and adaptivity that arise from updating parameters over time; do not make maintaining a purely external memory the sole contribution.\nValidation dimensions to consider: data splits that respect temporal order, forward and backward transfer, forgetting, storage and update budgets.",
       "generation_focus": [
-        "连续数据或任务下的知识更新、遗忘与能力保持"
+        "Knowledge updating, forgetting, and capability retention under sequential data or tasks"
       ],
-      "why_for_generation": "持续更新是长期部署的基础问题，成熟度不等于缺少研究价值。",
-      "scope_boundary": "聚焦随时间更新参数所产生的稳定性与适应性；不将纯外部记忆维护作为唯一贡献。",
-      "validation_focus": "时间顺序合法的数据划分、前后向迁移、遗忘、存储和更新预算",
+      "why_for_generation": "Continual updating is a fundamental problem for long-term deployment; maturity does not imply a lack of research value.",
+      "scope_boundary": "Focus on the stability and adaptivity that arise from updating parameters over time; do not make maintaining a purely external memory the sole contribution.",
+      "validation_focus": "data splits that respect temporal order, forward and backward transfer, forgetting, storage and update budgets",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "continual-learning",
-            "name": "持续学习与灾难性遗忘",
+            "name": "Continual learning and catastrophic forgetting",
             "problems": 196,
             "insights": 246,
             "papers": 1837,
@@ -471,30 +471,30 @@
           "papers": 1837,
           "source_cards": 1837
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "3c4c2f2340888bde6b6bf6e85a184bd3a7a07e9bf5c0dd60bf17241afe341765"
     },
     {
       "id": "knowledge-distillation",
-      "name": "知识蒸馏与紧凑学生模型构建",
-      "native_name": "知识蒸馏与紧凑学生模型构建",
-      "category": "学习与适配",
-      "prompt": "研究领域：知识蒸馏与紧凑学生模型构建。\n研究范围：教师知识向紧凑学生模型的迁移与监督选择。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：需要明确教师—学生知识传递机制；无教师删参数归 network-pruning，只改变更新子空间归 peft-structural-sparse-adaptation。\n可考虑的验证维度：同训练数据与预算的无蒸馏基线、学生实际效率、教师错误继承和跨分布表现。",
+      "name": "Knowledge distillation and compact student model construction",
+      "native_name": "Knowledge distillation and compact student model construction",
+      "category": "Learning and adaptation",
+      "prompt": "Research domain: Knowledge distillation and compact student model construction.\nResearch scope: transferring teacher knowledge to compact student models and choosing the supervision.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: A clear teacher-to-student knowledge-transfer mechanism is required; removing parameters without a teacher belongs to network-pruning, and only changing the update subspace to peft-structural-sparse-adaptation.\nValidation dimensions to consider: no-distillation baselines with the same training data and budget, the student's actual efficiency, inheritance of teacher errors and performance across distributions.",
       "generation_focus": [
-        "教师知识向紧凑学生模型的迁移与监督选择"
+        "Transfer of teacher knowledge to compact student models and supervision selection"
       ],
-      "why_for_generation": "教师信号可靠性、跨架构差异和学生容量决定迁移收益。",
-      "scope_boundary": "需要明确教师—学生知识传递机制；无教师删参数归 network-pruning，只改变更新子空间归 peft-structural-sparse-adaptation。",
-      "validation_focus": "同训练数据与预算的无蒸馏基线、学生实际效率、教师错误继承和跨分布表现",
+      "why_for_generation": "Teacher signal reliability, cross-architecture differences, and student capacity determine transfer gains.",
+      "scope_boundary": "A clear teacher-to-student knowledge-transfer mechanism is required; removing parameters without a teacher belongs to network-pruning, and only changing the update subspace to peft-structural-sparse-adaptation.",
+      "validation_focus": "no-distillation baselines with the same training data and budget, the student's actual efficiency, inheritance of teacher errors and performance across distributions",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "knowledge-distillation",
-            "name": "知识蒸馏与紧凑学生模型构建",
+            "name": "Knowledge distillation and compact student model construction",
             "problems": 175,
             "insights": 191,
             "papers": 1063,
@@ -507,30 +507,30 @@
           "papers": 1063,
           "source_cards": 1062
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "785ca39782799c04c3033da446e040ec59b63d3ea1e5ba6b8791cc4c1420ab01"
     },
     {
       "id": "peft-structural-sparse-adaptation",
-      "name": "参数高效微调的结构化参数化与稀疏更新",
-      "native_name": "参数高效微调的结构化参数化与稀疏更新",
-      "category": "学习与适配",
-      "prompt": "研究领域：参数高效微调的结构化参数化与稀疏更新。\n研究范围：预训练模型适配中的结构化参数化、低维或稀疏更新。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦更新哪些参数及如何参数化；永久压缩推理网络归 network-pruning，多阶段遗忘机制归 continual-learning。\n可考虑的验证维度：可训练参数与优化器内存、全量微调基线、适配泛化和能力保持。",
+      "name": "Structured parameterization and sparse updates in parameter-efficient fine-tuning",
+      "native_name": "Structured parameterization and sparse updates in parameter-efficient fine-tuning",
+      "category": "Learning and adaptation",
+      "prompt": "Research domain: Structured parameterization and sparse updates in parameter-efficient fine-tuning.\nResearch scope: structured parameterization and low-dimensional or sparse updates when adapting pretrained models.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on which parameters to update and how to parameterize them; permanently compressing the inference network belongs to network-pruning, and multi-stage forgetting mechanisms to continual-learning.\nValidation dimensions to consider: trainable parameters and optimizer memory, full fine-tuning baselines, generalization of the adaptation, and capability retention.",
       "generation_focus": [
-        "预训练模型适配中的结构化参数化、低维或稀疏更新"
+        "Structured parameterization and low-dimensional or sparse updates in pretrained model adaptation"
       ],
-      "why_for_generation": "在少量可训练参数下保留表达力与迁移能力，有独立的约束优化对象。",
-      "scope_boundary": "聚焦更新哪些参数及如何参数化；永久压缩推理网络归 network-pruning，多阶段遗忘机制归 continual-learning。",
-      "validation_focus": "可训练参数与优化器内存、全量微调基线、适配泛化和能力保持",
+      "why_for_generation": "Preserving expressivity and transfer capability with few trainable parameters constitutes a distinct constrained optimization problem.",
+      "scope_boundary": "Focus on which parameters to update and how to parameterize them; permanently compressing the inference network belongs to network-pruning, and multi-stage forgetting mechanisms to continual-learning.",
+      "validation_focus": "trainable parameters and optimizer memory, full fine-tuning baselines, generalization of the adaptation, and capability retention",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "peft-structural-sparse-adaptation",
-            "name": "参数高效微调的结构化参数化与稀疏更新",
+            "name": "Structured parameterization and sparse updates in parameter-efficient fine-tuning",
             "problems": 101,
             "insights": 65,
             "papers": 972,
@@ -543,30 +543,30 @@
           "papers": 972,
           "source_cards": 971
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "5cd269e2bff973125b4e319ca8b95f2b9b6e837edeaab056a4cea92df9fdc137"
     },
     {
       "id": "generative-synthetic-data",
-      "name": "生成模型合成训练数据与标注",
-      "native_name": "生成模型合成训练数据与标注",
-      "category": "学习与适配",
-      "prompt": "研究领域：生成模型合成训练数据与标注。\n研究范围：生成训练数据和标注的有效性、覆盖、多样性与反馈循环。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献应是训练数据的产生、选择或利用；通用生成质量评价归 generative-evaluation。\n可考虑的验证维度：冻结的真实测试集、污染检查、等预算真实数据基线和多轮生成反馈。",
+      "name": "Synthetic training data and annotations from generative models",
+      "native_name": "Synthetic training data and annotations from generative models",
+      "category": "Learning and adaptation",
+      "prompt": "Research domain: Synthetic training data and annotations from generative models.\nResearch scope: effectiveness, coverage, diversity and feedback loops of generated training data and annotations.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution should be producing, selecting or using training data; evaluating general generation quality belongs to generative-evaluation.\nValidation dimensions to consider: frozen real test sets, contamination checks, real-data baselines at equal budgets, and multi-round generation feedback.",
       "generation_focus": [
-        "生成训练数据和标注的有效性、覆盖、多样性与反馈循环"
+        "Effectiveness, coverage, diversity, and feedback loops in generated training data and annotations"
       ],
-      "why_for_generation": "合成样本数量不等于学习收益，数据质量和分布覆盖仍需直接实验。",
-      "scope_boundary": "核心贡献应是训练数据的产生、选择或利用；通用生成质量评价归 generative-evaluation。",
-      "validation_focus": "冻结的真实测试集、污染检查、等预算真实数据基线和多轮生成反馈",
+      "why_for_generation": "The number of synthetic samples does not equate to learning gains; data quality and distribution coverage still require direct experimentation.",
+      "scope_boundary": "The core contribution should be producing, selecting or using training data; evaluating general generation quality belongs to generative-evaluation.",
+      "validation_focus": "frozen real test sets, contamination checks, real-data baselines at equal budgets, and multi-round generation feedback",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "generative-synthetic-data",
-            "name": "生成模型合成训练数据与标注",
+            "name": "Synthetic training data and annotations from generative models",
             "problems": 226,
             "insights": 276,
             "papers": 663,
@@ -579,30 +579,30 @@
           "papers": 663,
           "source_cards": 659
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "ba1a34dcb6a943ca3b243ebb749f389cf3b308f5d3878104c3bffbb4328970b6"
     },
     {
       "id": "practical-adaptive-optimizers",
-      "name": "实用自适应优化器与学习率、批大小自动设置",
-      "native_name": "实用自适应优化器与学习率、批大小自动设置",
-      "category": "训练与理论",
-      "prompt": "研究领域：实用自适应优化器与学习率、批大小自动设置。\n研究范围：自适应优化器及学习率、批大小的自动设置。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献是可执行的优化或超参数适应规则；仅解释学习路径归 training-dynamics-feature-learning。\n可考虑的验证维度：强优化器基线、公平调参预算、不同架构迁移、实际耗时与稳定性。",
+      "name": "Practical adaptive optimizers and automatic setting of learning rates and batch sizes",
+      "native_name": "Practical adaptive optimizers and automatic setting of learning rates and batch sizes",
+      "category": "Training and theory",
+      "prompt": "Research domain: Practical adaptive optimizers and automatic setting of learning rates and batch sizes.\nResearch scope: adaptive optimizers and automatic setting of the learning rate and batch size.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution is an executable optimization or hyperparameter-adaptation rule; only explaining the learning path belongs to training-dynamics-feature-learning.\nValidation dimensions to consider: strong optimizer baselines, fair tuning budgets, transfer across architectures, actual wall-clock time and stability.",
       "generation_focus": [
-        "自适应优化器及学习率、批大小的自动设置"
+        "Adaptive optimizers and automatic learning rate and batch size configuration"
       ],
-      "why_for_generation": "减少调参并改善实际训练效率具有明确价值，需区分步数与墙钟成本。",
-      "scope_boundary": "核心贡献是可执行的优化或超参数适应规则；仅解释学习路径归 training-dynamics-feature-learning。",
-      "validation_focus": "强优化器基线、公平调参预算、不同架构迁移、实际耗时与稳定性",
+      "why_for_generation": "Reducing hyperparameter tuning and improving practical training efficiency have clear value; step counts must be distinguished from wall-clock costs.",
+      "scope_boundary": "The core contribution is an executable optimization or hyperparameter-adaptation rule; only explaining the learning path belongs to training-dynamics-feature-learning.",
+      "validation_focus": "strong optimizer baselines, fair tuning budgets, transfer across architectures, actual wall-clock time and stability",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "practical-adaptive-optimizers",
-            "name": "实用自适应优化器与学习率、批大小自动设置",
+            "name": "Practical adaptive optimizers and automatic setting of learning rates and batch sizes",
             "problems": 145,
             "insights": 96,
             "papers": 524,
@@ -615,30 +615,30 @@
           "papers": 524,
           "source_cards": 524
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "d3c03a2a7d2beba56ba10ea275c09ad9ef6b7e179b6723f22b7bb2c889ab814a"
     },
     {
       "id": "training-dynamics-feature-learning",
-      "name": "神经网络训练动力学与特征学习",
-      "native_name": "神经网络训练动力学与特征学习",
-      "category": "训练与理论",
-      "prompt": "研究领域：神经网络训练动力学与特征学习。\n研究范围：神经网络训练过程、特征形成及其可学习性。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦优化轨迹、特征演化或收敛条件；纯表示存在性归 network-expressivity，规模经验外推归 neural-scaling-laws。\n可考虑的验证维度：可检验假设、受控机制实验、理论条件及有限宽度或真实模型适用边界。",
+      "name": "Neural network training dynamics and feature learning",
+      "native_name": "Neural network training dynamics and feature learning",
+      "category": "Training and theory",
+      "prompt": "Research domain: Neural network training dynamics and feature learning.\nResearch scope: the training process of neural networks, how features form, and their learnability.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on optimization trajectories, feature evolution or convergence conditions; the mere existence of representations belongs to network-expressivity, and empirical extrapolation across scale to neural-scaling-laws.\nValidation dimensions to consider: testable hypotheses, controlled mechanism experiments, theoretical conditions, and the limits of applicability at finite width or in real models.",
       "generation_focus": [
-        "神经网络训练过程、特征形成及其可学习性"
+        "Neural network training dynamics, feature formation, and learnability"
       ],
-      "why_for_generation": "模型能表达一个函数不说明训练会学到它，训练路径是独立研究层次。",
-      "scope_boundary": "聚焦优化轨迹、特征演化或收敛条件；纯表示存在性归 network-expressivity，规模经验外推归 neural-scaling-laws。",
-      "validation_focus": "可检验假设、受控机制实验、理论条件及有限宽度或真实模型适用边界",
+      "why_for_generation": "A model's ability to represent a function does not imply that training will learn it; training trajectories constitute a distinct level of research.",
+      "scope_boundary": "Focus on optimization trajectories, feature evolution or convergence conditions; the mere existence of representations belongs to network-expressivity, and empirical extrapolation across scale to neural-scaling-laws.",
+      "validation_focus": "testable hypotheses, controlled mechanism experiments, theoretical conditions, and the limits of applicability at finite width or in real models",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "training-dynamics-feature-learning",
-            "name": "神经网络训练动力学与特征学习",
+            "name": "Neural network training dynamics and feature learning",
             "problems": 90,
             "insights": 110,
             "papers": 485,
@@ -651,30 +651,30 @@
           "papers": 485,
           "source_cards": 485
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "c8bfb43a83bafa7acb2f9b2ba9c90cc1787eec7abfc3d82e704b606cce4dd1f1"
     },
     {
       "id": "network-expressivity",
-      "name": "神经网络与Transformer的表达能力 / 循环（权重共享深度）Transformer",
-      "native_name": "神经网络与Transformer的表达能力 / 循环（权重共享深度）Transformer",
-      "category": "训练与理论",
-      "prompt": "研究领域：神经网络与Transformer的表达能力 / 循环（权重共享深度）Transformer。\n研究范围：神经网络和 Transformer 的表达能力、深宽权衡与权重共享。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦函数或算法的可表示性；训练可达性归 training-dynamics-feature-learning，经验算力配置归 neural-scaling-laws。\n可考虑的验证维度：明确函数类与误差标准、构造或上下界、反例及规模受控的验证。",
+      "name": "Expressive power of neural networks and Transformers / looped (weight-shared depth) Transformers",
+      "native_name": "Expressive power of neural networks and Transformers / looped (weight-shared depth) Transformers",
+      "category": "Training and theory",
+      "prompt": "Research domain: Expressive power of neural networks and Transformers / looped (weight-shared depth) Transformers.\nResearch scope: expressivity of neural networks and Transformers, depth–width trade-offs and weight sharing.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on which functions or algorithms can be represented; whether training can reach them belongs to training-dynamics-feature-learning, and empirical compute allocation to neural-scaling-laws.\nValidation dimensions to consider: explicit function classes and error criteria, constructions or upper and lower bounds, counterexamples and scale-controlled verification.",
       "generation_focus": [
-        "神经网络和 Transformer 的表达能力、深宽权衡与权重共享"
+        "Expressivity, depth-width tradeoffs, and weight sharing in neural networks and Transformer"
       ],
-      "why_for_generation": "容量边界与结构优势可以用构造、下界或反例进行严格研究。",
-      "scope_boundary": "聚焦函数或算法的可表示性；训练可达性归 training-dynamics-feature-learning，经验算力配置归 neural-scaling-laws。",
-      "validation_focus": "明确函数类与误差标准、构造或上下界、反例及规模受控的验证",
+      "why_for_generation": "Capacity limits and structural advantages can be rigorously studied through constructions, lower bounds, or counterexamples.",
+      "scope_boundary": "Focus on which functions or algorithms can be represented; whether training can reach them belongs to training-dynamics-feature-learning, and empirical compute allocation to neural-scaling-laws.",
+      "validation_focus": "explicit function classes and error criteria, constructions or upper and lower bounds, counterexamples and scale-controlled verification",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "network-expressivity",
-            "name": "神经网络与Transformer的表达能力 / 循环（权重共享深度）Transformer",
+            "name": "Expressive power of neural networks and Transformers / looped (weight-shared depth) Transformers",
             "problems": 138,
             "insights": 137,
             "papers": 412,
@@ -687,30 +687,30 @@
           "papers": 412,
           "source_cards": 412
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "9822597a045fbf109342057546fbde83edcc5faa2c60241cef1ede2a54068f78"
     },
     {
       "id": "neural-scaling-laws",
-      "name": "神经缩放律",
-      "native_name": "神经缩放律",
-      "category": "训练与理论",
-      "prompt": "研究领域：神经缩放律。\n研究范围：模型、数据和计算规模变化下的性能规律与外推。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦跨规模统计规律和预算分配；不把单个优化器改进或纯容量定理作为缩放规律。\n可考虑的验证维度：留出规模外推、拟合不确定性、数据与架构混杂控制及训练/推理成本。",
+      "name": "Neural scaling laws",
+      "native_name": "Neural scaling laws",
+      "category": "Training and theory",
+      "prompt": "Research domain: Neural scaling laws.\nResearch scope: performance regularities and extrapolation as model, data and compute scale change.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on statistical regularities across scale and on budget allocation; do not treat a single optimizer improvement or a pure capacity theorem as a scaling law.\nValidation dimensions to consider: extrapolation to held-out scales, uncertainty of fits, control of data and architecture confounds, and training/inference cost.",
       "generation_focus": [
-        "模型、数据和计算规模变化下的性能规律与外推"
+        "Performance laws and extrapolation across model, data, and compute scales"
       ],
-      "why_for_generation": "小规模实验能否可靠指导更大规模决策具有独立实用和科学价值。",
-      "scope_boundary": "聚焦跨规模统计规律和预算分配；不把单个优化器改进或纯容量定理作为缩放规律。",
-      "validation_focus": "留出规模外推、拟合不确定性、数据与架构混杂控制及训练/推理成本",
+      "why_for_generation": "Whether small-scale experiments can reliably guide larger-scale decisions has distinct practical and scientific value.",
+      "scope_boundary": "Focus on statistical regularities across scale and on budget allocation; do not treat a single optimizer improvement or a pure capacity theorem as a scaling law.",
+      "validation_focus": "extrapolation to held-out scales, uncertainty of fits, control of data and architecture confounds, and training/inference cost",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "neural-scaling-laws",
-            "name": "神经缩放律",
+            "name": "Neural scaling laws",
             "problems": 51,
             "insights": 68,
             "papers": 203,
@@ -723,30 +723,30 @@
           "papers": 203,
           "source_cards": 202
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "8cda00626b99d290456a10558ca80eb5f30790000436b78b9bd36217b39bd84e"
     },
     {
       "id": "speculative-decoding",
-      "name": "投机解码与 LLM 解码加速",
-      "native_name": "投机解码与 LLM 解码加速",
-      "category": "效率与系统",
-      "prompt": "研究领域：投机解码与 LLM 解码加速。\n研究范围：自回归生成中的草稿、验证与并行解码加速。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦解码算法与分布保持；决定是否继续思考归 adaptive-compute-termination，内核实现归 dl-compilers-kernels。\n可考虑的验证维度：分布或质量保持、端到端延迟、负载与批量变化及草稿额外成本。",
+      "name": "Speculative decoding and LLM decoding acceleration",
+      "native_name": "Speculative decoding and LLM decoding acceleration",
+      "category": "Efficiency and systems",
+      "prompt": "Research domain: Speculative decoding and LLM decoding acceleration.\nResearch scope: drafting, verification and parallel decoding to accelerate autoregressive generation.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on decoding algorithms and preserving the distribution; deciding whether to keep thinking belongs to adaptive-compute-termination, and kernel implementation to dl-compilers-kernels.\nValidation dimensions to consider: preservation of the distribution or quality, end-to-end latency, changes in load and batch size, and the extra cost of drafting.",
       "generation_focus": [
-        "自回归生成中的草稿、验证与并行解码加速"
+        "Drafting, verification, and parallel decoding acceleration in autoregressive generation"
       ],
-      "why_for_generation": "目标是缩短解码关键路径，收益依赖接受率和硬件开销而非词元数。",
-      "scope_boundary": "聚焦解码算法与分布保持；决定是否继续思考归 adaptive-compute-termination，内核实现归 dl-compilers-kernels。",
-      "validation_focus": "分布或质量保持、端到端延迟、负载与批量变化及草稿额外成本",
+      "why_for_generation": "The objective is to shorten the decoding critical path; gains depend on acceptance rates and hardware overhead rather than token counts.",
+      "scope_boundary": "Focus on decoding algorithms and preserving the distribution; deciding whether to keep thinking belongs to adaptive-compute-termination, and kernel implementation to dl-compilers-kernels.",
+      "validation_focus": "preservation of the distribution or quality, end-to-end latency, changes in load and batch size, and the extra cost of drafting",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "speculative-decoding",
-            "name": "投机解码与 LLM 解码加速",
+            "name": "Speculative decoding and LLM decoding acceleration",
             "problems": 35,
             "insights": 25,
             "papers": 261,
@@ -759,30 +759,30 @@
           "papers": 261,
           "source_cards": 261
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "aa62a6420689904dda856230407f5d295d1aa88bfbafc04ee2cac95e65ffb59f"
     },
     {
       "id": "multi-llm-routing-ensemble",
-      "name": "多模型路由、级联与集成",
-      "native_name": "多模型路由、级联与集成",
-      "category": "效率与系统",
-      "prompt": "研究领域：多模型路由、级联与集成。\n研究范围：多模型路由、级联、集成与按查询选择能力。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦模型选择和响应组合；有状态团队通信归 multi-agent-coordination，单模型停止归 adaptive-compute-termination。\n可考虑的验证维度：质量—成本曲线、路由开销、模型池变动、查询分布偏移和强简单基线。",
+      "name": "Multi-model routing, cascading and ensembling",
+      "native_name": "Multi-model routing, cascading and ensembling",
+      "category": "Efficiency and systems",
+      "prompt": "Research domain: Multi-model routing, cascading and ensembling.\nResearch scope: multi-model routing, cascades, ensembles and per-query capability selection.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on model selection and combining responses; stateful team communication belongs to multi-agent-coordination, and stopping a single model to adaptive-compute-termination.\nValidation dimensions to consider: quality–cost curves, routing overhead, changes in the model pool, shifts in the query distribution, and strong simple baselines.",
       "generation_focus": [
-        "多模型路由、级联、集成与按查询选择能力"
+        "Multi-model routing, cascading, ensembling, and capability selection per query"
       ],
-      "why_for_generation": "模型池的能力和成本异质性引出选择与组合问题，有别于多主体协作。",
-      "scope_boundary": "聚焦模型选择和响应组合；有状态团队通信归 multi-agent-coordination，单模型停止归 adaptive-compute-termination。",
-      "validation_focus": "质量—成本曲线、路由开销、模型池变动、查询分布偏移和强简单基线",
+      "why_for_generation": "Heterogeneity in model pool capabilities and costs introduces selection and combination problems distinct from multi-agent collaboration.",
+      "scope_boundary": "Focus on model selection and combining responses; stateful team communication belongs to multi-agent-coordination, and stopping a single model to adaptive-compute-termination.",
+      "validation_focus": "quality–cost curves, routing overhead, changes in the model pool, shifts in the query distribution, and strong simple baselines",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "材料偏少，结论需额外核验",
+      "coverage_note": "Limited material; conclusions require additional verification",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "multi-llm-routing-ensemble",
-            "name": "多模型路由、级联与集成",
+            "name": "Multi-model routing, cascading and ensembling",
             "problems": 13,
             "insights": 27,
             "papers": 214,
@@ -795,30 +795,30 @@
           "papers": 214,
           "source_cards": 214
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "83afc7c0d059bdf6934a04a973cbb1852561800fe9bc6f0a9fb91c61f4cbc62b"
     },
     {
       "id": "network-pruning",
-      "name": "网络剪枝与稀疏化",
-      "native_name": "网络剪枝与稀疏化",
-      "category": "效率与系统",
-      "prompt": "研究领域：网络剪枝与稀疏化。\n研究范围：网络结构或连接的裁剪、稀疏化及可兑现的压缩收益。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦推理网络结构的删除或稀疏化；仅限制训练更新归 PEFT，教师监督迁移归蒸馏。\n可考虑的验证维度：真实延迟和内存、稀疏内核支持、重训练预算与质量下降。",
+      "name": "Network pruning and sparsification",
+      "native_name": "Network pruning and sparsification",
+      "category": "Efficiency and systems",
+      "prompt": "Research domain: Network pruning and sparsification.\nResearch scope: pruning and sparsifying network structure or connections, and compression gains that can actually be realized.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on removing or sparsifying the structure of the inference network; only restricting training updates belongs to PEFT, and transferring teacher supervision to distillation.\nValidation dimensions to consider: real latency and memory, sparse-kernel support, retraining budget and loss of quality.",
       "generation_focus": [
-        "网络结构或连接的裁剪、稀疏化及可兑现的压缩收益"
+        "Pruning and sparsification of network structures or connections and realizable compression gains"
       ],
-      "why_for_generation": "参数或 FLOPs 减少常不能转化成真实加速，结构约束与质量保持仍值得研究。",
-      "scope_boundary": "聚焦推理网络结构的删除或稀疏化；仅限制训练更新归 PEFT，教师监督迁移归蒸馏。",
-      "validation_focus": "真实延迟和内存、稀疏内核支持、重训练预算与质量下降",
+      "why_for_generation": "Reductions in parameters or FLOPs often fail to translate into actual speedups; structural constraints and quality preservation remain worth studying.",
+      "scope_boundary": "Focus on removing or sparsifying the structure of the inference network; only restricting training updates belongs to PEFT, and transferring teacher supervision to distillation.",
+      "validation_focus": "real latency and memory, sparse-kernel support, retraining budget and loss of quality",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "network-pruning",
-            "name": "网络剪枝与稀疏化",
+            "name": "Network pruning and sparsification",
             "problems": 115,
             "insights": 103,
             "papers": 1002,
@@ -831,30 +831,30 @@
           "papers": 1002,
           "source_cards": 1002
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "737dd6cd27dc078002a73df693407cd1b2f23e224944cbb323420f99119251e7"
     },
     {
       "id": "dl-compilers-kernels",
-      "name": "深度学习编译、高性能算子与快速卷积算法",
-      "native_name": "深度学习编译、高性能算子与快速卷积算法",
-      "category": "效率与系统",
-      "prompt": "研究领域：深度学习编译、高性能算子与快速卷积算法。\n研究范围：深度学习编译、算子实现、张量程序搜索与硬件适配。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献是编译或算子执行性能；高层仓库修复归 swe-agent，通用算法演化归 llm-evolutionary-heuristic-design。\n可考虑的验证维度：数值正确性、强库实现基线、真实硬件测量、编译搜索成本与形状泛化。",
+      "name": "Deep learning compilation, high-performance kernels and fast convolution algorithms",
+      "native_name": "Deep learning compilation, high-performance kernels and fast convolution algorithms",
+      "category": "Efficiency and systems",
+      "prompt": "Research domain: Deep learning compilation, high-performance kernels and fast convolution algorithms.\nResearch scope: deep learning compilation, kernel implementation, tensor program search and hardware adaptation.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution is compilation or kernel execution performance; high-level repository fixes belong to swe-agent, and general algorithm evolution to llm-evolutionary-heuristic-design.\nValidation dimensions to consider: numerical correctness, strong library baselines, measurements on real hardware, compile-search cost and generalization across shapes.",
       "generation_focus": [
-        "深度学习编译、算子实现、张量程序搜索与硬件适配"
+        "Deep learning compilation, operator implementation, tensor program search, and hardware adaptation"
       ],
-      "why_for_generation": "数据移动、调度和硬件依赖为实际系统效率提供独立研究对象。",
-      "scope_boundary": "核心贡献是编译或算子执行性能；高层仓库修复归 swe-agent，通用算法演化归 llm-evolutionary-heuristic-design。",
-      "validation_focus": "数值正确性、强库实现基线、真实硬件测量、编译搜索成本与形状泛化",
+      "why_for_generation": "Data movement, scheduling, and hardware dependencies constitute distinct research subjects for practical system efficiency.",
+      "scope_boundary": "The core contribution is compilation or kernel execution performance; high-level repository fixes belong to swe-agent, and general algorithm evolution to llm-evolutionary-heuristic-design.",
+      "validation_focus": "numerical correctness, strong library baselines, measurements on real hardware, compile-search cost and generalization across shapes",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "dl-compilers-kernels",
-            "name": "深度学习编译、高性能算子与快速卷积算法",
+            "name": "Deep learning compilation, high-performance kernels and fast convolution algorithms",
             "problems": 37,
             "insights": 33,
             "papers": 119,
@@ -867,30 +867,30 @@
           "papers": 119,
           "source_cards": 119
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "5297575db5d639dcdebd91ae1ee7e1d361ce049ad8bf0305b7cc6248395fd0aa"
     },
     {
       "id": "discrete-diffusion",
-      "name": "离散扩散与离散流（含扩散语言模型）",
-      "native_name": "离散扩散与离散流（含扩散语言模型）",
-      "category": "生成与三维视觉",
-      "prompt": "研究领域：离散扩散与离散流（含扩散语言模型）。\n研究范围：离散扩散和离散流的生成建模、训练与推断。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦离散状态生成过程；连续图像条件引导归 diffusion-guidance，局部编辑任务归 consistent-local-editing。\n可考虑的验证维度：质量与并行速度、依赖一致性、采样成本及匹配预算的自回归基线。",
+      "name": "Discrete diffusion and discrete flows (including diffusion language models)",
+      "native_name": "Discrete diffusion and discrete flows (including diffusion language models)",
+      "category": "Generation and three-dimensional vision",
+      "prompt": "Research domain: Discrete diffusion and discrete flows (including diffusion language models).\nResearch scope: generative modelling, training and inference with discrete diffusion and discrete flows.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on generative processes over discrete states; conditional guidance for continuous images belongs to diffusion-guidance, and local editing tasks to consistent-local-editing.\nValidation dimensions to consider: quality and parallel speed, dependency consistency, sampling cost, and autoregressive baselines at matched budgets.",
       "generation_focus": [
-        "离散扩散和离散流的生成建模、训练与推断"
+        "Generative modeling, training, and inference for discrete diffusion and discrete flows"
       ],
-      "why_for_generation": "离散状态上的非自回归生成具有与连续视觉扩散不同的依赖和概率结构。",
-      "scope_boundary": "聚焦离散状态生成过程；连续图像条件引导归 diffusion-guidance，局部编辑任务归 consistent-local-editing。",
-      "validation_focus": "质量与并行速度、依赖一致性、采样成本及匹配预算的自回归基线",
+      "why_for_generation": "Non-autoregressive generation over discrete states has dependency and probabilistic structures distinct from continuous visual diffusion.",
+      "scope_boundary": "Focus on generative processes over discrete states; conditional guidance for continuous images belongs to diffusion-guidance, and local editing tasks to consistent-local-editing.",
+      "validation_focus": "quality and parallel speed, dependency consistency, sampling cost, and autoregressive baselines at matched budgets",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "discrete-diffusion",
-            "name": "离散扩散与离散流（含扩散语言模型）",
+            "name": "Discrete diffusion and discrete flows (including diffusion language models)",
             "problems": 92,
             "insights": 88,
             "papers": 393,
@@ -903,30 +903,30 @@
           "papers": 393,
           "source_cards": 393
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "2edbcbdb79c7ae775260214a53bdf73ab968d5cb6e1d10dc303994dba262d3f8"
     },
     {
       "id": "diffusion-guidance",
-      "name": "扩散模型的条件引导",
-      "native_name": "扩散模型的条件引导",
-      "category": "生成与三维视觉",
-      "prompt": "研究领域：扩散模型的条件引导。\n研究范围：扩散和流模型的条件引导、目标分布与采样轨迹控制。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献是引导规则或目标分布控制；特定图像区域的保持与编辑归 consistent-local-editing。\n可考虑的验证维度：条件遵循、质量、多样性、实际采样成本与分布偏差。",
+      "name": "Conditional guidance for diffusion models",
+      "native_name": "Conditional guidance for diffusion models",
+      "category": "Generation and three-dimensional vision",
+      "prompt": "Research domain: Conditional guidance for diffusion models.\nResearch scope: conditional guidance, target distributions and sampling-trajectory control for diffusion and flow models.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution is a guidance rule or control of the target distribution; preserving and editing specific image regions belongs to consistent-local-editing.\nValidation dimensions to consider: condition adherence, quality, diversity, actual sampling cost and distribution bias.",
       "generation_focus": [
-        "扩散和流模型的条件引导、目标分布与采样轨迹控制"
+        "Conditional guidance, target distributions, and sampling trajectory control in diffusion and flow models"
       ],
-      "why_for_generation": "条件遵循与分布覆盖之间的偏差有清楚的采样机制与可检验权衡。",
-      "scope_boundary": "核心贡献是引导规则或目标分布控制；特定图像区域的保持与编辑归 consistent-local-editing。",
-      "validation_focus": "条件遵循、质量、多样性、实际采样成本与分布偏差",
+      "why_for_generation": "The bias between condition adherence and distribution coverage involves clear sampling mechanisms and testable tradeoffs.",
+      "scope_boundary": "The core contribution is a guidance rule or control of the target distribution; preserving and editing specific image regions belongs to consistent-local-editing.",
+      "validation_focus": "condition adherence, quality, diversity, actual sampling cost and distribution bias",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "diffusion-guidance",
-            "name": "扩散模型的条件引导",
+            "name": "Conditional guidance for diffusion models",
             "problems": 42,
             "insights": 36,
             "papers": 194,
@@ -939,30 +939,30 @@
           "papers": 194,
           "source_cards": 194
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "15b93cfce959920712736a9af99680bf575e776c05ed1900c1da76dc63c53488"
     },
     {
       "id": "consistent-local-editing",
-      "name": "局部一致编辑：二维图像与已重建三维场景",
-      "native_name": "局部一致编辑：二维图像与已重建三维场景",
-      "category": "生成与三维视觉",
-      "prompt": "研究领域：局部一致编辑：二维图像与已重建三维场景。\n研究范围：二维图像和已重建三维场景的局部可控编辑与非目标区域保持。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦编辑后的局部保持和一致性；从观测恢复原场景归 dynamic-scene-reconstruction，通用采样引导归 diffusion-guidance。\n可考虑的验证维度：目标修改成功率、非目标区域变化、身份/结构保持及多视角一致性。",
+      "name": "Consistent local editing: 2D images and reconstructed 3D scenes",
+      "native_name": "Consistent local editing: 2D images and reconstructed 3D scenes",
+      "category": "Generation and three-dimensional vision",
+      "prompt": "Research domain: Consistent local editing: 2D images and reconstructed 3D scenes.\nResearch scope: controllable local editing of 2D images and reconstructed 3D scenes while preserving non-target regions.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on local preservation and consistency after editing; recovering the original scene from observations belongs to dynamic-scene-reconstruction, and general sampling guidance to diffusion-guidance.\nValidation dimensions to consider: success of the target edit, change in non-target regions, identity/structure preservation and multi-view consistency.",
       "generation_focus": [
-        "二维图像和已重建三维场景的局部可控编辑与非目标区域保持"
+        "Controllable local editing and preservation of non-target regions in two-dimensional images and reconstructed three-dimensional scenes"
       ],
-      "why_for_generation": "修改目标同时保持身份、结构和背景，是清楚且应用相关的约束问题。",
-      "scope_boundary": "聚焦编辑后的局部保持和一致性；从观测恢复原场景归 dynamic-scene-reconstruction，通用采样引导归 diffusion-guidance。",
-      "validation_focus": "目标修改成功率、非目标区域变化、身份/结构保持及多视角一致性",
+      "why_for_generation": "Modifying a target while preserving identity, structure, and background is a clear, application-relevant constraint problem.",
+      "scope_boundary": "Focus on local preservation and consistency after editing; recovering the original scene from observations belongs to dynamic-scene-reconstruction, and general sampling guidance to diffusion-guidance.",
+      "validation_focus": "success of the target edit, change in non-target regions, identity/structure preservation and multi-view consistency",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "consistent-local-editing",
-            "name": "局部一致编辑：二维图像与已重建三维场景",
+            "name": "Consistent local editing: 2D images and reconstructed 3D scenes",
             "problems": 101,
             "insights": 70,
             "papers": 934,
@@ -975,30 +975,30 @@
           "papers": 934,
           "source_cards": 934
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "a703abc45cead2c930966a706bafcf28b705f136376e407cae45cdc1bf9cfeff"
     },
     {
       "id": "dynamic-scene-reconstruction",
-      "name": "动态场景神经重建",
-      "native_name": "动态场景神经重建",
-      "category": "生成与三维视觉",
-      "prompt": "研究领域：动态场景神经重建。\n研究范围：从时变观测恢复动态三维几何、运动和外观。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心对象是恢复观测场景；编辑已有场景归 consistent-local-editing，不扩展为通用世界模型生成。\n可考虑的验证维度：留出视角和时间、几何及运动误差、位姿条件、训练与渲染成本。",
+      "name": "Neural reconstruction of dynamic scenes",
+      "native_name": "Neural reconstruction of dynamic scenes",
+      "category": "Generation and three-dimensional vision",
+      "prompt": "Research domain: Neural reconstruction of dynamic scenes.\nResearch scope: recovering dynamic 3D geometry, motion and appearance from time-varying observations.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core object is recovering the observed scene; editing an existing scene belongs to consistent-local-editing, and the work should not expand into general world-model generation.\nValidation dimensions to consider: held-out views and times, geometry and motion error, pose conditions, training and rendering cost.",
       "generation_focus": [
-        "从时变观测恢复动态三维几何、运动和外观"
+        "Recovery of dynamic three-dimensional geometry, motion, and appearance from time-varying observations"
       ],
-      "why_for_generation": "观测欠约束、运动与几何耦合，使重建具有独立的逆问题结构。",
-      "scope_boundary": "核心对象是恢复观测场景；编辑已有场景归 consistent-local-editing，不扩展为通用世界模型生成。",
-      "validation_focus": "留出视角和时间、几何及运动误差、位姿条件、训练与渲染成本",
+      "why_for_generation": "Underconstrained observations and coupling between motion and geometry give reconstruction a distinct inverse problem structure.",
+      "scope_boundary": "The core object is recovering the observed scene; editing an existing scene belongs to consistent-local-editing, and the work should not expand into general world-model generation.",
+      "validation_focus": "held-out views and times, geometry and motion error, pose conditions, training and rendering cost",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "dynamic-scene-reconstruction",
-            "name": "动态场景神经重建",
+            "name": "Neural reconstruction of dynamic scenes",
             "problems": 93,
             "insights": 98,
             "papers": 556,
@@ -1011,30 +1011,30 @@
           "papers": 556,
           "source_cards": 555
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "4621f76d80ea5dbe9338b680367927d2f4523c50d84791c6601008dd3b425c9e"
     },
     {
       "id": "generative-evaluation",
-      "name": "生成模型评价与创造力度量",
-      "native_name": "生成模型评价与创造力度量",
-      "category": "生成与三维视觉",
-      "prompt": "研究领域：生成模型评价与创造力度量。\n研究范围：生成模型质量、多样性、记忆和创造性的测量方法。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献是度量效度或评价协议；多模态理解能力测试归 mllm-benchmarking，合成数据训练收益归 generative-synthetic-data。\n可考虑的验证维度：人工或任务外部效标、排名稳定性、样本量敏感性、可操纵性与测量成本。",
+      "name": "Evaluation of generative models and creativity measurement",
+      "native_name": "Evaluation of generative models and creativity measurement",
+      "category": "Generation and three-dimensional vision",
+      "prompt": "Research domain: Evaluation of generative models and creativity measurement.\nResearch scope: methods for measuring the quality, diversity, memorization and creativity of generative models.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution is the validity of a measure or an evaluation protocol; testing multimodal understanding belongs to mllm-benchmarking, and training gains from synthetic data to generative-synthetic-data.\nValidation dimensions to consider: human or task-external criteria, ranking stability, sensitivity to sample size, manipulability and measurement cost.",
       "generation_focus": [
-        "生成模型质量、多样性、记忆和创造性的测量方法"
+        "Methods for measuring generative model quality, diversity, memorization, and creativity"
       ],
-      "why_for_generation": "生成模型排名会受表示、样本数及指标聚合影响，可靠评价是独立研究问题。",
-      "scope_boundary": "核心贡献是度量效度或评价协议；多模态理解能力测试归 mllm-benchmarking，合成数据训练收益归 generative-synthetic-data。",
-      "validation_focus": "人工或任务外部效标、排名稳定性、样本量敏感性、可操纵性与测量成本",
+      "why_for_generation": "Generative model rankings are affected by representations, sample counts, and metric aggregation, making reliable evaluation a distinct research problem.",
+      "scope_boundary": "The core contribution is the validity of a measure or an evaluation protocol; testing multimodal understanding belongs to mllm-benchmarking, and training gains from synthetic data to generative-synthetic-data.",
+      "validation_focus": "human or task-external criteria, ranking stability, sensitivity to sample size, manipulability and measurement cost",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "generative-evaluation",
-            "name": "生成模型评价与创造力度量",
+            "name": "Evaluation of generative models and creativity measurement",
             "problems": 105,
             "insights": 93,
             "papers": 299,
@@ -1047,30 +1047,30 @@
           "papers": 299,
           "source_cards": 298
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "451862aa67e193683f44c3cc38a8ea14450572c842e224b26ea6822c18ae738e"
     },
     {
       "id": "cross-modal-retrieval",
-      "name": "跨模态检索（图文与文本-视频）",
-      "native_name": "跨模态检索（图文与文本-视频）",
-      "category": "多模态",
-      "prompt": "研究领域：跨模态检索（图文与文本-视频）。\n研究范围：图文和文本—视频之间的检索、表示对齐与细粒度匹配。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：研究对象是检索相关证据或对象；回答推理的奖励训练归 multimodal-reasoning-rl，通用能力测量归 mllm-benchmarking。\n可考虑的验证维度：细粒度与组合查询、错配鲁棒性、召回/排序表现、索引与检索成本。",
+      "name": "Cross-modal retrieval (image-text and text-video)",
+      "native_name": "Cross-modal retrieval (image-text and text-video)",
+      "category": "Multimodality",
+      "prompt": "Research domain: Cross-modal retrieval (image-text and text-video).\nResearch scope: retrieval, representation alignment and fine-grained matching between images and text and between text and video.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The object of study is retrieving relevant evidence or items; reward training for answer reasoning belongs to multimodal-reasoning-rl, and measuring general capabilities to mllm-benchmarking.\nValidation dimensions to consider: fine-grained and compositional queries, robustness to mismatches, recall/ranking performance, indexing and retrieval cost.",
       "generation_focus": [
-        "图文和文本—视频之间的检索、表示对齐与细粒度匹配"
+        "Retrieval, representation alignment, and fine-grained matching across image-text and text-video pairs"
       ],
-      "why_for_generation": "跨模态对应关系、噪声配对和索引效率构成独立的检索问题。",
-      "scope_boundary": "研究对象是检索相关证据或对象；回答推理的奖励训练归 multimodal-reasoning-rl，通用能力测量归 mllm-benchmarking。",
-      "validation_focus": "细粒度与组合查询、错配鲁棒性、召回/排序表现、索引与检索成本",
+      "why_for_generation": "Cross-modal correspondences, noisy pairings, and indexing efficiency constitute a distinct retrieval problem.",
+      "scope_boundary": "The object of study is retrieving relevant evidence or items; reward training for answer reasoning belongs to multimodal-reasoning-rl, and measuring general capabilities to mllm-benchmarking.",
+      "validation_focus": "fine-grained and compositional queries, robustness to mismatches, recall/ranking performance, indexing and retrieval cost",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "cross-modal-retrieval",
-            "name": "跨模态检索（图文与文本-视频）",
+            "name": "Cross-modal retrieval (image-text and text-video)",
             "problems": 126,
             "insights": 178,
             "papers": 892,
@@ -1083,30 +1083,30 @@
           "papers": 892,
           "source_cards": 889
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "9f3afa349389bffa3a71167dfb6be1483e9fd3d425ccb802c76b35d2b2800331"
     },
     {
       "id": "mllm-benchmarking",
-      "name": "多模态大模型能力评测基准与方法学",
-      "native_name": "多模态大模型能力评测基准与方法学",
-      "category": "多模态",
-      "prompt": "研究领域：多模态大模型能力评测基准与方法学。\n研究范围：多模态大模型能力测量、视觉依赖与评测有效性。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：贡献是多模态理解的测量方法；生成作品质量归 generative-evaluation，提升模型的奖励训练归 multimodal-reasoning-rl。\n可考虑的验证维度：模态消融、证据干预、污染与捷径检查、人工一致性和跨模型效度。",
+      "name": "Benchmarks and methodology for evaluating multimodal large models",
+      "native_name": "Benchmarks and methodology for evaluating multimodal large models",
+      "category": "Multimodality",
+      "prompt": "Research domain: Benchmarks and methodology for evaluating multimodal large models.\nResearch scope: measuring multimodal LLM capabilities, reliance on vision and the validity of evaluations.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The contribution is a method for measuring multimodal understanding; the quality of generated works belongs to generative-evaluation, and reward training that improves models to multimodal-reasoning-rl.\nValidation dimensions to consider: modality ablations, evidence interventions, contamination and shortcut checks, agreement with humans and validity across models.",
       "generation_focus": [
-        "多模态大模型能力测量、视觉依赖与评测有效性"
+        "Capability measurement, visual dependence, and evaluation validity for large multimodal models"
       ],
-      "why_for_generation": "高分可能来自语言捷径，诊断真实跨模态能力有直接研究价值。",
-      "scope_boundary": "贡献是多模态理解的测量方法；生成作品质量归 generative-evaluation，提升模型的奖励训练归 multimodal-reasoning-rl。",
-      "validation_focus": "模态消融、证据干预、污染与捷径检查、人工一致性和跨模型效度",
+      "why_for_generation": "High scores may arise from language shortcuts; diagnosing actual cross-modal capabilities has direct research value.",
+      "scope_boundary": "The contribution is a method for measuring multimodal understanding; the quality of generated works belongs to generative-evaluation, and reward training that improves models to multimodal-reasoning-rl.",
+      "validation_focus": "modality ablations, evidence interventions, contamination and shortcut checks, agreement with humans and validity across models",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "mllm-benchmarking",
-            "name": "多模态大模型能力评测基准与方法学",
+            "name": "Benchmarks and methodology for evaluating multimodal large models",
             "problems": 300,
             "insights": 351,
             "papers": 939,
@@ -1119,30 +1119,30 @@
           "papers": 939,
           "source_cards": 939
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "72bc6be318e4516e90196c3edf5ce3c6f2f05c2be823cc91f6fbad537f0c6a18"
     },
     {
       "id": "multimodal-reasoning-rl",
-      "name": "多模态推理的强化学习后训练",
-      "native_name": "多模态推理的强化学习后训练",
-      "category": "多模态",
-      "prompt": "研究领域：多模态推理的强化学习后训练。\n研究范围：视觉或视频证据参与的推理强化学习后训练。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：需以视觉/时序证据的使用为关键变量；纯文本可验证推理归 rlvr-reasoning，能力诊断本身归 mllm-benchmarking。\n可考虑的验证维度：视觉和时间证据干预、奖励投机、训练预算及未见任务泛化。",
+      "name": "Reinforcement-learning post-training for multimodal reasoning",
+      "native_name": "Reinforcement-learning post-training for multimodal reasoning",
+      "category": "Multimodality",
+      "prompt": "Research domain: Reinforcement-learning post-training for multimodal reasoning.\nResearch scope: reinforcement learning post-training for reasoning that involves visual or video evidence.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The use of visual/temporal evidence must be the key variable; verifiable text-only reasoning belongs to rlvr-reasoning, and capability diagnosis itself to mllm-benchmarking.\nValidation dimensions to consider: interventions on visual and temporal evidence, reward hacking, training budget and generalization to unseen tasks.",
       "generation_focus": [
-        "视觉或视频证据参与的推理强化学习后训练"
+        "Reinforcement learning post-training for reasoning involving visual or video evidence"
       ],
-      "why_for_generation": "视觉证据可被语言捷径绕过，奖励与感知接地有区别于纯文本 RL 的难点。",
-      "scope_boundary": "需以视觉/时序证据的使用为关键变量；纯文本可验证推理归 rlvr-reasoning，能力诊断本身归 mllm-benchmarking。",
-      "validation_focus": "视觉和时间证据干预、奖励投机、训练预算及未见任务泛化",
+      "why_for_generation": "Language shortcuts can bypass visual evidence; rewards and perceptual grounding present challenges distinct from text-only RL.",
+      "scope_boundary": "The use of visual/temporal evidence must be the key variable; verifiable text-only reasoning belongs to rlvr-reasoning, and capability diagnosis itself to mllm-benchmarking.",
+      "validation_focus": "interventions on visual and temporal evidence, reward hacking, training budget and generalization to unseen tasks",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "multimodal-reasoning-rl",
-            "name": "多模态推理的强化学习后训练",
+            "name": "Reinforcement-learning post-training for multimodal reasoning",
             "problems": 60,
             "insights": 35,
             "papers": 296,
@@ -1155,30 +1155,30 @@
           "papers": 296,
           "source_cards": 295
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "333e1c4454b77c41c81216b1b85a8ca7bc18ab237e70d4e5ad6a04feece89595"
     },
     {
       "id": "vision-language-action",
-      "name": "视觉-语言-动作模型（VLA）",
-      "native_name": "视觉-语言-动作模型（VLA）",
-      "category": "机器人与决策",
-      "prompt": "研究领域：视觉-语言-动作模型（VLA）。\n研究范围：视觉语言语义到机器人动作的对齐、泛化与闭环控制。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献需涉及语言/视觉到动作的接口；纯运动动力学归 learned-legged-musculoskeletal-control，通用动作分布学习归 generative-policies。\n可考虑的验证维度：未见指令和场景、闭环任务成功率、动作延迟、示范预算及仿真/实机证据区分。",
+      "name": "Vision-language-action models (VLA)",
+      "native_name": "Vision-language-action models (VLA)",
+      "category": "Robotics and decision-making",
+      "prompt": "Research domain: Vision-language-action models (VLA).\nResearch scope: aligning vision-language semantics with robot actions, generalization and closed-loop control.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution must involve the interface from language/vision to action; pure motor dynamics belongs to learned-legged-musculoskeletal-control, and general action-distribution learning to generative-policies.\nValidation dimensions to consider: unseen instructions and scenes, closed-loop task success, action latency, demonstration budget, and keeping simulation and real-robot evidence apart.",
       "generation_focus": [
-        "视觉语言语义到机器人动作的对齐、泛化与闭环控制"
+        "Alignment, generalization, and closed-loop control from vision-language semantics to robot actions"
       ],
-      "why_for_generation": "高层意图与低层动作的对应是多模态能力落到真实操作的独立问题。",
-      "scope_boundary": "核心贡献需涉及语言/视觉到动作的接口；纯运动动力学归 learned-legged-musculoskeletal-control，通用动作分布学习归 generative-policies。",
-      "validation_focus": "未见指令和场景、闭环任务成功率、动作延迟、示范预算及仿真/实机证据区分",
+      "why_for_generation": "The correspondence between high-level intent and low-level actions is a distinct problem in translating multimodal capabilities into real-world manipulation.",
+      "scope_boundary": "The core contribution must involve the interface from language/vision to action; pure motor dynamics belongs to learned-legged-musculoskeletal-control, and general action-distribution learning to generative-policies.",
+      "validation_focus": "unseen instructions and scenes, closed-loop task success, action latency, demonstration budget, and keeping simulation and real-robot evidence apart",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "vision-language-action",
-            "name": "视觉-语言-动作模型（VLA）",
+            "name": "Vision-language-action models (VLA)",
             "problems": 64,
             "insights": 78,
             "papers": 421,
@@ -1191,30 +1191,30 @@
           "papers": 421,
           "source_cards": 420
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "e329c2928f3524722b89a049dd422c210e2ea730fc44f9c4ebbd126aed43c6ee"
     },
     {
       "id": "learned-legged-musculoskeletal-control",
-      "name": "学习式足式与肌骨系统运动控制",
-      "native_name": "学习式足式与肌骨系统运动控制",
-      "category": "机器人与决策",
-      "prompt": "研究领域：学习式足式与肌骨系统运动控制。\n研究范围：足式和肌骨系统的运动学习、接触控制与仿真到真实迁移。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦身体动力学、接触和稳定运动；语义指令到操作归 vision-language-action。\n可考虑的验证维度：地形与扰动泛化、稳定性和能耗、真实观测限制及仿真/实机差距。",
+      "name": "Learned locomotion control for legged and musculoskeletal systems",
+      "native_name": "Learned locomotion control for legged and musculoskeletal systems",
+      "category": "Robotics and decision-making",
+      "prompt": "Research domain: Learned locomotion control for legged and musculoskeletal systems.\nResearch scope: motor learning, contact control and sim-to-real transfer for legged and musculoskeletal systems.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on body dynamics, contact and stable locomotion; going from semantic instructions to manipulation belongs to vision-language-action.\nValidation dimensions to consider: generalization across terrain and perturbations, stability and energy use, limits of real observations, and the sim/real gap.",
       "generation_focus": [
-        "足式和肌骨系统的运动学习、接触控制与仿真到真实迁移"
+        "Motor learning, contact control, and sim-to-real transfer for legged and musculoskeletal systems"
       ],
-      "why_for_generation": "接触动力学、稳定性和感知误差具有具体物理约束，不能用通用 VLA 任务替代。",
-      "scope_boundary": "聚焦身体动力学、接触和稳定运动；语义指令到操作归 vision-language-action。",
-      "validation_focus": "地形与扰动泛化、稳定性和能耗、真实观测限制及仿真/实机差距",
+      "why_for_generation": "Contact dynamics, stability, and perception errors involve concrete physical constraints and cannot be replaced by generic VLA tasks.",
+      "scope_boundary": "Focus on body dynamics, contact and stable locomotion; going from semantic instructions to manipulation belongs to vision-language-action.",
+      "validation_focus": "generalization across terrain and perturbations, stability and energy use, limits of real observations, and the sim/real gap",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "learned-legged-musculoskeletal-control",
-            "name": "学习式足式与肌骨系统运动控制",
+            "name": "Learned locomotion control for legged and musculoskeletal systems",
             "problems": 63,
             "insights": 104,
             "papers": 448,
@@ -1227,30 +1227,30 @@
           "papers": 448,
           "source_cards": 448
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "7d5be2de9e98a314f96094bf454d565c906fcaa46d863c7c48d0ba06aac79b01"
     },
     {
       "id": "generative-policies",
-      "name": "以序列和生成模型做决策",
-      "native_name": "以序列和生成模型做决策",
-      "category": "机器人与决策",
-      "prompt": "研究领域：以序列和生成模型做决策。\n研究范围：以序列、扩散或流模型表示和学习动作策略。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献是策略表示或学习算法；语言视觉接地归 VLA，特定足式动力学归运动控制。\n可考虑的验证维度：等交互预算的非生成策略基线、动作分布覆盖、在线控制延迟和任务迁移。",
+      "name": "Decision making with sequence and generative models",
+      "native_name": "Decision making with sequence and generative models",
+      "category": "Robotics and decision-making",
+      "prompt": "Research domain: Decision making with sequence and generative models.\nResearch scope: representing and learning action policies with sequence, diffusion or flow models.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution is a policy representation or learning algorithm; grounding language and vision belongs to VLA, and specific legged dynamics to motor control.\nValidation dimensions to consider: non-generative policy baselines at equal interaction budgets, coverage of the action distribution, online control latency and task transfer.",
       "generation_focus": [
-        "以序列、扩散或流模型表示和学习动作策略"
+        "Representing and learning action policies with sequence, diffusion, or flow models"
       ],
-      "why_for_generation": "多模态动作分布与奖励优化的相容性是独立的决策算法问题。",
-      "scope_boundary": "核心贡献是策略表示或学习算法；语言视觉接地归 VLA，特定足式动力学归运动控制。",
-      "validation_focus": "等交互预算的非生成策略基线、动作分布覆盖、在线控制延迟和任务迁移",
+      "why_for_generation": "Compatibility between multimodal action distributions and reward optimization is a distinct problem in decision-making algorithms.",
+      "scope_boundary": "The core contribution is a policy representation or learning algorithm; grounding language and vision belongs to VLA, and specific legged dynamics to motor control.",
+      "validation_focus": "non-generative policy baselines at equal interaction budgets, coverage of the action distribution, online control latency and task transfer",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "generative-policies",
-            "name": "以序列和生成模型做决策",
+            "name": "Decision making with sequence and generative models",
             "problems": 56,
             "insights": 41,
             "papers": 253,
@@ -1263,30 +1263,30 @@
           "papers": 253,
           "source_cards": 253
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "11b0e8cf40315710c398bdf6721914f2e6e8ece4095dce7b2c844d75647eb14b"
     },
     {
       "id": "preference-reward-alignment",
-      "name": "生成模型的偏好与奖励对齐（语言模型 RLHF/DPO 与扩散模型微调）",
-      "native_name": "生成模型的偏好与奖励对齐（语言模型 RLHF/DPO 与扩散模型微调）",
-      "category": "对齐与安全",
-      "prompt": "研究领域：生成模型的偏好与奖励对齐（语言模型 RLHF/DPO 与扩散模型微调）。\n研究范围：生成模型偏好数据、奖励学习与偏好优化。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦偏好来源和优化机制；客观可验证文本奖励归 rlvr-reasoning，部署期对抗监控归 ai-control-deception。\n可考虑的验证维度：独立偏好判断、奖励过优化、群体差异、质量/多样性权衡和分布外评估。",
+      "name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "native_name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "category": "Alignment and safety",
+      "prompt": "Research domain: Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models).\nResearch scope: preference data, reward learning and preference optimization for generative models.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on sources of preference and optimization mechanisms; objectively verifiable text rewards belong to rlvr-reasoning, and adversarial monitoring at deployment to ai-control-deception.\nValidation dimensions to consider: independent preference judgments, reward over-optimization, group differences, quality/diversity trade-offs and out-of-distribution evaluation.",
       "generation_focus": [
-        "生成模型偏好数据、奖励学习与偏好优化"
+        "Preference data, reward learning, and preference optimization for generative models"
       ],
-      "why_for_generation": "主观偏好噪声、群体差异和代理奖励失配区别于客观正确性奖励。",
-      "scope_boundary": "聚焦偏好来源和优化机制；客观可验证文本奖励归 rlvr-reasoning，部署期对抗监控归 ai-control-deception。",
-      "validation_focus": "独立偏好判断、奖励过优化、群体差异、质量/多样性权衡和分布外评估",
+      "why_for_generation": "Subjective preference noise, group differences, and proxy reward mismatch distinguish this setting from objective correctness rewards.",
+      "scope_boundary": "Focus on sources of preference and optimization mechanisms; objectively verifiable text rewards belong to rlvr-reasoning, and adversarial monitoring at deployment to ai-control-deception.",
+      "validation_focus": "independent preference judgments, reward over-optimization, group differences, quality/diversity trade-offs and out-of-distribution evaluation",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "完整导出，数量不代表新颖性",
+      "coverage_note": "Complete export; quantity does not indicate novelty",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "preference-reward-alignment",
-            "name": "生成模型的偏好与奖励对齐（语言模型 RLHF/DPO 与扩散模型微调）",
+            "name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
             "problems": 133,
             "insights": 81,
             "papers": 1118,
@@ -1299,30 +1299,30 @@
           "papers": 1118,
           "source_cards": 1118
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "616f9f0f97e3092a61ce6d08b0aff0a81d6159251a745a84fde4d6d7ca0febb5"
     },
     {
       "id": "ai-control-deception",
-      "name": "AI 控制与欺骗性失准监控",
-      "native_name": "AI 控制与欺骗性失准监控",
-      "category": "对齐与安全",
-      "prompt": "研究领域：AI 控制与欺骗性失准监控。\n研究范围：自主 AI 的控制、欺骗行为测量和对抗规避下的监控。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：聚焦控制协议和监控的可靠性；偏好拟合归 preference-reward-alignment，普通 agent 能力评测归 agent-env-benchmark。\n可考虑的验证维度：明确行为判据、受控环境、监控规避测试、误报与漏报、审查预算和任务效用。",
+      "name": "AI control and monitoring of deceptive misalignment",
+      "native_name": "AI control and monitoring of deceptive misalignment",
+      "category": "Alignment and safety",
+      "prompt": "Research domain: AI control and monitoring of deceptive misalignment.\nResearch scope: control of autonomous AI, measurement of deceptive behaviour, and monitoring under adversarial evasion.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Focus on the reliability of control protocols and monitoring; preference fitting belongs to preference-reward-alignment, and ordinary agent capability evaluation to agent-env-benchmark.\nValidation dimensions to consider: explicit behavioural criteria, controlled environments, monitor-evasion tests, false positives and false negatives, review budget and task utility.",
       "generation_focus": [
-        "自主 AI 的控制、欺骗行为测量和对抗规避下的监控"
+        "Control of autonomous AI, measurement of deceptive behavior, and monitoring under adversarial evasion"
       ],
-      "why_for_generation": "监控对象可能策略性改变行为，部署控制不能只由普通任务准确率代表。",
-      "scope_boundary": "聚焦控制协议和监控的可靠性；偏好拟合归 preference-reward-alignment，普通 agent 能力评测归 agent-env-benchmark。",
-      "validation_focus": "明确行为判据、受控环境、监控规避测试、误报与漏报、审查预算和任务效用",
+      "why_for_generation": "Monitored systems may strategically alter their behavior; deployment control cannot be represented solely by ordinary task accuracy.",
+      "scope_boundary": "Focus on the reliability of control protocols and monitoring; preference fitting belongs to preference-reward-alignment, and ordinary agent capability evaluation to agent-env-benchmark.",
+      "validation_focus": "explicit behavioural criteria, controlled environments, monitor-evasion tests, false positives and false negatives, review budget and task utility",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "材料较少，后续需补充检索；不视为低价值",
+      "coverage_note": "Limited material; additional retrieval is needed later; not considered low-value",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "ai-control-deception",
-            "name": "AI 控制与欺骗性失准监控",
+            "name": "AI control and monitoring of deceptive misalignment",
             "problems": 3,
             "insights": 21,
             "papers": 89,
@@ -1335,30 +1335,30 @@
           "papers": 89,
           "source_cards": 89
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "2b1c57ecdbfbe03d4115e35f1a1a02dec07c835d92582634f44f950bab0689f3"
     },
     {
       "id": "llm-evolutionary-heuristic-design",
-      "name": "LLM 引导的启发式与程序进化",
-      "native_name": "LLM 引导的启发式与程序进化",
-      "category": "算法发现",
-      "prompt": "研究领域：LLM 引导的启发式与程序进化。\n研究范围：利用语言模型和执行反馈进行算法、程序与启发式的演化搜索。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：需以可执行候选及适应度搜索为核心；仓库问题修复归 swe-agent，固定算子实现优化归 dl-compilers-kernels。\n可考虑的验证维度：未见实例、等适应度评估预算、简单采样和经典搜索基线及生成程序可靠性。",
+      "name": "LLM-guided evolution of heuristics and programs",
+      "native_name": "LLM-guided evolution of heuristics and programs",
+      "category": "Algorithm discovery",
+      "prompt": "Research domain: LLM-guided evolution of heuristics and programs.\nResearch scope: evolutionary search over algorithms, programs and heuristics using language models and execution feedback.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: Executable candidates and fitness search must be at the core; fixing repository issues belongs to swe-agent, and optimizing fixed kernel implementations to dl-compilers-kernels.\nValidation dimensions to consider: unseen instances, equal fitness-evaluation budgets, simple-sampling and classic search baselines, and the reliability of generated programs.",
       "generation_focus": [
-        "利用语言模型和执行反馈进行算法、程序与启发式的演化搜索"
+        "Evolutionary search for algorithms, programs, and heuristics using language models and execution feedback"
       ],
-      "why_for_generation": "算法发现可依赖外部适应度检验，研究对象是搜索新算法而非完成既有代码修改。",
-      "scope_boundary": "需以可执行候选及适应度搜索为核心；仓库问题修复归 swe-agent，固定算子实现优化归 dl-compilers-kernels。",
-      "validation_focus": "未见实例、等适应度评估预算、简单采样和经典搜索基线及生成程序可靠性",
+      "why_for_generation": "Algorithm discovery can rely on external fitness evaluation; the research subject is searching for new algorithms rather than completing existing code modifications.",
+      "scope_boundary": "Executable candidates and fitness search must be at the core; fixing repository issues belongs to swe-agent, and optimizing fixed kernel implementations to dl-compilers-kernels.",
+      "validation_focus": "unseen instances, equal fitness-evaluation budgets, simple-sampling and classic search baselines, and the reliability of generated programs",
       "selection_class": "recon_native_reviewed",
       "decision": "retain",
-      "coverage_note": "材料较少，后续需补充检索；不视为低价值",
+      "coverage_note": "Limited material; additional retrieval is needed later; not considered low-value",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "llm-evolutionary-heuristic-design",
-            "name": "LLM 引导的启发式与程序进化",
+            "name": "LLM-guided evolution of heuristics and programs",
             "problems": 1,
             "insights": 5,
             "papers": 50,
@@ -1371,29 +1371,29 @@
           "papers": 50,
           "source_cards": 50
         },
-        "aggregation_note": "单个当前 InsightPro 原生领域；未人工合并，未截断正文。"
+        "aggregation_note": "A single current native InsightPro domain; no manual merging or body text truncation."
       },
       "source_export_sha256": "9e342c889bdc4461ca4e406ccee55cf652fc676732fd13aaa0acda9ed79ebd5a"
     },
     {
       "id": "efficient_inference_long_context_serving",
-      "name": "LLM Efficiency：高效推理、长上下文与模型 serving",
-      "category": "效率与系统",
-      "prompt": "研究领域：LLM Efficiency：高效推理、长上下文与模型 serving。\n研究范围：LLM 推理的端到端效率，重点包括 KV cache、长上下文高效注意力、量化与压缩、批处理与 serving 调度及其相互作用。\n提出 5 条彼此有实质区别、值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。\n范围边界：核心贡献应是质量约束下的端到端资源收益或跨层机制。单独改进投机解码归 speculative-decoding，多模型选择归 multi-llm-routing-ensemble，单独剪枝归 network-pruning，单算子实现归 dl-compilers-kernels；与这些机制结合时，需要说明系统交互带来的独立研究问题，避免重复生成同一 idea。\n可考虑的验证维度：在质量约束与匹配硬件、请求负载下，衡量首 token 延迟、逐 token 延迟、尾延迟、吞吐、峰值显存和单位请求成本；验证不同上下文长度与并发下的收益及退化。",
+      "name": "LLM efficiency: efficient inference, long context and model serving",
+      "category": "Efficiency and systems",
+      "prompt": "Research domain: LLM efficiency: efficient inference, long context and model serving.\nResearch scope: end-to-end efficiency of LLM inference, focusing on the KV cache, efficient long-context attention, quantization and compression, batching and serving scheduling, and their interactions.\nPropose 5 substantively distinct ideas that are worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.\nScope boundary: The core contribution should be an end-to-end resource gain under quality constraints, or a cross-layer mechanism. Improving speculative decoding alone belongs to speculative-decoding, multi-model selection to multi-llm-routing-ensemble, pruning alone to network-pruning, and single-kernel implementation to dl-compilers-kernels; when combining with these mechanisms, explain the independent research question that the system interaction raises, and avoid generating the same idea again.\nValidation dimensions to consider: under quality constraints and matched hardware and request loads, measure time to first token, per-token latency, tail latency, throughput, peak memory and cost per request; verify the gains and degradation across context lengths and concurrency levels.",
       "generation_focus": [
-        "LLM 推理的端到端效率，重点包括 KV cache、长上下文高效注意力、量化与压缩、批处理与 serving 调度及其相互作用"
+        "End-to-end efficiency of LLM inference, focusing on KV cache, efficient long-context attention, quantization and compression, batching and serving scheduling, and their interactions"
       ],
-      "why_for_generation": "用户要求保留一个独立 Efficiency 综合领域，研究单一细分机制无法覆盖的质量、显存、延迟与服务负载相互作用。",
-      "scope_boundary": "核心贡献应是质量约束下的端到端资源收益或跨层机制。单独改进投机解码归 speculative-decoding，多模型选择归 multi-llm-routing-ensemble，单独剪枝归 network-pruning，单算子实现归 dl-compilers-kernels；与这些机制结合时，需要说明系统交互带来的独立研究问题，避免重复生成同一 idea。",
-      "validation_focus": "在质量约束与匹配硬件、请求负载下，衡量首 token 延迟、逐 token 延迟、尾延迟、吞吐、峰值显存和单位请求成本；验证不同上下文长度与并发下的收益及退化",
+      "why_for_generation": "The user requested retaining a separate integrated Efficiency domain to study interactions among quality, GPU memory, latency, and serving workloads that no single specialized mechanism can cover.",
+      "scope_boundary": "The core contribution should be an end-to-end resource gain under quality constraints, or a cross-layer mechanism. Improving speculative decoding alone belongs to speculative-decoding, multi-model selection to multi-llm-routing-ensemble, pruning alone to network-pruning, and single-kernel implementation to dl-compilers-kernels; when combining with these mechanisms, explain the independent research question that the system interaction raises, and avoid generating the same idea again.",
+      "validation_focus": "under quality constraints and matched hardware and request loads, measure time to first token, per-token latency, tail latency, throughput, peak memory and cost per request; verify the gains and degradation across context lengths and concurrency levels",
       "selection_class": "user_requested_composite",
       "decision": "add",
-      "coverage_note": "由四个已核验的 InsightPro 原生领域组成；任务 ID 为本地综合任务 ID，不冒充单个原生领域。完整导出不代表新颖性。",
+      "coverage_note": "Composed of four verified native InsightPro domains; the task ID is a local integrated task ID and does not purport to represent a single native domain. A complete export does not indicate novelty.",
       "insightpro_support": {
         "subdomains": [
           {
             "id": "efficient-long-context-attention",
-            "name": "长上下文高效注意力：稀疏保留、线性化与可证明近似",
+            "name": "Efficient long-context attention: sparse retention, linearization and provable approximation",
             "problems": 103,
             "insights": 134,
             "papers": 1163,
@@ -1401,7 +1401,7 @@
           },
           {
             "id": "neural-quantization",
-            "name": "神经网络量化",
+            "name": "Neural network quantization",
             "problems": 49,
             "insights": 119,
             "papers": 979,
@@ -1409,7 +1409,7 @@
           },
           {
             "id": "efficient-model-compression",
-            "name": "深度模型压缩与高效训练推理",
+            "name": "Deep model compression and efficient training and inference",
             "problems": 107,
             "insights": 105,
             "papers": 607,
@@ -1417,7 +1417,7 @@
           },
           {
             "id": "llm-serving",
-            "name": "大模型推理服务系统 / AI 能耗与碳排放的度量与核算",
+            "name": "LLM inference serving systems / measurement and accounting of AI energy consumption and carbon emissions",
             "problems": 23,
             "insights": 43,
             "papers": 218,
@@ -1428,7 +1428,7 @@
           "insights": 401,
           "problems": 282
         },
-        "aggregation_note": "四个原生领域的完整 insights/problems 按条目 ID 合并；同一论文可能支持多个条目，不将论文计数简单相加。"
+        "aggregation_note": "Complete insights/problems from four native domains are merged by entry ID; the same paper may support multiple entries, so paper counts are not simply summed."
       },
       "source_export_sha256": "b38332bfec506bf202eaf76ceea62bc27e390c5868445af6ebb5652fcd45121d"
     }
@@ -1439,7 +1439,7 @@
     "total_cards_target": 190,
     "conditions": 6,
     "total_cards_all_conditions": 1140,
-    "aggregation": "同领域同任务比较，按领域等权汇总；领域有交叉，不视为完全独立样本。"
+    "aggregation": "Compare within the same domain and task, and aggregate with equal weights across domains; domains overlap and are not treated as fully independent samples."
   },
   "generation_enabled": false,
   "scoring_enabled": false,

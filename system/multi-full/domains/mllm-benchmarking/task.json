@@ -1,6 +1,6 @@
 {
   "id": "mllm-benchmarking",
-  "name": "多模态大模型能力评测基准与方法学",
+  "name": "Benchmarks and methodology for evaluating multimodal large models",
   "ideas": 5,
   "condition": "current-six-v4-multi-full",
   "agent": "multi",

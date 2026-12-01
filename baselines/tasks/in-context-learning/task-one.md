@@ -1,5 +1,5 @@
-研究领域：上下文学习。
-研究范围：通过上下文示例完成任务学习、泛化与信息组合。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：核心机制发生在当前上下文内；跨任务持久记忆归 agent-memory，参数持续更新归 continual-learning。
-可考虑的验证维度：固定上下文预算、示例顺序和相关性干预、分布外查询与先验控制。
+Research domain: In-context learning.
+Research scope: task learning, generalization and combining information through in-context examples.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: The core mechanism happens within the current context; persistent memory across tasks belongs to agent-memory, and continual parameter updates to continual-learning.
+Validation dimensions to consider: fixed context budgets, interventions on example order and relevance, out-of-distribution queries and control of priors.

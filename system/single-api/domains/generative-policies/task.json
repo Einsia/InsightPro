@@ -1,6 +1,6 @@
 {
   "id": "generative-policies",
-  "name": "以序列和生成模型做决策",
+  "name": "Decision making with sequence and generative models",
   "ideas": 5,
   "condition": "current-six-v4-single-api",
   "agent": "single",

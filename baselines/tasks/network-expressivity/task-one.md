@@ -1,5 +1,5 @@
-研究领域：神经网络与Transformer的表达能力 / 循环（权重共享深度）Transformer。
-研究范围：神经网络和 Transformer 的表达能力、深宽权衡与权重共享。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：聚焦函数或算法的可表示性；训练可达性归 training-dynamics-feature-learning，经验算力配置归 neural-scaling-laws。
-可考虑的验证维度：明确函数类与误差标准、构造或上下界、反例及规模受控的验证。
+Research domain: Expressive power of neural networks and Transformers / looped (weight-shared depth) Transformers.
+Research scope: expressivity of neural networks and Transformers, depth–width trade-offs and weight sharing.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: Focus on which functions or algorithms can be represented; whether training can reach them belongs to training-dynamics-feature-learning, and empirical compute allocation to neural-scaling-laws.
+Validation dimensions to consider: explicit function classes and error criteria, constructions or upper and lower bounds, counterexamples and scale-controlled verification.

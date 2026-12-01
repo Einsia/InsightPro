@@ -1,6 +1,6 @@
 {
   "id": "knowledge-distillation",
-  "name": "知识蒸馏与紧凑学生模型构建",
+  "name": "Knowledge distillation and compact student model construction",
   "ideas": 5,
   "condition": "current-six-v4-multi-api",
   "agent": "multi",

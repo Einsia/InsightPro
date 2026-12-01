@@ -1,5 +1,5 @@
-研究领域：知识蒸馏与紧凑学生模型构建。
-研究范围：教师知识向紧凑学生模型的迁移与监督选择。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：需要明确教师—学生知识传递机制；无教师删参数归 network-pruning，只改变更新子空间归 peft-structural-sparse-adaptation。
-可考虑的验证维度：同训练数据与预算的无蒸馏基线、学生实际效率、教师错误继承和跨分布表现。
+Research domain: Knowledge distillation and compact student model construction.
+Research scope: transferring teacher knowledge to compact student models and choosing the supervision.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: A clear teacher-to-student knowledge-transfer mechanism is required; removing parameters without a teacher belongs to network-pruning, and only changing the update subspace to peft-structural-sparse-adaptation.
+Validation dimensions to consider: no-distillation baselines with the same training data and budget, the student's actual efficiency, inheritance of teacher errors and performance across distributions.

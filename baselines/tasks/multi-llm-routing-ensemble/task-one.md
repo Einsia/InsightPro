@@ -1,5 +1,5 @@
-研究领域：多模型路由、级联与集成。
-研究范围：多模型路由、级联、集成与按查询选择能力。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：聚焦模型选择和响应组合；有状态团队通信归 multi-agent-coordination，单模型停止归 adaptive-compute-termination。
-可考虑的验证维度：质量—成本曲线、路由开销、模型池变动、查询分布偏移和强简单基线。
+Research domain: Multi-model routing, cascading and ensembling.
+Research scope: multi-model routing, cascades, ensembles and per-query capability selection.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: Focus on model selection and combining responses; stateful team communication belongs to multi-agent-coordination, and stopping a single model to adaptive-compute-termination.
+Validation dimensions to consider: quality–cost curves, routing overhead, changes in the model pool, shifts in the query distribution, and strong simple baselines.

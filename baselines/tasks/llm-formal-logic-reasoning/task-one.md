@@ -1,5 +1,5 @@
-研究领域：语言模型的形式逻辑演绎推理。
-研究范围：语言模型基于明确前提和规则的演绎推理与证明构造。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：聚焦前提接地、逻辑有效性及忠实证明；不要扩大成所有数学推理或一般奖励训练。
-可考虑的验证维度：机器可检验有效性、前提扰动、组合外推与捷径排除。
+Research domain: Formal logical deductive reasoning in language models.
+Research scope: deductive reasoning and proof construction by language models from explicit premises and rules.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: Focus on grounding in premises, logical validity and faithful proofs; do not broaden to all mathematical reasoning or general reward training.
+Validation dimensions to consider: machine-checkable validity, premise perturbations, compositional extrapolation and ruling out shortcuts.

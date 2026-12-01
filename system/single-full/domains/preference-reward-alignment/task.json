@@ -1,6 +1,6 @@
 {
   "id": "preference-reward-alignment",
-  "name": "生成模型的偏好与奖励对齐（语言模型 RLHF/DPO 与扩散模型微调）",
+  "name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
   "ideas": 5,
   "condition": "current-six-v4-single-full",
   "agent": "single",

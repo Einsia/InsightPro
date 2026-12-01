@@ -1,6 +1,6 @@
 {
   "id": "generative-synthetic-data",
-  "name": "生成模型合成训练数据与标注",
+  "name": "Synthetic training data and annotations from generative models",
   "ideas": 5,
   "condition": "current-six-v4-single-api",
   "agent": "single",

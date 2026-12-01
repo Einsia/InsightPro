@@ -1,6 +1,6 @@
 {
   "id": "efficient_inference_long_context_serving",
-  "name": "LLM Efficiency：高效推理、长上下文与模型 serving",
+  "name": "LLM efficiency: efficient inference, long context and model serving",
   "ideas": 5,
   "condition": "current-six-v4-multi-full",
   "agent": "multi",

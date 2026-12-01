@@ -1,6 +1,6 @@
 {
   "id": "continual-learning",
-  "name": "持续学习与灾难性遗忘",
+  "name": "Continual learning and catastrophic forgetting",
   "ideas": 5,
   "condition": "current-six-v4-multi-api",
   "agent": "multi",

@@ -1,6 +1,6 @@
 {
   "id": "llm-evolutionary-heuristic-design",
-  "name": "LLM 引导的启发式与程序进化",
+  "name": "LLM-guided evolution of heuristics and programs",
   "ideas": 5,
   "condition": "current-six-v4-single-full",
   "agent": "single",

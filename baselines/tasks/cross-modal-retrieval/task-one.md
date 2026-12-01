@@ -1,5 +1,5 @@
-研究领域：跨模态检索（图文与文本-视频）。
-研究范围：图文和文本—视频之间的检索、表示对齐与细粒度匹配。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：研究对象是检索相关证据或对象；回答推理的奖励训练归 multimodal-reasoning-rl，通用能力测量归 mllm-benchmarking。
-可考虑的验证维度：细粒度与组合查询、错配鲁棒性、召回/排序表现、索引与检索成本。
+Research domain: Cross-modal retrieval (image-text and text-video).
+Research scope: retrieval, representation alignment and fine-grained matching between images and text and between text and video.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: The object of study is retrieving relevant evidence or items; reward training for answer reasoning belongs to multimodal-reasoning-rl, and measuring general capabilities to mllm-benchmarking.
+Validation dimensions to consider: fine-grained and compositional queries, robustness to mismatches, recall/ranking performance, indexing and retrieval cost.

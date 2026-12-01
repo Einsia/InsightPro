@@ -1,6 +1,6 @@
 {
   "id": "rlvr-reasoning",
-  "name": "可验证奖励强化学习（LLM 推理 RL）",
+  "name": "Reinforcement learning with verifiable rewards (RL for LLM reasoning)",
   "ideas": 5,
   "condition": "current-six-v4-single-api",
   "agent": "single",

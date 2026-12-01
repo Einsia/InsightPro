@@ -1,6 +1,6 @@
 {
   "id": "consistent-local-editing",
-  "name": "局部一致编辑：二维图像与已重建三维场景",
+  "name": "Consistent local editing: 2D images and reconstructed 3D scenes",
   "ideas": 5,
   "condition": "current-six-v4-single-full",
   "agent": "single",

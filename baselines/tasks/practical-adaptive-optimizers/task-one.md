@@ -1,5 +1,5 @@
-研究领域：实用自适应优化器与学习率、批大小自动设置。
-研究范围：自适应优化器及学习率、批大小的自动设置。
-提出 1 条值得研究且可检验的 idea。自行选择具体问题和技术路线，说明核心假设、与最近相关工作的差异、可证伪的验证方案及资源需求。核验现有工作后再判断新颖性；不要把文献中的历史问题直接当作仍未解决的问题。证据请给出可核验来源。领域范围内可以探索其他问题，无需逐条覆盖下述评测维度。
-范围边界：核心贡献是可执行的优化或超参数适应规则；仅解释学习路径归 training-dynamics-feature-learning。
-可考虑的验证维度：强优化器基线、公平调参预算、不同架构迁移、实际耗时与稳定性。
+Research domain: Practical adaptive optimizers and automatic setting of learning rates and batch sizes.
+Research scope: adaptive optimizers and automatic setting of the learning rate and batch size.
+Propose 1 idea that is worth studying and testable. Choose the specific problem and technical approach yourself, and state the core hypothesis, the difference from the most recent related work, a falsifiable validation plan and the resources needed. Judge novelty only after checking existing work; do not take historical problems in the literature to be still unsolved. Give verifiable sources for evidence. You may explore other problems within the domain's scope and do not need to cover the evaluation dimensions below one by one.
+Scope boundary: The core contribution is an executable optimization or hyperparameter-adaptation rule; only explaining the learning path belongs to training-dynamics-feature-learning.
+Validation dimensions to consider: strong optimizer baselines, fair tuning budgets, transfer across architectures, actual wall-clock time and stability.

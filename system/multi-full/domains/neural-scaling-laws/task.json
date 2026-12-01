@@ -1,6 +1,6 @@
 {
   "id": "neural-scaling-laws",
-  "name": "神经缩放律",
+  "name": "Neural scaling laws",
   "ideas": 5,
   "condition": "current-six-v4-multi-full",
   "agent": "multi",

@@ -1,6 +1,6 @@
 {
   "id": "diffusion-guidance",
-  "name": "扩散模型的条件引导",
+  "name": "Conditional guidance for diffusion models",
   "ideas": 5,
   "condition": "current-six-v4-multi-full",
   "agent": "multi",
