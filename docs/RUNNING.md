@@ -2,7 +2,7 @@
 
 Run commands from the repository root, with the virtual environment and your
 configuration loaded. `prepare`, `check`, `status`, and `export` do not call a
-model. `run` does. Generation defaults to Astra/xhigh through sbtunnel; judges
+model. `run` does. Generation defaults to Astra/xhigh through the configured OpenAI-compatible endpoint (`OPENAI_BASE_URL`); judges
 use their separately configured GPT and Opus profiles. Credentials remain
 outside the repository and are never passed in command-line arguments.
 

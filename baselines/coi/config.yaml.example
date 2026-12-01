@@ -1,5 +1,5 @@
 is_azure: false
-OPENAI_BASE_URL: https://sbtunnel.xiaoaojianghu.fun/v1
+OPENAI_BASE_URL: https://api.openai.com/v1
 OPENAI_WIRE_API: responses
 MAIN_LLM_MODEL: gpt-6-astra
 CHEAP_LLM_MODEL: gpt-6-astra

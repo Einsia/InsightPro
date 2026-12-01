@@ -117,7 +117,7 @@ WORK_TOOLS = {                      # tools copied into /work/tools: host path -
 # ---------------------------------------------------------------- credentials and egress
 
 def api_env():
-    env = {'ANTHROPIC_BASE_URL': os.environ.get('ANTHROPIC_BASE_URL', 'https://sbtunnel.xiaoaojianghu.fun')}
+    env = {'ANTHROPIC_BASE_URL': os.environ.get('ANTHROPIC_BASE_URL', 'https://api.anthropic.com')}
     if not os.path.exists(API_ENV): return env
     for line in open(API_ENV):
         m = re.match(r'\s*(?:export\s+)?(\w+)=["\']?(.*?)["\']?\s*$', line)
@@ -133,7 +133,7 @@ def sub2api_env():
     """OpenAI-compatible relay (sub2api) used by codex: SUB2API_BASE_URL / SUB2API_API_KEY, optional CODEX_MODEL and SUB2API_PRICE_{IN,CACHED,OUT} ($ per million tokens)."""
     env = {}
     if not os.environ.get('INSIGHTPRO_CODEX_ENV_FILE') and os.environ.get('OPENAI_API_KEY'):
-        return {'SUB2API_BASE_URL': os.environ.get('OPENAI_BASE_URL', 'https://sbtunnel.xiaoaojianghu.fun/v1'), 'SUB2API_API_KEY': os.environ['OPENAI_API_KEY']}
+        return {'SUB2API_BASE_URL': os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1'), 'SUB2API_API_KEY': os.environ['OPENAI_API_KEY']}
     path = os.environ.get('INSIGHTPRO_CODEX_ENV_FILE', SUB2API_ENV)
     if os.path.exists(path):
         if path.endswith('.json'):

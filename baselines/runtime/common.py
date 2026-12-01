@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 ROOT = Path(os.environ.get('INSIGHTPRO_BASELINE_STATE', str(Path(__file__).resolve().parents[2]/'.state/baselines')))
 REPO = Path(__file__).resolve().parents[2]
 MODEL = 'gpt-6-astra'
-PROVIDER = 'https://sbtunnel.xiaoaojianghu.fun/v1'
+PROVIDER = os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1').rstrip('/')   # set OPENAI_BASE_URL for your own endpoint
 METHODS = ('coi', 'ideascientist')
 COI_PYTHON = os.environ.get('COI_PYTHON', sys.executable)
 ISCI_PYTHON = os.environ.get('ISCI_PYTHON', sys.executable)
@@ -31,7 +31,7 @@ def provider():
     sys.path.insert(0,str(REPO/'benchmarks/shared'))
     from native_judge import credentials
     base,key=credentials('astra')
-    if base != PROVIDER:raise ValueError('This frozen baseline configuration requires sbtunnel')
+    if base != PROVIDER:raise ValueError('The baseline credential base URL must equal OPENAI_BASE_URL (%s)' % PROVIDER)
     return base,key
 def process_handle(pid):
     try:

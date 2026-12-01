@@ -123,16 +123,18 @@ def validate(text,packet):
         assert obj['template_relation'] in ['nontrivial_connection','reframing','new_route'],'high score inconsistent with template relation'
     return obj
 
+OPUS_BASE_URL = os.environ.get('ANTHROPIC_BASE_URL', 'https://api.anthropic.com')   # set ANTHROPIC_BASE_URL for your own endpoint
+
 def call_opus(prompt,packet,attempt,cfg):
     env={k:v for k,v in os.environ.items() if not k.startswith(('ANTHROPIC_','CLAUDE_','OPENAI_','CODEX_'))}
     env.update(ANTHROPIC_API_KEY=(ROOT.parent/'apis/Claude_code').read_text().strip(),
-        ANTHROPIC_BASE_URL='https://xiaogoutoken.com',CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC='1',
+        ANTHROPIC_BASE_URL=OPUS_BASE_URL,CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC='1',
         CLAUDE_CODE_MAX_OUTPUT_TOKENS=str(cfg['opus_output_token_limit']),API_TIMEOUT_MS='900000')
     command=['claude','--bare','-p','--model',MODELS['opus'],'--effort',cfg['effort'],
         '--output-format','json','--tools','','--strict-mcp-config','--mcp-config','{"mcpServers":{}}',
         '--disable-slash-commands','--no-session-persistence','--setting-sources','','--system-prompt',prompt]
     body='## Current item (JSON)\n'+json.dumps(packet,ensure_ascii=False)
-    save_json(attempt/'command.json',dict(command=command,system_prompt_sha256=sha(prompt.encode()),user_prompt_sha256=sha(body.encode()),endpoint='https://xiaogoutoken.com'))
+    save_json(attempt/'command.json',dict(command=command,system_prompt_sha256=sha(prompt.encode()),user_prompt_sha256=sha(body.encode()),endpoint=OPUS_BASE_URL))
     with (attempt/'stdout.json').open('wb') as out,(attempt/'stderr.log').open('wb') as err:
         proc=subprocess.Popen(command,cwd=attempt,stdin=subprocess.PIPE,stdout=out,stderr=err,env=env,start_new_session=True)
         save_json(attempt/'process.json',dict(pid=proc.pid,started_at=now()))

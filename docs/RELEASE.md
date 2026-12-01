@@ -1,3 +1,10 @@
+# Model endpoints — 2026-12-01
+
+The model endpoint defaults now point to the official APIs (`https://api.openai.com/v1`,
+`https://api.anthropic.com`). Set `OPENAI_BASE_URL`, `ANTHROPIC_BASE_URL` and `INSIGHTPRO_GENERATION_BASE_URL` to use
+another endpoint you are entitled to; the sandbox web proxy now blocks the hosts of whatever endpoints are configured.
+Experiment outputs are unchanged.
+
 # Paper on arXiv — 2026-12-01
 
 The paper is now on arXiv as [2611.40962](https://arxiv.org/abs/2611.40962). The README links there; `paper/InsightPro.pdf` (the earlier
@@ -33,8 +40,8 @@ everywhere: prompts, code, environment variables (`LITGRAPH_*` -> `INSIGHTPRO_*`
 `INSIGHTPRO_API_BASE_URL`), data keys (`litgraph_domain_ids`, `litgraph_support`,
 `litgraph_api` -> `insightpro_*`), folders (`data/insightpro-context/`,
 `system/*/insightpro/tools/`) and the Hugging Face dataset (`Einsia/LitGraph` ->
-`Einsia/InsightPro`). Only the name changed. The public API moves to `insightpro-api.xiaoaojianghu.fun` (same service as the
-former `litgraph-api` host). Kept: original source paths in `provenance/source_files.json`.
+`Einsia/InsightPro`). Only the name changed. The public API moved to a temporary `insightpro-api` host (same service as the
+former `litgraph-api` host; now <https://insightpro-api.einsia.ai>). Kept: original source paths in `provenance/source_files.json`.
 
 # English translation — 2026-11-29
 
@@ -82,8 +89,8 @@ and in the two `SOURCE.json` files, with `source_sha256` still recording the ori
   `gpt-6-astra` / xhigh, and each `run.json` records the values used.
 * Demo: <https://insightpro-demo.einsia.ai>; homepage: <https://lab.einsia.ai/insightpro>.
 * InsightPro API: the public read-only endpoint moved from the temporary tunnel
-  `kevin-wake-stuffed-anti.trycloudflare.com` to the stable domain
-  <https://insightpro-api.xiaoaojianghu.fun> (README, `.env.example`, the copy-paste prompt and
+  `kevin-wake-stuffed-anti.trycloudflare.com` to a stable temporary domain
+  (now <https://insightpro-api.einsia.ai>) (README, `.env.example`, the copy-paste prompt and
   the integrated reviewer protocol); responses are identical.
 
 # Code organization revision — 2026-11-12

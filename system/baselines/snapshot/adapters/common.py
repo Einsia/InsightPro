@@ -5,7 +5,7 @@ from pathlib import Path
 import fcntl, hashlib, json, os, random, re, shlex, time, urllib.error, urllib.request, uuid
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = 'gpt-6-astra'
-BASE_URL = 'https://sbtunnel.xiaoaojianghu.fun/v1'
+BASE_URL = os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1').rstrip('/')
 SECRET_FILE = Path('/mnt/einsia/aws01-nvme/liuhanzuo/ai-home/.secrets/insightpro-ar-baselines-20261116.env')
 class InfrastructureFailure(RuntimeError): pass
 class NativeFailure(RuntimeError): pass

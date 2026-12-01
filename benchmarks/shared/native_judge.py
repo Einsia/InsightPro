@@ -47,10 +47,10 @@ def credentials(judge):
             key = profile.get('api_key') or profile.get('auth_token')
         base = profile.get('base_url')
     elif judge == 'astra':
-        base = os.environ.get('OPENAI_BASE_URL', 'https://sbtunnel.xiaoaojianghu.fun/v1')
+        base = os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
         key = os.environ.get('OPENAI_API_KEY')
     else:
-        base = os.environ.get('ANTHROPIC_BASE_URL', 'https://sbtunnel.xiaoaojianghu.fun')
+        base = os.environ.get('ANTHROPIC_BASE_URL', 'https://api.anthropic.com')
         key = os.environ.get('ANTHROPIC_AUTH_TOKEN') or os.environ.get('ANTHROPIC_API_KEY')
     if not isinstance(base, str) or not base.startswith('https://') or not isinstance(key, str) or not key.strip():
         raise ValueError('Configure an HTTPS endpoint and credential for '+judge)

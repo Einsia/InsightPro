@@ -25,7 +25,7 @@ bypass the gate and swap credentials.
       are forwarded normally.
 The real credentials exist only in this process, read by the credential loader the entry point specifies; the
 namespace never has them.
-The GPT entry point uses the explicitly configured sbtunnel and never switches provider automatically.
+The GPT entry point uses the explicitly configured endpoint and never switches provider automatically.
 
   python3 api_gate.py --log <path> --sock name=path [name=path ...]
 """

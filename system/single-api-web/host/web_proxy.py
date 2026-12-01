@@ -22,7 +22,14 @@ import threading
 import time
 from pathlib import Path
 
-DENY_SUBSTRINGS = ('xiaoaojianghu', 'xiaogoutoken', 'sub2api', 'openai.com', 'anthropic.com')
+def _model_endpoint_hosts():
+    """Hosts of the configured model endpoints: agents in the sandbox must not call the model API directly."""
+    from urllib.parse import urlsplit
+    hosts = (urlsplit(os.environ.get(k, '')).hostname for k in ('OPENAI_BASE_URL', 'ANTHROPIC_BASE_URL', 'INSIGHTPRO_GENERATION_BASE_URL'))
+    return tuple(sorted({h.lower() for h in hosts if h}))
+
+
+DENY_SUBSTRINGS = ('sub2api', 'openai.com', 'anthropic.com') + _model_endpoint_hosts()
 SPACING = {'export.arxiv.org': 3.5, 'arxiv.org': 2.0, 'api.openalex.org': 0.25, 'api.semanticscholar.org': 1.2,
            'api.crossref.org': 0.2, 'api.datacite.org': 0.2}   # 11-27 12:0x: arXiv 3.2 -> 3.5 s, arxiv.org pages 1.0 -> 2.0 s
 MAX_QUEUE_S = 40.0   # web_search.py gives each request 60 s: a slot reserved further out would time out on the client side

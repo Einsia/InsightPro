@@ -143,7 +143,7 @@ def effective_config(args):
                  OPENAI_WIRE_API=args.wire_api, COI_REASONING_EFFORT=args.reasoning_effort)
     if args.base_url and args.wire_api != "anthropic":
         clean["OPENAI_BASE_URL"] = args.base_url
-    clean.setdefault("OPENAI_BASE_URL", "https://sbtunnel.xiaoaojianghu.fun/v1")
+    clean.setdefault("OPENAI_BASE_URL", "https://api.openai.com/v1")
     for name, value in clean.items():
         if value != "":
             private_env[name] = str(value)
