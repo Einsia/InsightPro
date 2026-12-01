@@ -1,6 +1,6 @@
 # InsightPro
 
-Paper: [*InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research*](paper/InsightPro.pdf) (PDF) · Homepage: <https://lab.einsia.ai/insightpro> · Dataset: [Einsia/InsightPro](https://huggingface.co/datasets/Einsia/InsightPro) · InsightPro API: <https://insightpro-api.einsia.ai> · Demo: <https://insightpro-demo.einsia.ai>
+Paper: [*InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research*](https://arxiv.org/abs/2611.40962) (arXiv:2611.40962) · Homepage: <https://lab.einsia.ai/insightpro> · Dataset: [Einsia/InsightPro](https://huggingface.co/datasets/Einsia/InsightPro) · InsightPro API: <https://insightpro-api.einsia.ai> · Demo: <https://insightpro-demo.einsia.ai>
 
 Research-idea generation on top of InsightPro, plus the evaluation code. This repository contains **Single Full / Single API, Multi Full / Multi API, IdeaScientist and CoI**: the prompts, the 38 domain tasks, the generation workflow, the Research Blueprint writing stage, and the three benchmarks **Generation, Reconstruction and IS**, each reported separately for the GPT and the Claude judge.
 

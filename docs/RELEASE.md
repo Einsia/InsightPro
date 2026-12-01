@@ -1,3 +1,8 @@
+# Paper on arXiv — 2026-12-01
+
+The paper is now on arXiv as [2611.40962](https://arxiv.org/abs/2611.40962). The README links there; `paper/InsightPro.pdf` (the earlier
+copy built from the paper source) stays in place for existing links.
+
 # Public domains — 2026-12-01
 
 The public read-only InsightPro API and the demo moved to their final domains,
