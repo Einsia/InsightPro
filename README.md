@@ -13,6 +13,7 @@ Research-idea generation on top of InsightPro, plus the evaluation code. This re
 | `system/multi-full/` | Six Full authors with five candidates each; discussion → one revision round → independent Top5 selection |
 | `system/multi-api/` | The same collaboration workflow with API-access authors |
 | `system/runtime/` | Shared native execution, stage checks, retries, source verification and Blueprint writing |
+| `system/survey/` | The auto-survey pipeline that builds the insight library: contribution cards → threads → insights → adversarial evidence |
 | `system/baselines/` | Native adapters, shared model bridge, recovery and scoring source of the seven offline AR baselines |
 | `system/single-api-web/` | Web version of Single: prompt, `web_search.py` and egress proxy of the 2026-11-27 Astra S11 web-draft batch (source snapshot) |
 | `baselines/ideascientist/` | IdeaScientist native multi-role workflow and adapter |
