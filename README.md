@@ -2,6 +2,15 @@
 
 Paper: [*InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research*](https://arxiv.org/abs/2611.40962) (arXiv:2611.40962) · Homepage: <https://lab.einsia.ai/insightpro> · Dataset: [Einsia/InsightPro](https://huggingface.co/datasets/Einsia/InsightPro) · InsightPro API: <https://insightpro-api.einsia.ai> · Demo: <https://insightpro-demo.einsia.ai>
 
+**Easy-to-use plugin:** <https://github.com/liuhanzuo/InsightPro-plugins> brings the InsightPro library into Claude Code, Codex, Antigravity and DeepSeek Harness, with no API key. In Claude Code:
+
+```bash
+claude plugin marketplace add liuhanzuo/InsightPro-plugins
+claude plugin install insightpro@insightpro
+```
+
+In Codex: `codex plugin marketplace add liuhanzuo/InsightPro-plugins`, then `codex plugin add insightpro@insightpro`. The plugin README covers the other agents.
+
 Research-idea generation on top of InsightPro, plus the evaluation code. This repository contains **Single Full / Single API, Multi Full / Multi API, IdeaScientist and CoI**: the prompts, the 38 domain tasks, the generation workflow, the Research Blueprint writing stage, and the three benchmarks **Generation, Reconstruction and IS**, each reported separately for the GPT and the Claude judge.
 
 ## Layout
